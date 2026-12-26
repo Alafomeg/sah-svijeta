@@ -1,9 +1,9 @@
-# Postavke za Render. Plan 0.5c-512mb je najmanji plaćeni plan (prije "Starter").
+# Postavke za Render. Besplatni plan gasi server nakon 15 minuta bez prometa.
 services:
   - type: web
     name: sah-svijeta
     runtime: node
-    plan: 0.5c-512mb
+    plan: free
     region: frankfurt
     numInstances: 1 # sobe su u memoriji jednog servera, zato mora biti jedan
     buildCommand: node --test testovi/pravila.test.js
