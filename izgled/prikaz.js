@@ -6,6 +6,7 @@ import { brzinaPrikaza } from '../igra/zajednicko.js';
 import { P, RUB, podloga, figuraSvg, SUNCE, STIL_PLOCE } from './ploca.js';
 import { SIMBOLI } from './simboli.js';
 import { napraviPogled } from './pogled.js';
+import { zvukPoteza } from './zvuk.js';
 
 export const $ = (id) => document.getElementById(id);
 export const cekaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -27,7 +28,7 @@ const pogled = napraviPogled($('ploca'), dodir);
 
 export function postaviPlocu() {
   const { karta } = igra.opis;
-  $('ploca').innerHTML = `<style>${STIL_PLOCE}</style>${podloga(karta)}<g id="tragovi"></g><g id="figure"></g><g id="sunce">${SUNCE}</g><g id="oznake" pointer-events="none"></g>`;
+  $('ploca').innerHTML = `<style>${STIL_PLOCE}</style>${podloga(karta)}<g id="tragovi"></g><g id="figure"></g><g id="sunce" style="transform:${pomak(igra.s.sunce)}">${SUNCE}</g><g id="oznake" pointer-events="none"></g>`;
   $('igra').hidden = false;
   pogled.postaviGranice({ x: -RUB, y: -12, w: karta.sirina * P + RUB + 12, h: karta.visina * P + 48 });
 }
@@ -228,9 +229,11 @@ export async function prikaziKrug(prije, dogadaji, prekinuto) {
     let tekst = null;
     if (d.vrsta === 'potez') {
       const m = v.figure.find((x) => x.id === d.uzeta);
-      tekst = `${narod(d.igrac)}: ${nazivFigure(f.tip)} ${nazivPolja(v, d.od)} → ${nazivPolja(v, d.na)}${m ? `, uzima: ${nazivFigure(m.tip)} (${narodi[m.igrac].ime})` : ''}`;
+      tekst = `${narod(d.igrac)}: ${nazivFigure(f.tip)} ${nazivPolja(v, d.od)} → ${nazivPolja(v, d.na)}${m ? `, uzima: ${nazivFigure(m.tip)} (${narodi[m.igrac].ime})` : ''}${d.postaje ? `, postaje ${nazivFigure(d.postaje)}` : ''}`;
       if (m) v.figure = v.figure.filter((x) => x !== m);
       Object.assign(f, d.na);
+      if (d.postaje) f.tip = d.postaje;
+      zvukPoteza(!!m);
       $('tragovi').innerHTML += `<path class="trag" style="stroke:${narodi[d.igrac].boja}" d="M${d.od.c * P + 28} ${d.od.r * P + 28}L${d.na.c * P + 28} ${d.na.r * P + 28}"/>`;
     } else if (d.vrsta === 'propao') tekst = `${narod(d.igrac)}: potez propada, ${d.razlog}`;
     else if (d.vrsta === 'preskok') tekst = `${narod(d.igrac)}: preskače krug`;

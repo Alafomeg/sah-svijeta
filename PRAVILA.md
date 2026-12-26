@@ -1,6 +1,6 @@
 # Pravila igre
 
-Verzija 0.6 (prije testiranja s igračima)
+Verzija 0.7 (prije testiranja s igračima)
 
 ## 1. Cilj
 
@@ -103,8 +103,8 @@ Primjeri sa skice:
 | Slon | 3 | 3 polja ravno, zatim 1 bočno | da |
 | Kočija | 4 | ravno, neograničeno, i to samo preko točno jedne figure; staje bilo gdje iza nje | da, obavezno |
 | Deva | 3 | ravno, na svako drugo polje, neograničeno | da |
-| Stražar | 2 | jedno polje ravno | ne |
-| Brod | 2 | kao dama, ali samo po moru | ne |
+| Stražar | 2 | jedno polje ravno; kad uđe u more, postaje brod | ne |
+| Brod | 2 | po moru kao dama; na kopnu staje na prvom polju i postaje stražar | ne |
 | Pješak | 1 | vidi niže | ne |
 
 „Ravno“ znači sjever, jug, istok ili zapad, bez dijagonala.
@@ -120,6 +120,13 @@ Primjeri sa skice (kralj je u središtu računanja, bez kopna i mora):
 
 - Pješak je dijagonalno do kralja, sjeverozapadno. Ide na sjever ili zapad. Uzima na sjeverozapadu, sjeveroistoku i jugozapadu.
 - Pješak je 3 polja istočno i 1 sjeverno od kralja. Ide samo na istok. Uzima na sjeveroistoku i jugoistoku.
+
+### Brod i stražar
+
+- Brod smije doploviti do kopna, ali staje na prvom kopnenom polju. Ondje postaje stražar.
+- Stražar koji uđe u more postaje brod.
+- Obje figure pritom smiju uzeti protivničku figuru.
+- Pretvorena figura i dalje je ista figura, pa se njome ne smije igrati u idućem krugu.
 
 ### Promocija
 

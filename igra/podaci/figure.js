@@ -6,6 +6,9 @@
 //   preko   - ide ravno, ali mora preskočiti točno jednu figuru
 //   svako2  - staje na svako drugo polje, preskače figure
 //   pjesak  - posebna pravila u pravila.js
+//
+// naKopnu / naMoru: u što se figura pretvori kad stane na kopno ili na more.
+// Figura s oznakom naKopnu staje na prvom kopnenom polju.
 
 const RAVNO = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 const DIJAGONALNO = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
@@ -20,8 +23,8 @@ export const FIGURE = {
   S: { ime: 'skakač', opis: 'Slovo L: 2 polja ravno i 1 bočno. Preskače figure.', bodovi: 3, kretanje: 'skok', ravno: 2 },
   N: { ime: 'slon', opis: '3 polja ravno i 1 bočno. Preskače figure.', bodovi: 3, kretanje: 'skok', ravno: 3 },
   E: { ime: 'deva', opis: 'Ravno, na svako drugo polje. Preskače figure.', bodovi: 3, kretanje: 'svako2', smjerovi: RAVNO },
-  G: { ime: 'stražar', opis: 'Jedno polje ravno.', bodovi: 2, kretanje: 'klizi', smjerovi: RAVNO, domet: 1 },
-  B: { ime: 'brod', opis: 'Kao dama, ali samo po moru.', bodovi: 2, kretanje: 'klizi', smjerovi: SVE, domet: Infinity, samoMore: true },
+  G: { ime: 'stražar', opis: 'Jedno polje ravno. Kad uđe u more, postaje brod.', bodovi: 2, kretanje: 'klizi', smjerovi: RAVNO, domet: 1, naMoru: 'B' },
+  B: { ime: 'brod', opis: 'Po moru kao dama. Na kopnu staje na prvom polju i postaje stražar.', bodovi: 2, kretanje: 'klizi', smjerovi: SVE, domet: Infinity, naKopnu: 'G' },
   P: { ime: 'pješak', opis: 'Jedno polje ravno, dalje od svojeg kralja (dva ako stoji uz njega). Uzima dijagonalno.', bodovi: 1, kretanje: 'pjesak' },
 };
 

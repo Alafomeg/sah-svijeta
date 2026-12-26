@@ -1,5 +1,6 @@
 // Slaže početni razmještaj: miješa figure unutar zemlje svakog naroda dok nijedan kralj
 // nije napadnut, a mogućih uzimanja u prvom krugu bude što manje.
+// Samo neke karte: node alati/razmjestaj.js svijet7 svijet12 (ostale zadrže stari razmještaj).
 import { writeFileSync } from 'node:fs';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { FIGURE } from '../igra/podaci/figure.js';
@@ -13,7 +14,9 @@ const slucajno = () => ((sjeme = (sjeme * 1664525 + 1013904223) >>> 0) / 2 ** 32
 
 // Svaka karta radi u svojoj niti.
 if (isMainThread) {
+  const trazene = process.argv.slice(2);
   const rezultati = await Promise.all(Object.keys(KARTE).map((id) => new Promise((ok, ne) => {
+    if (trazene.length && !trazene.includes(id)) return ok({ id, figure: KARTE[id].razmjestaj, kraljevi: '- (nije mijenjano)' });
     new Worker(new URL(import.meta.url), { workerData: id }).on('message', ok).on('error', ne);
   })));
   zapisi(rezultati);

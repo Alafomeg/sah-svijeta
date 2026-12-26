@@ -3,7 +3,7 @@
 // Stanje igre je običan objekt, a funkcije ga nikad ne mijenjaju, nego vraćaju novo.
 import { FIGURE, PROMOCIJE, RAVNO, DIJAGONALNO } from './podaci/figure.js';
 
-export const VERZIJA_PRAVILA = '0.6';
+export const VERZIJA_PRAVILA = '0.7';
 export const SEKUNDI_PO_KRUGU = 40;
 export const KRUGOVA_DO_REMIJA = 30;
 
@@ -109,7 +109,10 @@ export function doseg(s, f, nadji = figuraNa) {
       const c = f.c + dc * k;
       if (!naPloci(s, r, c) || jeSunce(s, r, c)) break;
       const kopno = jeKopno(s, r, c);
-      if (opis.samoMore && kopno) break;
+      if (opis.naKopnu && kopno) { // iskrcavanje: samo prvo polje obale
+        dodaj(r, c);
+        break;
+      }
       if (kopno !== vrsta) {
         vrsta = kopno;
         promjena++;
@@ -244,7 +247,10 @@ export function odigrajKrug(staro, potezi) {
     f.r = potez.na.r;
     f.c = potez.na.c;
     igrac.zadnjaFigura = f.id;
-    dogadaji.push({ vrsta: 'potez', igrac: i, figura: f.id, od, na: { ...potez.na }, uzeta: meta?.id ?? null });
+    const dogadaj = { vrsta: 'potez', igrac: i, figura: f.id, od, na: { ...potez.na }, uzeta: meta?.id ?? null };
+    const postaje = FIGURE[f.tip][jeKopno(s, f.r, f.c) ? 'naKopnu' : 'naMoru'];
+    if (postaje) f.tip = dogadaj.postaje = postaje;
+    dogadaji.push(dogadaj);
 
     if (meta?.tip === 'K') {
       const gubitnik = meta.igrac;

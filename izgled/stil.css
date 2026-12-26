@@ -16,6 +16,11 @@ aside header { display: flex; align-items: center; gap: 10px; }
 #krug { font-weight: 600; }
 #sat { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 20px; }
 #sat.malo { color: #ff9b85; }
+#zvuk { padding: 6px 9px; }
+#zvuk svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#zvuk .kutija { fill: currentColor; }
+#zvuk[aria-pressed=true] .iks, #zvuk[aria-pressed=false] .valovi { display: none; }
+#zvuk[aria-pressed=false] { color: var(--tiho); }
 #poruka { min-height: 68px; }
 #poruka p { margin: 0 0 4px; }
 .tiho { color: var(--tiho); font-size: 14px; }
@@ -37,17 +42,29 @@ dialog h3 { margin: 16px 0 6px; font-size: 16px; }
 dialog input:not([type=checkbox]) { cursor: text; width: 200px; min-width: 0; }
 dialog #poveznica { width: 100%; }
 dialog #kod { text-transform: uppercase; letter-spacing: 3px; }
+.par { display: flex; gap: 8px; margin-top: 10px; }
+.par button { flex: 1; }
+dialog h2:focus { outline: none; }
+dialog p { margin: 8px 0; }
+dialog li { font-size: 16px; }
+.upute-figure { list-style: none; padding: 0; }
+.upute-figure li { display: flex; gap: 14px; align-items: center; margin: 14px 0; }
+.upute-figure svg { flex: none; width: 140px; height: 140px; border-radius: 6px; }
+.upute-figure h3 { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.upute-figure .znak { width: 40px; height: 40px; }
+.upute-figure p { margin: 0; }
+.dno { position: sticky; bottom: -20px; margin: 0 -20px -20px; padding: 2px 20px 16px; background: var(--tamno); }
 .igraci { list-style: none; padding: 0; font-size: 16px; overflow-wrap: anywhere; }
 .greska { color: #ff9b85; margin: 8px 0 0; }
 .greska:empty { display: none; }
 .sredina { text-align: center; margin: 12px 0; }
 #veza { position: fixed; top: 0; left: 0; right: 0; margin: 0; padding: 8px; text-align: center; background: #7a2f1f; z-index: 5; }
 /* simboli u prozoru */
-.promocije .simbol { fill: #fffdf5; stroke: #1b1b22; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
-.promocije .oko { fill: #1b1b22; stroke: none; }
-.promocije .drska { fill: none; stroke-width: 3.4; }
-.promocije .kotac-rub { fill: none; stroke-width: 7.5; }
-.promocije .kotac { fill: none; stroke: #e9bd7c; stroke-width: 4; }
+:is(.promocije, .upute-figure) .simbol { fill: #fffdf5; stroke: #1b1b22; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+:is(.promocije, .upute-figure) .oko { fill: #1b1b22; stroke: none; }
+:is(.promocije, .upute-figure) .drska { fill: none; stroke: #1b1b22; stroke-width: 3.4; }
+:is(.promocije, .upute-figure) .kotac-rub { fill: none; stroke: #1b1b22; stroke-width: 7.5; }
+:is(.promocije, .upute-figure) .kotac { fill: none; stroke: #e9bd7c; stroke-width: 4; }
 .promocije { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .promocije button { padding: 6px 2px; font-size: 14px; }
 .promocije svg { display: block; width: 40px; height: 40px; margin: auto; }

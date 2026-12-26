@@ -64,10 +64,21 @@ test('deva staje na svako drugo polje i preskače', () => {
   assert.deepEqual(polja(s, 0, 0), ['0,2', '0,4', '0,6', '0,8']);
 });
 
-test('stražar ide samo ravno, brod samo po moru', () => {
+test('stražar ide samo ravno, brod po moru i do prvog kopnenog polja', () => {
   const s = ploca(['~~~#~', '~~~#~', '#####'], 'B0@0,0 G0@2,2 K0@2,0 K1@2,4', { sunce: { r: 1, c: 4 } });
-  assert.deepEqual(polja(s, 0, 0), ['0,1', '0,2', '1,0', '1,1']);
+  assert.deepEqual(polja(s, 0, 0), ['0,1', '0,2', '0,3', '1,0', '1,1']);
   assert.deepEqual(polja(s, 2, 2), ['1,2', '2,1', '2,3']);
+});
+
+test('brod na kopnu postaje stražar, a stražar na moru brod', () => {
+  const s = ploca(['~~~##', '~~~##', '#####'], 'B0@0,0 G1@1,3 S1@0,3 K0@2,0 K1@2,4', { sunce: { r: 1, c: 4 } });
+  const { stanje, dogadaji } = odigrajKrug(s, { 0: potez(s, 0, 0, 0, 3), 1: potez(s, 1, 3, 1, 2) });
+  assert.equal(figuraNa(stanje, 0, 3).tip, 'G'); // uzeo skakača i iskrcao se
+  assert.equal(figuraNa(stanje, 1, 2).tip, 'B');
+  assert.deepEqual(dogadaji.filter((d) => d.vrsta === 'potez').map((d) => d.postaje).sort(), ['B', 'G']);
+  assert.equal(stanje.igraci[0].uzeo, 1);
+  // I dalje je to ista figura, pa ne smije igrati dva puta zaredom.
+  assert.ok(!dopusteniPotezi(stanje, 0).some((p) => p.figura === id(stanje, 0, 3)));
 });
 
 test('sunce se ne može proći, uzeti ni preskočiti', () => {
@@ -244,6 +255,7 @@ for (const opis of Object.values(KARTE)) test(opis.naziv + ': nasumične partije
       for (const f of s.figure) {
         assert.ok(s.igraci[f.igrac].ziv);
         if (f.tip === 'B') assert.equal(s.teren[f.r][f.c], '~');
+        if (f.tip === 'G') assert.equal(s.teren[f.r][f.c], '#');
       }
     }
   }
