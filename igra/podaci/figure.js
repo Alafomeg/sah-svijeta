@@ -28,6 +28,9 @@ export const FIGURE = {
   P: { ime: 'pješak', opis: 'Jedno polje ravno, dalje od svojeg kralja (dva ako stoji uz njega). Uzima dijagonalno.', bodovi: 1, kretanje: 'pjesak' },
 };
 
+// Kralj naroda s oznakom kraljSkace (Mongoli).
+export const KRALJ_NA_KONJU = { ...FIGURE.S, ime: 'kralj', opis: 'Kreće se kao skakač: 2 polja ravno i 1 bočno, preskače figure. Smije igrati dva puta zaredom.', bodovi: 0 };
+
 // U što se pješak na kopnu može promovirati. Na moru uvijek postaje brod.
 export const PROMOCIJE = ['D', 'T', 'O', 'L', 'S', 'N', 'E', 'G'];
 export { RAVNO, DIJAGONALNO };

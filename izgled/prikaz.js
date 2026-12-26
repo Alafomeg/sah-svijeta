@@ -1,7 +1,7 @@
 // Zajednički prikaz partije: ploča, ploča s podacima, biranje poteza i animacija kruga.
 // Koriste ga i igra na jednom uređaju (lokalno.js) i online igra (online.js).
 import { FIGURE, PROMOCIJE } from '../igra/podaci/figure.js';
-import { doseg, dopusteniPotezi, figuraNa, smijeIgrati, redPrednosti, nazivPolja } from '../igra/pravila.js';
+import { opisFigure, doseg, dopusteniPotezi, figuraNa, smijeIgrati, redPrednosti, nazivPolja } from '../igra/pravila.js';
 import { brzinaPrikaza } from '../igra/zajednicko.js';
 import { P, RUB, podloga, figuraSvg, SUNCE, STIL_PLOCE } from './ploca.js';
 import { SIMBOLI } from './simboli.js';
@@ -164,7 +164,7 @@ function prikaziBiranje() {
   else {
     const zakljucana = f.igrac === naRedu && !smijeIgrati(s, naRedu, f);
     poruka(`${narod(f.igrac)}: ${nazivFigure(f.tip)} ${nazivPolja(s, f)}${cilj ? ' → ' + nazivPolja(s, cilj) : ''}`,
-      zakljucana ? 'Ovom figurom igrao si prošli krug, odaberi drugu.' : FIGURE[f.tip].opis);
+      zakljucana ? 'Ovom figurom igrao si prošli krug, odaberi drugu.' : opisFigure(s, f).opis);
   }
   gumbi(['Poništi', () => { odabrana = cilj = null; prikaziBiranje(); }, false, !f],
     ['Potvrdi potez', () => zavrsiBiranje({ figura: odabrana, na: { r: cilj.r, c: cilj.c } }), true, !cilj]);

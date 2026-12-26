@@ -27,3 +27,13 @@ export function terenSOkvirom(redovi, sirina) {
   const more = '~'.repeat(sirina + 2);
   return [more, ...teren(redovi, sirina).map((r) => `~${r}~`), more];
 }
+
+// Karta nacrtana slovima kontinenata; točka je more.
+const KONTINENTI = { L: 'led', S: 'sjAmerika', J: 'juAmerika', E: 'europa', F: 'afrika', A: 'azija', O: 'oceanija' };
+export function nacrtana(id, redovi) {
+  const sirina = redovi[0].length;
+  redovi.forEach((x, r) => {
+    if (x.length !== sirina || /[^.LSJEFAO]/.test(x)) throw new Error(`${id}: neispravan redak ${r}`);
+  });
+  return { id, sirina, visina: redovi.length, teren: redovi.map((x) => x.replace(/[^.]/g, '#').replaceAll('.', '~')), kontinent: (r, c) => KONTINENTI[redovi[r][c]] };
+}

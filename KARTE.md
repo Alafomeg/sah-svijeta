@@ -3,7 +3,7 @@
 `#` je kopno, `~` je more. Sjever je gore, zapad lijevo. Strelica `>` označava paralelu po kojoj ide sunce.
 Stupci su a-z pa aa-ad od zapada prema istoku, a redovi se broje od juga prema sjeveru.
 
-## Mali svijet, 16 × 11 (2 igrača)
+## Mali svijet, 16 × 11 (igrača: 2)
 
 ```
   ~~~~~~~~~~~~~~~~
@@ -24,7 +24,81 @@ Stupci su a-z pa aa-ad od zapada prema istoku, a redovi se broje od juga prema s
 | Maje | kralj d8; dama b9 e8; lovac d9 e9 c8 e6; brod e7 c7 a10 g7; pješak c9 d7 |
 | Kina | kralj l8; dama m9; top j8 l7 m7; stražar n9 k8; brod n7 m8 o7 j6 o5; pješak l9 k7 |
 
-## Srednji svijet, 22 × 13 (3-7 igrača)
+## Svijet za 3 igrača, 18 × 11 (igrača: 3)
+
+```
+  ~~~~~~~~~~~~~~~~~~
+  ~~###~##~~#####~~~
+  ~####~~~########~~
+  ~~###~~~########~~
+  ~~~#~~~~#~#####~~~
+> ~~~~#~~###~#~#~~~~
+  ~~~~##~####~#~~~~~
+  ~~~~###~###~~~~##~
+  ~~~~##~~##~~~~###~
+  ~~~~#~~~#~~~~~~#~~
+  ~~~~~~~~~~~~~~~~~~
+```
+
+| Narod | Figure i polja |
+|---|---|
+| Maje | kralj d9; dama c10 c9; lovac d10 e10 e9 d8; brod b10 a10 a8 b7; pješak c8 e8 |
+| Inke | kralj e5; dama f5 f4; lovac e3 f3; deva e6 g4; stražar e4; brod d2 d4 d6 d1 |
+| Egipat | kralj i6; dama h6; top k5; kočija j6 i5 j5; lovac i4; skakač h5; brod j7 l3 k6 m6 |
+| Kina | kralj o9; dama p9; top m10 n9 o8; stražar n10 o10; brod r7 q10 q9 p10 q6; pješak m9 n8 |
+
+## Svijet za 4 igrača, 20 × 11 (igrača: 4)
+
+```
+  ~~~~~~~~~~~~~~~~~~~~
+  ~~####~##~~#######~~
+  ~#####~~~########~~~
+  ~~####~~#########~~~
+  ~~~##~~~#~#~#####~~~
+> ~~~~#~~####~##~#~~~~
+  ~~~~~##~####~#~~#~~~
+  ~~~~~###~###~#~~~##~
+  ~~~~~###~##~~~~~###~
+  ~~~~~#~~~#~~~~~~~#~~
+  ~~~~~~~~~~~~~~~~~~~~
+```
+
+| Narod | Figure i polja |
+|---|---|
+| Maje | kralj e9; dama f10 f8; lovac d10 e10 d8 e8; brod b10 c7 d6 b8; pješak d9 f9 |
+| Inke | kralj g4; dama g3 h3; lovac f5 f3; deva g5 h4; stražar f4; brod e4 g2 e3 h2 |
+| Rim | kralj k9; dama i8 j8; top i7 k7; lovac j9 k8; brod h9 i9 j10 |
+| Indija | kralj m7; dama n7 m6; slon n6 n5; brod m3 p4 o6 o4 n3 l3 o5 m4 |
+| Kina | kralj q9; dama p10; top q10 r10 q8; stražar o10 p9; brod r9 s9 t10 r8 r6; pješak o9 p8 |
+
+## Svijet za 5 igrača, 20 × 13 (igrača: 5)
+
+```
+  ~~~~~~~~~~~~~~~~~~~~
+  ~~~###~##~~#######~~
+  ~######~~~########~~
+  ~~####~~##########~~
+  ~~###~~~###~#####~~~
+  ~~~##~~~~~~###~#~~~~
+> ~~~~#~~####~#~~#~~~~
+  ~~~~~#~#####~~#~~~~~
+  ~~~~~###~###~~~~##~~
+  ~~~~~###~###~~~###~~
+  ~~~~~##~~##~~~~###~~
+  ~~~~~#~~~#~~~~~~~~~~
+  ~~~~~~~~~~~~~~~~~~~~
+```
+
+| Narod | Figure i polja |
+|---|---|
+| Sijuksi | kralj e11; dama e12 c11; lovac d10 f10; skakač d12 d11 f11 e10; stražar f12; brod c12 |
+| Inke | kralj f4; dama g4 h4; lovac g5 f3; deva f5 g3; stražar h5; brod e3 h2 e5 d2 |
+| Rim | kralj k10; dama j10 i9; top j9 k9; lovac k11 i10; brod j12 l9 k12 |
+| Egipat | kralj k5; dama k6; top l6; kočija i6 j6 l5; lovac k4; skakač j5; brod l3 m4 n3 n4 |
+| Mongoli | kralj o11; skakač m12 n12 o12 p12 q12 r12 n11 p11 q11 r11 o10 p10 q10 |
+| Polinežani | kralj r4; dama q5 q3; lovac r5 q4 p3; brod s6 s3 r1 s4 s5 q2; pješak p4 |
+
+## Srednji svijet, 22 × 13 (igrača: 6-7)
 
 ```
   ~~~~~~~~~~~~~~~~~~~~~~
@@ -52,7 +126,40 @@ Stupci su a-z pa aa-ad od zapada prema istoku, a redovi se broje od juga prema s
 | Kina | kralj q9; dama r10; top q11 r11 s11; kočija q7; stražar q10 q8; brod s10 r8 u11 r9 |
 | Polinežani | kralj s3; dama t4 t3; lovac r4 s4 r3; brod s2 v3 t5 t2 t1 t6; pješak s5 |
 
-## Veliki svijet, 30 × 17 (8-12 igrača)
+## Prošireni svijet, 26 × 15 (igrača: 8-9)
+
+```
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  ~~~####~###~~~~#########~~
+  ~######~##~##~##########~~
+  ~~######~~#############~~~
+  ~~#####~~~#############~~~
+  ~~~###~~~####~########~~~~
+  ~~~~##~~~#~##~#######~#~~~
+> ~~~~~#~~######~##~###~~~~~
+  ~~~~~~#~######~##~~#~~~~~~
+  ~~~~~~###~#####~#~~~#~~~~~
+  ~~~~~~####~####~~~~~#~##~~
+  ~~~~~~###~~###~~~~~~####~~
+  ~~~~~~##~~~~##~#~~~~####~~
+  ~~~~~~#~~~~~#~~~~~~~~#~~#~
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+| Narod | Figure i polja |
+|---|---|
+| Sijuksi | kralj e13; dama d13 g12; lovac f14 f13; skakač d14 d12 e12 f12; stražar e14; brod c14 |
+| Inke | kralj h5; dama g5 g4; lovac h6 h4; deva g6 i6; stražar i5; brod f5 f6 f3 e7 |
+| Vikinzi | kralj l13; dama k14; top j14 m13; lovac l12; skakač i14 j13; brod m14 o14 k13 h14 l14; pješak k12 m12 |
+| Rim | kralj m9; dama k10 l10; top j10 m10; lovac j9 l9; brod h8 i9 h9 |
+| Egipat | kralj m7; dama k6; top l6; kočija j7 k7 n6; lovac l7; skakač m6; brod k4 p4 k5 o4 |
+| Perzija | kralj p10; dama p12 q10; top q11; kočija o12 o10; skakač p11; slon q12; deva o11 |
+| Indija | kralj p8; dama p7 q7; slon q8 q6; brod s5 r6 r4 p6 r5 r7 s4 s6 |
+| Mongoli | kralj s13; skakač r14 s14 t14 u14 v14 w14 t13 u13 v13 w13 x13 t12 u12 |
+| Kina | kralj s9; dama u9; top u10 t9 t8; kočija u8; stražar t10 v10; brod v9 x10 w10 w8 |
+| Polinežani | kralj v3; dama w3 x3; lovac v4 w4 x4; brod w2 x2 y1 z3 w1 x1; pješak u3 |
+
+## Veliki svijet, 30 × 17 (igrača: 10-12)
 
 ```
   ~~~~~~~#~###~~~~~~~~~~#~~~~~~~
@@ -76,17 +183,17 @@ Stupci su a-z pa aa-ad od zapada prema istoku, a redovi se broje od juga prema s
 
 | Narod | Figure i polja |
 |---|---|
-| Sijuksi | kralj e15; dama g15; lovac c16; skakač d16 f16 c15 d15; stražar b16 f15; pješak e16 d14 e14 f14 g14 |
-| Maje | kralj g12; dama g10 g9; lovac e12 f11 g11 f10; stražar f12; brod f9 h10 e10; pješak h12 h11 |
-| Inke | kralj i6; dama j4; lovac i5 j5 i4; deva k5 i3; stražar j7 j6; pješak h7 i7 h6 k6 k4 |
-| Vikinzi | kralj q15; dama l16; top k16 o15; lovac p16; skakač q16 k15; brod o17 m16 n16 n15 o16; pješak m15 p15 |
-| Rim | kralj r12; dama n12 q12; top p13 r13 p12; kočija o13 q13; brod m13 n13 m12 o12 |
-| Mali | kralj o8; dama m9; top o10 n8; lovac n10 o9; skakač n9; brod n7 m7 m8 m6 o7 m10 |
-| Egipat | kralj r8; dama r7; top r9; kočija q9 q8 q7; lovac s8; skakač q10; brod r10 r5 s7 s6 |
-| Perzija | kralj v12; dama u15 u13; top v14; kočija u14 t12; skakač t15; slon v15 u12; deva t14 t13 v13 |
-| Indija | kralj u10; dama v8 v7; top u9; slon v10 v9 u8; brod w8 x7 u7 w7 |
-| Mongoli | kralj y15; dama ab16; top x16 z15; kočija ab15; skakač y16 z16 aa15 ac15; deva aa16; stražar x15 |
-| Kina | kralj x12; top y12 x11 x10; kočija y11; stražar x13 y13; brod z9 z10 z12 aa10 z11 |
-| Polinežani | kralj z4; dama aa4; lovac aa5 y4 aa3; stražar x3; brod ad4 aa7 aa1 y3; pješak y5 z5 x4 ab4 z3 |
+| Sijuksi | kralj f15; dama c15; lovac d15; skakač b16 c16 d16 e15; stražar g15 d14; pješak e16 f16 e14 f14 g14 |
+| Maje | kralj g12; dama g11 g9; lovac e12 f11 f10 g10; stražar f12; brod e10 h10 f9; pješak h12 h11 |
+| Inke | kralj j5; dama j6; lovac h6 i6 j4; deva i5 i4; stražar j7 k5; pješak h7 i7 k6 k4 i3 |
+| Vikinzi | kralj p16; dama k16; top l16 o15; lovac q15; skakač q16 k15; brod o17 k14 l15 n16 o16; pješak m15 p15 |
+| Rim | kralj r12; dama p13 q12; top r13 n12 p12; kočija o13 q13; brod m13 n13 m12 o12 |
+| Mali | kralj o8; dama m9; top o10 o9; lovac n10 n8; skakač n9; brod m7 n6 m8 n7 o7 m10 |
+| Egipat | kralj q8; dama r7; top r9; kočija q10 s8 q7; lovac q9; skakač r8; brod r5 r10 s7 s6 |
+| Perzija | kralj u12; dama t15 u13; top v13; kočija u15 v14; skakač v12; slon v15 t12; deva t14 u14 t13 |
+| Indija | kralj v10; dama v9 v8; top u9; slon u10 u8 v7; brod w9 t10 w7 w8 |
+| Mongoli | kralj y15; skakač w16 x16 y16 z16 aa16 ab16 x15 z15 aa15 ab15 ac15 y14 z14 |
+| Kina | kralj y11; top y13 y12 x11; kočija x10; stražar x13 x12; brod z8 z11 y10 z12 z10 |
+| Polinežani | kralj aa4; dama aa3; lovac aa5 z4 z3; stražar y4; brod ab5 ab3 aa1 z2; pješak y5 z5 x4 ab4 x3 |
 
-Slika: karta-svijeta.png
+Slika velike karte: karta-svijeta.png

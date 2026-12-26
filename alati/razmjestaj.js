@@ -22,17 +22,17 @@ if (isMainThread) {
   zapisi(rezultati);
 } else trazi(KARTE[workerData]);
 
-function trazi({ karta, narodi: NARODI, igraca, redoslijed }) {
+function trazi({ karta, narodi: NARODI }) {
 const figure = [];
 const kopnene = NARODI.map((n, igrac) => {
   const k = polja(n.kopno, karta.okvir);
-  const m = polja(n.more, karta.okvir);
+  const m = n.more === undefined ? [] : polja(n.more, karta.okvir);
   if (k.length !== n.vojska.length) throw new Error(`${n.ime}: ${k.length} polja, ${n.vojska.length} figura`);
-  if (m.length !== n.brodova) throw new Error(`${n.ime}: ${m.length} morskih polja, ${n.brodova} brodova`);
+  if (n.more !== undefined && m.length !== n.brodova) throw new Error(`${n.ime}: ${m.length} morskih polja, ${n.brodova} brodova`);
   m.forEach((p) => figure.push({ tip: 'B', igrac, ...p }));
   return k.map((p, i) => figure.push({ tip: n.vojska[i], igrac, ...p }) - 1);
 });
-const s = novaIgra({ karta: karta, igraci: NARODI, figure });
+const s = novaIgra({ karta, igraci: NARODI, figure });
 s.figure.forEach((f) => {
   if (f.tip !== 'B' && karta.teren[f.r][f.c] !== '#') throw new Error('Kopnena figura u moru: ' + NARODI[f.igrac].ime);
 });
@@ -55,23 +55,40 @@ const ocean = (() => {
 })();
 for (const f of s.figure) if (f.tip === 'B' && !ocean.has(f.r * 100 + f.c)) throw new Error(NARODI[f.igrac].ime + ': brod je zarobljen');
 
-// Početak mora biti siguran za svaki broj igrača na ovoj karti.
-const postave = Array.from({ length: igraca[1] - igraca[0] + 1 }, (_, i) =>
-  new Set(redoslijed.slice(0, igraca[0] + i).map((ime) => NARODI.findIndex((n) => n.ime === ime))));
-
-function ocjena() {
-  const z = { cijena: 0, kraljevi: 0, uzimanja: 0 };
-  for (const p of postave) {
-    const o = ocjenaPostave(p);
-    for (const k in z) z[k] += o[k];
+// Igrači sami biraju narode, pa kralj mora biti siguran u svakoj kombinaciji.
+// Zato napad gledamo kao da su na ploči samo ta dva naroda: treći bi napad mogao samo
+// zakloniti. Iznimka je kočija, kojoj i figura trećeg naroda može poslužiti za preskakanje.
+function napadnutiKraljevi(ploca) {
+  let broj = 0;
+  for (const k of s.figure) if (k.tip === 'K') for (const f of s.figure) {
+    if (f.igrac === k.igrac) continue;
+    const dr = k.r - f.r, dc = k.c - f.c, daleko = Math.max(Math.abs(dr), Math.abs(dc));
+    const pravac = !dr || !dc;
+    if (!pravac && Math.abs(dr) !== Math.abs(dc) && daleko > 3) continue;
+    if (f.tip === 'O') {
+      if (!pravac) continue;
+      let njihovih = 0, tudjih = 0;
+      for (let i = 1; i < daleko; i++) {
+        const x = ploca.get((f.r + Math.sign(dr) * i) * 100 + f.c + Math.sign(dc) * i);
+        if (x) x.igrac === f.igrac || x.igrac === k.igrac ? njihovih++ : tudjih++;
+      }
+      if (njihovih === 1 || (!njihovih && tudjih)) broj++;
+      continue;
+    }
+    const nadji = (_, r, c) => {
+      const x = ploca.get(r * 100 + c);
+      return x && (x.igrac === f.igrac || x.igrac === k.igrac) ? x : null;
+    };
+    if (doseg(s, f, nadji).some((p) => p.r === k.r && p.c === k.c)) broj++;
   }
-  return z;
+  return broj;
 }
 
-function ocjenaPostave(postava) {
-  const figure = s.figure.filter((f) => postava.has(f.igrac));
+function ocjena() {
+  const { figure } = s;
   const ploca = new Map(figure.map((f) => [f.r * 100 + f.c, f]));
-  let cijena = 0, kraljevi = 0, uzimanja = 0;
+  const kraljevi = napadnutiKraljevi(ploca);
+  let cijena = 2000 * kraljevi, uzimanja = 0;
   for (const f of figure) {
     const cilj = doseg(s, f, (_, r, c) => ploca.get(r * 100 + c) ?? null);
     if (f.tip === 'P' && !cilj.length) cijena += 6;
@@ -82,15 +99,32 @@ function ocjenaPostave(postava) {
       const meta = ploca.get(p.r * 100 + p.c);
       if (!meta) continue;
       uzimanja++;
-      if (meta.tip === 'K') { kraljevi++; cijena += 2000; } else cijena += 8 + 4 * FIGURE[meta.tip].bodovi;
+      if (meta.tip !== 'K') cijena += 8 + 4 * FIGURE[meta.tip].bodovi;
     }
   }
   return { cijena, kraljevi, uzimanja };
 }
 
-// Brod smije na more do 2 polja od vlastite zemlje, a barem 2 polja od tuđih figura.
-const brodovi = s.figure.filter((f) => f.tip === 'B');
 const zemlja = NARODI.map((n) => polja(n.kopno, karta.okvir));
+
+// Karte bez zadanih mjesta za brodove: prvo ih postavimo bilo kamo gdje smiju biti.
+// Ako nekome ponestane mjesta, krećemo ispočetka s drugim redoslijedom.
+const zaPostaviti = NARODI.flatMap((n, igrac) => (n.more === undefined ? Array(n.brodova).fill(igrac) : []));
+const bezBrodova = s.figure.length;
+for (let pokusaj = 1; s.figure.length < bezBrodova + zaPostaviti.length; pokusaj++) {
+  if (pokusaj > 3000) throw new Error(karta.id + ': nema mjesta za sve brodove');
+  s.figure.length = bezBrodova;
+  const red = zaPostaviti.map((igrac) => [slucajno(), igrac]).sort((x, y) => x[0] - y[0]);
+  for (const [, igrac] of red) {
+    const b = { id: s.figure.length, tip: 'B', igrac, r: -1, c: -1 };
+    let p = null;
+    for (let k = 0; k < 200 && !p; k++) p = novoMjesto(b);
+    if (!p) break;
+    s.figure.push(Object.assign(b, p));
+  }
+}
+
+// Brod smije na more do 2 polja od vlastite zemlje, a barem 2 polja od tuđih figura.
 function novoMjesto(b) {
   const z = zemlja[b.igrac][Math.floor(slucajno() * zemlja[b.igrac].length)];
   if (b.r === 0) return null; // brod na najsjevernijoj paraleli ostaje gdje je
@@ -99,6 +133,7 @@ function novoMjesto(b) {
   return s.figure.every((f) => f === b || udaljenost(f, p) >= (f.igrac === b.igrac ? 1 : 2)) ? p : null;
 }
 
+const brodovi = s.figure.filter((f) => f.tip === 'B');
 function zamijeni(a, b) { [a.tip, b.tip] = [b.tip, a.tip]; }
 const snimka = () => s.figure.map((f) => ({ tip: f.tip, igrac: f.igrac, r: f.r, c: f.c }));
 let sada = ocjena();

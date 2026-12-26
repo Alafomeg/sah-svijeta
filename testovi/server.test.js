@@ -94,11 +94,11 @@ test('biranje naroda u sobi', () => sServerom({}, async (h) => {
 test('izbor naroda ostaje zapamćen kad ga nova karta nema', () => sServerom({}, async (h) => {
   const [a, b] = await novaSoba(h, 2);
   await h.zovi('narod', { ...tko(a), narod: 'Maje' });
-  await h.zovi('postavke', { ...tko(a), racunala: 3 });
+  await h.zovi('postavke', { ...tko(a), racunala: 4 });
   assert.equal((await h.zovi('narod', { ...tko(b), narod: 'Kina' })).status, 200);
   await h.zovi('kreni', tko(a)); // Maja nema na srednjoj karti: ždrijeb
   await h.dok(() => a.zadnji?.status === 'igra' && b.zadnji?.status === 'igra', 'početak');
-  assert.equal(a.zadnji.narodi.length, 5);
+  assert.equal(a.zadnji.narodi.length, 6);
   assert.equal(KARTE.svijet7.narodi[b.zadnji.narodi[b.zadnji.ja]].ime, 'Kina');
 }));
 

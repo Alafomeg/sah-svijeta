@@ -1,6 +1,6 @@
 # Pravila igre
 
-Verzija 0.7 (prije testiranja s igračima)
+Verzija 0.8 (prije testiranja s igračima)
 
 ## 1. Cilj
 
@@ -17,13 +17,17 @@ Pobjeđuje igrač čiji je kralj posljednji ostao na ploči. Igra 2-12 igrača.
 
 Početne veličine, koje se mogu promijeniti nakon testiranja:
 
-| Igrača | Karta | Širina × visina | Polja |
+| Igrača | Karta | Širina × visina | Naroda na izbor |
 |---|---|---|---|
-| 2 | mali svijet | 16 × 11 | 176 |
-| 3-7 | srednji svijet | 22 × 13 | 286 |
-| 8-12 | veliki svijet | 30 × 17 | 510 |
+| 2 | Mali svijet | 16 × 11 | 2 |
+| 3 | Svijet za 3 igrača | 18 × 11 | 4 |
+| 4 | Svijet za 4 igrača | 20 × 11 | 5 |
+| 5 | Svijet za 5 igrača | 20 × 13 | 6 |
+| 6-7 | Srednji svijet | 22 × 13 | 7 |
+| 8-9 | Prošireni svijet | 26 × 15 | 10 |
+| 10-12 | Veliki svijet | 30 × 17 | 12 |
 
-- Mala i srednja karta imaju okvir mora, da brodovi mogu oploviti cijelu kartu. Na svim kartama brodovi počinju na otvorenom moru.
+- Sve karte osim velike imaju okvir mora, da brodovi mogu oploviti cijelu kartu. Na svim kartama brodovi počinju na otvorenom moru.
 - Ako igrača ima manje nego naroda na karti, igraju narodi raspoređeni po cijeloj karti. U online sobi svatko može odabrati bilo koji slobodan narod s te karte, a tko ne odabere, dobiva ga ždrijebom.
 
 ## 3. Tijek kruga
@@ -96,6 +100,7 @@ Primjeri sa skice:
 | Figura | Bodovi | Kretanje | Preskače figure |
 |---|---|---|---|
 | Kralj | - | jedno polje u svim smjerovima | ne |
+| Mongolski kralj | - | kao skakač; znak mu je konj s krunom | da |
 | Dama | 9 | ravno i dijagonalno, neograničeno | ne |
 | Top | 5 | ravno, neograničeno | ne |
 | Lovac | 3 | dijagonalno, neograničeno | ne |
@@ -120,6 +125,12 @@ Primjeri sa skice (kralj je u središtu računanja, bez kopna i mora):
 
 - Pješak je dijagonalno do kralja, sjeverozapadno. Ide na sjever ili zapad. Uzima na sjeverozapadu, sjeveroistoku i jugozapadu.
 - Pješak je 3 polja istočno i 1 sjeverno od kralja. Ide samo na istok. Uzima na sjeveroistoku i jugoistoku.
+
+### Mongoli
+
+- Cijela mongolska vojska su skakači (konji).
+- I mongolski kralj kreće se kao skakač. Za sve ostalo vrijede ista pravila kao za druge kraljeve.
+- Udaljenost od sunca i od pješaka mjeri se i za njega u običnim kraljevim koracima.
 
 ### Brod i stražar
 
@@ -155,12 +166,76 @@ Igra završava neriješeno nakon 30 krugova zaredom bez ijednog uzimanja.
 
 ## 9. Početne vojske
 
-- Vrijednost vojske ovisi o početnom položaju: sredina karte (Rim, Perzija) 49 bodova, kutovi (Sijuksi, Inke, Kina, Polinežani) 33, ostali 40. To vrijedi za veliku kartu; na maloj i srednjoj svi imaju 40. Kralj se ne računa.
+- Vrijednost vojske ovisi o početnom položaju: sredina karte (Rim, Perzija) 49 bodova, kutovi (Sijuksi, Inke, Kina, Polinežani) 33, ostali 40. To vrijedi za veliku kartu; na ostalima svi imaju 40. Mongoli svugdje imaju 39, jer 13 konja vrijedi 39 bodova. Kralj se ne računa.
 - Vojske se mogu razlikovati. Slažemo ih unaprijed, a igrač dobiva vojsku svojeg naroda.
 - Broj figura nije propisan i može se razlikovati od naroda do naroda.
 - Kopnene figure počinju samo na kopnu, a brodovi samo na moru.
 
 Vojske predstavljaju stvarne narode iz raznih razdoblja povijesti. Broj figura uključuje kralja.
+
+Mali svijet:
+
+| Narod | Bodovi | Figura | Uz kralja ima |
+|---|---|---|---|
+| Maje | 40 | 13 | 2 dame, 4 lovca, 4 broda, 2 pješaka |
+| Kina | 40 | 14 | dama, 3 topa, 2 stražara, 5 brodova, 2 pješaka |
+
+Svijet za 3 igrača:
+
+| Narod | Bodovi | Figura | Uz kralja ima |
+|---|---|---|---|
+| Maje | 40 | 13 | 2 dame, 4 lovca, 4 broda, 2 pješaka |
+| Inke | 40 | 12 | 2 dame, 2 lovca, 2 deve, stražar, 4 broda |
+| Egipat | 40 | 12 | dama, top, 3 kočije, lovac, skakač, 4 broda |
+| Kina | 40 | 14 | dama, 3 topa, 2 stražara, 5 brodova, 2 pješaka |
+
+Svijet za 4 igrača:
+
+| Narod | Bodovi | Figura | Uz kralja ima |
+|---|---|---|---|
+| Maje | 40 | 13 | 2 dame, 4 lovca, 4 broda, 2 pješaka |
+| Inke | 40 | 12 | 2 dame, 2 lovca, 2 deve, stražar, 4 broda |
+| Rim | 40 | 10 | 2 dame, 2 topa, 2 lovca, 3 broda |
+| Indija | 40 | 13 | 2 dame, 2 slona, 8 brodova |
+| Kina | 40 | 14 | dama, 3 topa, 2 stražara, 5 brodova, 2 pješaka |
+
+Svijet za 5 igrača:
+
+| Narod | Bodovi | Figura | Uz kralja ima |
+|---|---|---|---|
+| Sijuksi | 40 | 11 | 2 dame, 2 lovca, 4 skakača, stražar, brod |
+| Inke | 40 | 12 | 2 dame, 2 lovca, 2 deve, stražar, 4 broda |
+| Rim | 40 | 10 | 2 dame, 2 topa, 2 lovca, 3 broda |
+| Egipat | 40 | 12 | dama, top, 3 kočije, lovac, skakač, 4 broda |
+| Mongoli | 39 | 14 | 13 skakača |
+| Polinežani | 40 | 13 | 2 dame, 3 lovca, 6 brodova, pješak |
+
+Srednji svijet:
+
+| Narod | Bodovi | Figura | Uz kralja ima |
+|---|---|---|---|
+| Sijuksi | 40 | 11 | 2 dame, 2 lovca, 4 skakača, stražar, brod |
+| Inke | 40 | 12 | 2 dame, 2 lovca, 2 deve, stražar, 4 broda |
+| Rim | 40 | 11 | 2 dame, 2 topa, 6 brodova |
+| Egipat | 40 | 12 | dama, top, 3 kočije, lovac, skakač, 4 broda |
+| Indija | 40 | 13 | 2 dame, 2 slona, 8 brodova |
+| Kina | 40 | 12 | dama, 3 topa, kočija, 2 stražara, 4 broda |
+| Polinežani | 40 | 13 | 2 dame, 3 lovca, 6 brodova, pješak |
+
+Prošireni svijet:
+
+| Narod | Bodovi | Figura | Uz kralja ima |
+|---|---|---|---|
+| Sijuksi | 40 | 11 | 2 dame, 2 lovca, 4 skakača, stražar, brod |
+| Inke | 40 | 12 | 2 dame, 2 lovca, 2 deve, stražar, 4 broda |
+| Vikinzi | 40 | 14 | dama, 2 topa, lovac, 2 skakača, 5 brodova, 2 pješaka |
+| Rim | 40 | 10 | 2 dame, 2 topa, 2 lovca, 3 broda |
+| Egipat | 40 | 12 | dama, top, 3 kočije, lovac, skakač, 4 broda |
+| Perzija | 40 | 9 | 2 dame, top, 2 kočije, skakač, slon, deva |
+| Indija | 40 | 13 | 2 dame, 2 slona, 8 brodova |
+| Mongoli | 39 | 14 | 13 skakača |
+| Kina | 40 | 12 | dama, 3 topa, kočija, 2 stražara, 4 broda |
+| Polinežani | 40 | 13 | 2 dame, 3 lovca, 6 brodova, pješak |
 
 Veliki svijet:
 
@@ -175,28 +250,9 @@ Veliki svijet:
 | Egipat | 40 | 12 | dama, top, 3 kočije, lovac, skakač, 4 broda |
 | Perzija | 49 | 12 | 2 dame, top, 2 kočije, skakač, 2 slona, 3 deve |
 | Indija | 40 | 11 | 2 dame, top, 3 slona, 4 broda |
-| Mongoli | 40 | 11 | dama, 2 topa, kočija, 4 skakača, deva, stražar |
+| Mongoli | 39 | 14 | 13 skakača |
 | Kina | 33 | 12 | 3 topa, kočija, 2 stražara, 5 brodova |
 | Polinežani | 33 | 15 | dama, 3 lovca, stražar, 4 broda, 5 pješaka |
-
-Srednji svijet:
-
-| Narod | Bodovi | Figura | Uz kralja ima |
-|---|---|---|---|
-| Sijuksi | 40 | 11 | 2 dame, 2 lovca, 4 skakača, stražar, brod |
-| Inke | 40 | 12 | 2 dame, 2 lovca, 2 deve, stražar, 4 broda |
-| Rim | 40 | 11 | 2 dame, 2 topa, 6 brodova |
-| Egipat | 40 | 12 | dama, top, 3 kočije, lovac, skakač, 4 broda |
-| Indija | 40 | 13 | 2 dame, 2 slona, 8 brodova |
-| Kina | 40 | 12 | dama, 3 topa, kočija, 2 stražara, 4 broda |
-| Polinežani | 40 | 13 | 2 dame, 3 lovca, 6 brodova, pješak |
-
-Mali svijet:
-
-| Narod | Bodovi | Figura | Uz kralja ima |
-|---|---|---|---|
-| Maje | 40 | 13 | 2 dame, 4 lovca, 4 broda, 2 pješaka |
-| Kina | 40 | 14 | dama, 3 topa, 2 stražara, 5 brodova, 2 pješaka |
 
 Sijuksi, Maje i Inke nemaju topove ni slonove.
 

@@ -2,14 +2,19 @@
 import { SVIJET2, NARODI2 } from './svijet2.js';
 import { SVIJET7, NARODI7 } from './svijet7.js';
 import { SVIJET12, NARODI12 } from './svijet12.js';
+import { SVIJET3, NARODI3, SVIJET4, NARODI4, SVIJET5, NARODI5, SVIJET9, NARODI9 } from './novisvjetovi.js';
 import { RAZMJESTAJ } from './razmjestaj.js';
 
 // igraca: za koliko je igrača karta. redoslijed: ako igrača ima manje nego naroda,
 // igraju prvi narodi s ovog popisa, tako da budu raspoređeni po cijeloj karti.
 export const KARTE = {
   svijet2: { naziv: 'Mali svijet', igraca: [2, 2], karta: SVIJET2, narodi: NARODI2, redoslijed: ['Maje', 'Kina'], razmjestaj: RAZMJESTAJ.svijet2 },
-  svijet7: { naziv: 'Srednji svijet', igraca: [3, 7], karta: SVIJET7, narodi: NARODI7, redoslijed: ['Sijuksi', 'Kina', 'Egipat', 'Polinežani', 'Inke', 'Indija', 'Rim'], razmjestaj: RAZMJESTAJ.svijet7 },
-  svijet12: { naziv: 'Veliki svijet', igraca: [8, 12], karta: SVIJET12, narodi: NARODI12, redoslijed: ['Sijuksi', 'Kina', 'Egipat', 'Polinežani', 'Inke', 'Rim', 'Mongoli', 'Indija', 'Maje', 'Vikinzi', 'Perzija', 'Mali'], razmjestaj: RAZMJESTAJ.svijet12 },
+  svijet3: { naziv: 'Svijet za 3 igrača', igraca: [3, 3], karta: SVIJET3, narodi: NARODI3, redoslijed: ['Maje', 'Kina', 'Egipat', 'Inke'], razmjestaj: RAZMJESTAJ.svijet3 },
+  svijet4: { naziv: 'Svijet za 4 igrača', igraca: [4, 4], karta: SVIJET4, narodi: NARODI4, redoslijed: ['Maje', 'Kina', 'Rim', 'Inke', 'Indija'], razmjestaj: RAZMJESTAJ.svijet4 },
+  svijet5: { naziv: 'Svijet za 5 igrača', igraca: [5, 5], karta: SVIJET5, narodi: NARODI5, redoslijed: ['Sijuksi', 'Mongoli', 'Egipat', 'Polinežani', 'Inke', 'Rim'], razmjestaj: RAZMJESTAJ.svijet5 },
+  svijet7: { naziv: 'Srednji svijet', igraca: [6, 7], karta: SVIJET7, narodi: NARODI7, redoslijed: ['Sijuksi', 'Kina', 'Egipat', 'Polinežani', 'Inke', 'Indija', 'Rim'], razmjestaj: RAZMJESTAJ.svijet7 },
+  svijet9: { naziv: 'Prošireni svijet', igraca: [8, 9], karta: SVIJET9, narodi: NARODI9, redoslijed: ['Sijuksi', 'Kina', 'Egipat', 'Polinežani', 'Inke', 'Vikinzi', 'Mongoli', 'Indija', 'Perzija', 'Rim'], razmjestaj: RAZMJESTAJ.svijet9 },
+  svijet12: { naziv: 'Veliki svijet', igraca: [10, 12], karta: SVIJET12, narodi: NARODI12, redoslijed: ['Sijuksi', 'Kina', 'Egipat', 'Polinežani', 'Inke', 'Rim', 'Mongoli', 'Indija', 'Maje', 'Vikinzi', 'Perzija', 'Mali'], razmjestaj: RAZMJESTAJ.svijet12 },
 };
 export const NAJMANJE_IGRACA = 2;
 export const NAJVISE_IGRACA = 12;

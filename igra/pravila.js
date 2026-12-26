@@ -1,9 +1,9 @@
 // MOZAK IGRE: samo pravila, bez izgleda i bez interneta.
 // Isti kod kasnije koriste i preglednik i server.
 // Stanje igre je običan objekt, a funkcije ga nikad ne mijenjaju, nego vraćaju novo.
-import { FIGURE, PROMOCIJE, RAVNO, DIJAGONALNO } from './podaci/figure.js';
+import { FIGURE, KRALJ_NA_KONJU, PROMOCIJE, RAVNO, DIJAGONALNO } from './podaci/figure.js';
 
-export const VERZIJA_PRAVILA = '0.7';
+export const VERZIJA_PRAVILA = '0.8';
 export const SEKUNDI_PO_KRUGU = 40;
 export const KRUGOVA_DO_REMIJA = 30;
 
@@ -16,6 +16,7 @@ const naPloci = (s, r, c) => r >= 0 && c >= 0 && r < s.visina && c < s.sirina;
 const jeSunce = (s, r, c) => s.sunce.r === r && s.sunce.c === c;
 export const jeKopno = (s, r, c) => s.teren[r][c] === '#';
 export const figuraNa = (s, r, c) => s.figure.find((f) => f.r === r && f.c === c) ?? null;
+export const opisFigure = (s, f) => (f.tip === 'K' && s.igraci[f.igrac].kraljSkace ? KRALJ_NA_KONJU : FIGURE[f.tip]);
 export const kraljOd = (s, igrac) => s.figure.find((f) => f.tip === 'K' && f.igrac === igrac) ?? null;
 
 // Naziv polja: stupci a, b ... z, aa, ab ...; redovi se broje od juga.
@@ -26,7 +27,7 @@ export function nazivPolja(s, { r, c }) {
 
 // ---------- početak igre ----------
 
-// figure: [{ tip, igrac, r, c }], igraci: [{ ime }]
+// figure: [{ tip, igrac, r, c }], igraci: [{ ime, kraljSkace? }]
 export function novaIgra({ karta, igraci, figure, sunce }) {
   if (karta.visina % 2 === 0) throw new Error('Broj paralela mora biti neparan.');
   const s = {
@@ -37,7 +38,7 @@ export function novaIgra({ karta, igraci, figure, sunce }) {
     teren: karta.teren,
     krug: 1,
     krugovaBezUzimanja: 0,
-    igraci: igraci.map((i) => ({ ime: i.ime, ziv: true, uzeo: 0, zadnjaFigura: null })),
+    igraci: igraci.map((i) => ({ ime: i.ime, kraljSkace: !!i.kraljSkace, ziv: true, uzeo: 0, zadnjaFigura: null })),
     figure: figure.map((f, id) => ({ id, tip: f.tip, igrac: f.igrac, r: f.r, c: f.c })),
     sunce: { r: -1, c: -1 },
     promocija: null, // id pješaka koji čeka izbor figure
@@ -80,7 +81,7 @@ function putDopusten(s, od, koraci) {
 // "nadji" je način traženja figure na polju; alati mogu dati brži.
 export function doseg(s, f, nadji = figuraNa) {
   if (f.tip === 'P') return dosegPjesaka(s, f, nadji);
-  const opis = FIGURE[f.tip];
+  const opis = opisFigure(s, f);
   const cilj = [];
   const dodaj = (r, c) => {
     if (nadji(s, r, c)?.igrac !== f.igrac) cilj.push({ r, c });

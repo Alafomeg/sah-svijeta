@@ -8,7 +8,8 @@
     "mreza": "node server/server.js --mreza",
     "test": "node --test testovi/*.test.js",
     "razmjestaj": "node alati/razmjestaj.js",
-    "karta": "node alati/nacrtaj-kartu.js"
+    "karta": "node alati/nacrtaj-kartu.js",
+    "dokumenti": "node alati/zapisi-karte.js"
   },
   "engines": {
     "node": ">=22 <27"

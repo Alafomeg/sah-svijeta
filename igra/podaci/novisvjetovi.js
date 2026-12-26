@@ -1,0 +1,107 @@
+// Karte između malog i srednjeg te između srednjeg i velikog svijeta.
+// Karta je nacrtana slovima, s okvirom mora: točka je more, a slova su kopno:
+//   L led, S Sjeverna Amerika, J Južna Amerika, E Europa, F Afrika, A Azija, O Oceanija
+// kopno: polja na kojima vojska počinje, "redak:stupci", brojeno od 0 zajedno s okvirom.
+// Mjesta brodova sam bira alati/razmjestaj.js.
+import { nacrtana } from './pomocno.js';
+
+const BOJA = { Sijuksi: '#9c3d1e', Maje: '#1c7048', Inke: '#642d96', Vikinzi: '#1d3f86', Rim: '#b01a2e', Egipat: '#7d5c00', Perzija: '#0a6d78', Indija: '#bd4b0c', Mongoli: '#4a5a1c', Kina: '#98205f', Polinežani: '#3a3aa6' };
+const narod = (ime, vojska, brodova, kopno, ostalo) => ({ ime, boja: BOJA[ime], bodovi: 40, vojska, brodova, kopno, ...ostalo });
+
+// Cijela vojska su konji, a kralj se kreće kao skakač. 13 konja vrijedi 39 bodova.
+const mongoli = (kopno) => narod('Mongoli', 'K' + 'S'.repeat(13), 0, kopno, { bodovi: 39, kraljSkace: true });
+
+export const SVIJET3 = nacrtana('svijet3', [
+  '..................',
+  '..SSS.LL..AAAAA...',
+  '.SSSS...EEAAAAAA..',
+  '..SSS...EEAAAAAA..',
+  '...S....E.AAAAA...',
+  '....J..FFF.A.A....',
+  '....JJ.FFFF.A.....',
+  '....JJJ.FFF....OO.',
+  '....JJ..FF....OOO.',
+  '....J...F......O..',
+  '..................',
+]);
+export const NARODI3 = [
+  narod('Maje', 'KDDLLLLPP', 4, '1:2-4 2:2-4 3:2-4'),
+  narod('Inke', 'KDDLLEEG', 4, '5:4 6:4-5 7:4-6 8:4-5'),
+  narod('Egipat', 'KDTOOOLS', 4, '5:7-9 6:7-10 7:8'),
+  narod('Kina', 'KDTTTGGPP', 5, '1:12-14 2:12-15 3:13-14'),
+];
+
+export const SVIJET4 = nacrtana('svijet4', [
+  '....................',
+  '..SSSS.LL..AAAAAAA..',
+  '.SSSSS...EEAAAAAA...',
+  '..SSSS..EEEAAAAAA...',
+  '...SS...E.E.AAAAA...',
+  '....S..FFFF.AA.A....',
+  '.....JJ.FFFF.A..A...',
+  '.....JJJ.FFF.A...OO.',
+  '.....JJJ.FF.....OOO.',
+  '.....J...F.......O..',
+  '....................',
+]);
+export const NARODI4 = [
+  narod('Maje', 'KDDLLLLPP', 4, '1:3-5 2:3-5 3:3-5'),
+  narod('Inke', 'KDDLLEEG', 4, '6:5-6 7:5-7 8:5-7'),
+  narod('Rim', 'KDDTTLL', 3, '2:9-10 3:8-10 4:8,10'),
+  narod('Indija', 'KDDNN', 8, '4:12-13 5:12-13 6:13'),
+  narod('Kina', 'KDTTTGGPP', 5, '1:14-17 2:14-16 3:15-16'),
+];
+
+export const SVIJET5 = nacrtana('svijet5', [
+  '....................',
+  '...SSS.LL..AAAAAAA..',
+  '.SSSSSS...EAAAAAAA..',
+  '..SSSS..EEEAAAAAAA..',
+  '..SSS...EEE.AAAAA...',
+  '...SS......AAA.A....',
+  '....S..FFFF.A..A....',
+  '.....J.FFFFF..A.....',
+  '.....JJJ.FFF....OO..',
+  '.....JJJ.FFF...OOO..',
+  '.....JJ..FF....OOO..',
+  '.....J...F..........',
+  '....................',
+]);
+export const NARODI5 = [
+  narod('Sijuksi', 'KDDSSSSLLG', 1, '1:3-5 2:2-5 3:3-5'),
+  narod('Inke', 'KDDLLEEG', 4, '8:5-7 9:5-7 10:5-6'),
+  narod('Rim', 'KDDTTLL', 3, '2:10 3:8-10 4:8-10'),
+  narod('Egipat', 'KDTOOOLS', 4, '7:8-11 8:9-11 9:10'),
+  mongoli('1:12-17 2:13-17 3:14-16'),
+  narod('Polinežani', 'KDDLLLP', 6, '8:16-17 9:15-17 10:15-16'),
+];
+
+export const SVIJET9 = nacrtana('svijet9', [
+  '..........................',
+  '...SSSS.LLL....AAAAAAAAA..',
+  '.SSSSSS.LL.EE.AAAAAAAAAA..',
+  '..SSSSSS..EEEEAAAAAAAAA...',
+  '..SSSSS...EEEEAAAAAAAAA...',
+  '...SSS...EEEE.AAAAAAAA....',
+  '....SS...E.EE.AAAAAAA.A...',
+  '.....S..FFFFFF.AA.AAA.....',
+  '......J.FFFFFF.AA..A......',
+  '......JJJ.FFFFF.A...A.....',
+  '......JJJJ.FFFF.....A.OO..',
+  '......JJJ..FFF......OOOO..',
+  '......JJ....FF.F....OOOO..',
+  '......J.....F........O..O.',
+  '..........................',
+]);
+export const NARODI9 = [
+  narod('Sijuksi', 'KDDSSSSLLG', 1, '1:3-5 2:3-5 3:3-6'),
+  narod('Inke', 'KDDLLEEG', 4, '9:6-8 10:6-8 11:6-7'),
+  narod('Vikinzi', 'KDTTSSLPP', 5, '1:8-10 2:9,11-12 3:10-12'),
+  narod('Rim', 'KDDTTLL', 3, '5:9-12 6:9,11-12'),
+  narod('Egipat', 'KDTOOOLS', 4, '8:9-12 9:10-13'),
+  narod('Perzija', 'KDDTOOSNE', 0, '3:14-16 4:14-16 5:14-16'),
+  narod('Indija', 'KDDNN', 8, '7:15-16 8:15-16 9:16'),
+  mongoli('1:17-22 2:18-23 3:19-20'),
+  narod('Kina', 'KDTTTOGG', 4, '5:19-21 6:18-20 7:19-20'),
+  narod('Polinežani', 'KDDLLLP', 6, '11:21-23 12:20-23'),
+];

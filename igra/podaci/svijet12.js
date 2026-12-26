@@ -35,7 +35,7 @@ export const NARODI12 = [
   { ime: 'Egipat', boja: '#7d5c00', bodovi: 40, vojska: 'KDTOOOLS', brodova: 4, kopno: '7:16 8:16-17 9:16-18 10:16-17', more: '7:17 8:18 10:18 11:18' },
   { ime: 'Perzija', boja: '#0a6d78', bodovi: 49, vojska: 'KDDTOOSNNEEE', brodova: 0, kopno: '2:19-21 3:19-21 4:19-21 5:19-21', more: '' },
   { ime: 'Indija', boja: '#bd4b0c', bodovi: 40, vojska: 'KDDTNNN', brodova: 4, kopno: '7:20-21 8:20-21 9:20-21 10:21', more: '8:22 9:22 10:20,22' },
-  { ime: 'Mongoli', boja: '#4a5a1c', bodovi: 40, vojska: 'KDTTOSSSSEG', brodova: 0, kopno: '1:23-27 2:23-28', more: '' },
+  { ime: 'Mongoli', boja: '#4a5a1c', bodovi: 39, kraljSkace: true, vojska: 'KSSSSSSSSSSSSS', brodova: 0, kopno: '1:22-27 2:23-28 3:24-25', more: '' },
   { ime: 'Kina', boja: '#98205f', bodovi: 33, vojska: 'KTTTOGG', brodova: 5, kopno: '4:23-24 5:23-24 6:23-24 7:23', more: '4:25 5:25 6:25 7:24-25' },
   { ime: 'Polinežani', boja: '#3a3aa6', bodovi: 33, vojska: 'KDLLLGPPPPP', brodova: 4, kopno: '12:24-26 13:23-27 14:23,25-26', more: '12:27 13:28 14:24,27' },
 ];

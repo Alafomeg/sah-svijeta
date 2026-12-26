@@ -51,7 +51,8 @@ ${ploha.join('')}${sah.join('')}
 // Unutrašnjost jedne figure, u polju 56 × 56.
 export function figuraSvg(f, narodi) {
   const kralj = f.tip === 'K';
-  return `<circle cx="28" cy="29.5" r="25" fill="#000" opacity=".28"/><circle cx="28" cy="28" r="24.5" fill="${narodi[f.igrac].boja}" stroke="${kralj ? '#ffd54a' : '#fff8e6'}" stroke-width="${kralj ? 4 : 1.5}"/><g class="simbol" transform="translate(10 9.5) scale(.75)">${SIMBOLI[f.tip]}</g>`;
+  const znak = kralj && narodi[f.igrac].kraljSkace ? 'kraljNaKonju' : f.tip;
+  return `<circle cx="28" cy="29.5" r="25" fill="#000" opacity=".28"/><circle cx="28" cy="28" r="24.5" fill="${narodi[f.igrac].boja}" stroke="${kralj ? '#ffd54a' : '#fff8e6'}" stroke-width="${kralj ? 4 : 1.5}"/><g class="simbol" transform="translate(10 9.5) scale(.75)">${SIMBOLI[znak]}</g>`;
 }
 
 export const SUNCE = `<g transform="translate(28 28)" fill="#ffb300" stroke="#a85b00" stroke-width="1.2">${Array.from({ length: 12 }, (_, i) => `<path d="m-4-17 4-9 4 9z" transform="rotate(${i * 30})"/>`).join('')}<circle r="15" fill="#ffd23e"/></g>`;

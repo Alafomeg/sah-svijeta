@@ -13,6 +13,7 @@
 | `npm run mreza` | igra i za mobitele na istom Wi-Fi-ju |
 | `npm test` | sve automatske provjere |
 | `npm run razmjestaj` | ponovno slaže početni razmještaj nakon promjene karte ili vojske |
+| `npm run dokumenti` | zatim osvježava KARTE.md i popis vojski u PRAVILA.md |
 
 ## Mape
 

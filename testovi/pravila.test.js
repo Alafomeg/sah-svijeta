@@ -59,6 +59,25 @@ test('kočija mora preskočiti točno jednu figuru', () => {
   assert.deepEqual(polja(s, 0, 0), ['0,3', '0,4', '0,5']);
 });
 
+test('mongolski kralj kreće se kao skakač i smije dva puta zaredom', () => {
+  const s = novaIgra({
+    karta: { id: 'test', sirina: 7, visina: 7, teren: kopno(7, 7) },
+    igraci: [{ ime: 'Mongoli', kraljSkace: true }, { ime: 'Kina' }],
+    figure: [{ tip: 'K', igrac: 0, r: 3, c: 3 }, { tip: 'P', igrac: 0, r: 2, c: 3 }, { tip: 'K', igrac: 1, r: 1, c: 4 }], sunce: { r: 0, c: 0 },
+  });
+  assert.deepEqual(polja(s, 3, 3), ['1,2', '1,4', '2,1', '2,5', '4,1', '4,5', '5,2', '5,4']);
+  assert.deepEqual(polja(s, 1, 4), ['0,3', '0,4', '0,5', '1,3', '1,5', '2,3', '2,4', '2,5']);
+  const { stanje } = odigrajKrug(s, { 0: potez(s, 3, 3, 4, 5) });
+  assert.ok(dopusteniPotezi(stanje, 0).some((p) => p.figura === id(stanje, 4, 5)));
+  assert.deepEqual(odigrajKrug(s, { 0: potez(s, 3, 3, 1, 4) }).stanje.kraj, { pobjednik: 0 });
+});
+
+test('Mongoli su na svakoj karti samo konji i kralj na konju', () => {
+  const s = Object.values(KARTE).flatMap((k) => k.narodi.filter((n) => n.ime === 'Mongoli'));
+  assert.equal(s.length, 3);
+  for (const n of s) assert.ok(n.kraljSkace && /^KS{13}$/.test(n.vojska) && !n.brodova);
+});
+
 test('deva staje na svako drugo polje i preskače', () => {
   const s = ploca(kopno(3, 9), 'E0@0,0 P0@0,1 S1@0,4 K0@2,0 K1@2,8', { sunce: { r: 1, c: 8 } });
   assert.deepEqual(polja(s, 0, 0), ['0,2', '0,4', '0,6', '0,8']);
@@ -206,7 +225,7 @@ for (let n = 2; n <= 12; n++) test(`${n} igrača: svi narodi postoje i nijedan k
   for (let i = 0; i < n; i++) for (const p of dopusteniPotezi(s, i)) assert.notEqual(figuraNa(s, p.na.r, p.na.c)?.tip, 'K');
 });
 
-test('brodovi na svim kartama počinju na otvorenom moru, a male karte imaju okvir mora', () => {
+test('brodovi na svim kartama počinju na otvorenom moru, a sve karte osim velike imaju okvir mora', () => {
   for (const { karta, razmjestaj } of Object.values(KARTE)) {
     const more = [razmjestaj.find((f) => f.tip === 'B')];
     const vidjeno = new Set([more[0].r + ',' + more[0].c]);
@@ -215,7 +234,7 @@ test('brodovi na svim kartama počinju na otvorenom moru, a male karte imaju okv
       if (karta.teren[r]?.[c] === '~' && !vidjeno.has(r + ',' + c)) { vidjeno.add(r + ',' + c); more.push({ r, c }); }
     }
     for (const f of razmjestaj) if (f.tip === 'B') assert.ok(vidjeno.has(f.r + ',' + f.c), karta.id);
-    if (karta.okvir) assert.ok(/^~+$/.test(karta.teren[0]) && /^~+$/.test(karta.teren.at(-1)) && karta.teren.every((x) => x[0] === '~' && x.at(-1) === '~'));
+    if (karta.id !== 'svijet12') assert.ok(/^~+$/.test(karta.teren[0]) && /^~+$/.test(karta.teren.at(-1)) && karta.teren.every((x) => x[0] === '~' && x.at(-1) === '~'));
   }
 });
 
@@ -275,5 +294,5 @@ test('ni u jednoj kombinaciji naroda kralj nije napadnut na početku', () => {
     }
     kombinacija++;
   }
-  assert.equal(kombinacija, 894);
+  assert.equal(kombinacija, 158);
 });

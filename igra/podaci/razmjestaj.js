@@ -29,6 +29,197 @@ export const RAZMJESTAJ = {
     { tip: 'T', igrac: 1, r: 4, c: 11 }, // Kina
     { tip: 'T', igrac: 1, r: 4, c: 12 }, // Kina
   ],
+  svijet3: [
+    { tip: 'D', igrac: 0, r: 1, c: 2 }, // Maje
+    { tip: 'L', igrac: 0, r: 1, c: 3 }, // Maje
+    { tip: 'L', igrac: 0, r: 1, c: 4 }, // Maje
+    { tip: 'D', igrac: 0, r: 2, c: 2 }, // Maje
+    { tip: 'K', igrac: 0, r: 2, c: 3 }, // Maje
+    { tip: 'L', igrac: 0, r: 2, c: 4 }, // Maje
+    { tip: 'P', igrac: 0, r: 3, c: 2 }, // Maje
+    { tip: 'L', igrac: 0, r: 3, c: 3 }, // Maje
+    { tip: 'P', igrac: 0, r: 3, c: 4 }, // Maje
+    { tip: 'E', igrac: 1, r: 5, c: 4 }, // Inke
+    { tip: 'K', igrac: 1, r: 6, c: 4 }, // Inke
+    { tip: 'D', igrac: 1, r: 6, c: 5 }, // Inke
+    { tip: 'G', igrac: 1, r: 7, c: 4 }, // Inke
+    { tip: 'D', igrac: 1, r: 7, c: 5 }, // Inke
+    { tip: 'E', igrac: 1, r: 7, c: 6 }, // Inke
+    { tip: 'L', igrac: 1, r: 8, c: 4 }, // Inke
+    { tip: 'L', igrac: 1, r: 8, c: 5 }, // Inke
+    { tip: 'D', igrac: 2, r: 5, c: 7 }, // Egipat
+    { tip: 'K', igrac: 2, r: 5, c: 8 }, // Egipat
+    { tip: 'O', igrac: 2, r: 5, c: 9 }, // Egipat
+    { tip: 'S', igrac: 2, r: 6, c: 7 }, // Egipat
+    { tip: 'O', igrac: 2, r: 6, c: 8 }, // Egipat
+    { tip: 'O', igrac: 2, r: 6, c: 9 }, // Egipat
+    { tip: 'T', igrac: 2, r: 6, c: 10 }, // Egipat
+    { tip: 'L', igrac: 2, r: 7, c: 8 }, // Egipat
+    { tip: 'T', igrac: 3, r: 1, c: 12 }, // Kina
+    { tip: 'G', igrac: 3, r: 1, c: 13 }, // Kina
+    { tip: 'G', igrac: 3, r: 1, c: 14 }, // Kina
+    { tip: 'P', igrac: 3, r: 2, c: 12 }, // Kina
+    { tip: 'T', igrac: 3, r: 2, c: 13 }, // Kina
+    { tip: 'K', igrac: 3, r: 2, c: 14 }, // Kina
+    { tip: 'D', igrac: 3, r: 2, c: 15 }, // Kina
+    { tip: 'P', igrac: 3, r: 3, c: 13 }, // Kina
+    { tip: 'T', igrac: 3, r: 3, c: 14 }, // Kina
+    { tip: 'B', igrac: 1, r: 9, c: 3 }, // Inke
+    { tip: 'B', igrac: 1, r: 7, c: 3 }, // Inke
+    { tip: 'B', igrac: 2, r: 4, c: 9 }, // Egipat
+    { tip: 'B', igrac: 0, r: 1, c: 1 }, // Maje
+    { tip: 'B', igrac: 1, r: 5, c: 3 }, // Inke
+    { tip: 'B', igrac: 3, r: 4, c: 17 }, // Kina
+    { tip: 'B', igrac: 2, r: 8, c: 11 }, // Egipat
+    { tip: 'B', igrac: 3, r: 1, c: 16 }, // Kina
+    { tip: 'B', igrac: 3, r: 2, c: 16 }, // Kina
+    { tip: 'B', igrac: 0, r: 1, c: 0 }, // Maje
+    { tip: 'B', igrac: 3, r: 1, c: 15 }, // Kina
+    { tip: 'B', igrac: 3, r: 5, c: 16 }, // Kina
+    { tip: 'B', igrac: 1, r: 10, c: 3 }, // Inke
+    { tip: 'B', igrac: 0, r: 3, c: 0 }, // Maje
+    { tip: 'B', igrac: 0, r: 4, c: 1 }, // Maje
+    { tip: 'B', igrac: 2, r: 5, c: 10 }, // Egipat
+    { tip: 'B', igrac: 2, r: 5, c: 12 }, // Egipat
+  ],
+  svijet4: [
+    { tip: 'L', igrac: 0, r: 1, c: 3 }, // Maje
+    { tip: 'L', igrac: 0, r: 1, c: 4 }, // Maje
+    { tip: 'D', igrac: 0, r: 1, c: 5 }, // Maje
+    { tip: 'P', igrac: 0, r: 2, c: 3 }, // Maje
+    { tip: 'K', igrac: 0, r: 2, c: 4 }, // Maje
+    { tip: 'P', igrac: 0, r: 2, c: 5 }, // Maje
+    { tip: 'L', igrac: 0, r: 3, c: 3 }, // Maje
+    { tip: 'L', igrac: 0, r: 3, c: 4 }, // Maje
+    { tip: 'D', igrac: 0, r: 3, c: 5 }, // Maje
+    { tip: 'L', igrac: 1, r: 6, c: 5 }, // Inke
+    { tip: 'E', igrac: 1, r: 6, c: 6 }, // Inke
+    { tip: 'G', igrac: 1, r: 7, c: 5 }, // Inke
+    { tip: 'K', igrac: 1, r: 7, c: 6 }, // Inke
+    { tip: 'E', igrac: 1, r: 7, c: 7 }, // Inke
+    { tip: 'L', igrac: 1, r: 8, c: 5 }, // Inke
+    { tip: 'D', igrac: 1, r: 8, c: 6 }, // Inke
+    { tip: 'D', igrac: 1, r: 8, c: 7 }, // Inke
+    { tip: 'L', igrac: 2, r: 2, c: 9 }, // Rim
+    { tip: 'K', igrac: 2, r: 2, c: 10 }, // Rim
+    { tip: 'D', igrac: 2, r: 3, c: 8 }, // Rim
+    { tip: 'D', igrac: 2, r: 3, c: 9 }, // Rim
+    { tip: 'L', igrac: 2, r: 3, c: 10 }, // Rim
+    { tip: 'T', igrac: 2, r: 4, c: 8 }, // Rim
+    { tip: 'T', igrac: 2, r: 4, c: 10 }, // Rim
+    { tip: 'K', igrac: 3, r: 4, c: 12 }, // Indija
+    { tip: 'D', igrac: 3, r: 4, c: 13 }, // Indija
+    { tip: 'D', igrac: 3, r: 5, c: 12 }, // Indija
+    { tip: 'N', igrac: 3, r: 5, c: 13 }, // Indija
+    { tip: 'N', igrac: 3, r: 6, c: 13 }, // Indija
+    { tip: 'G', igrac: 4, r: 1, c: 14 }, // Kina
+    { tip: 'D', igrac: 4, r: 1, c: 15 }, // Kina
+    { tip: 'T', igrac: 4, r: 1, c: 16 }, // Kina
+    { tip: 'T', igrac: 4, r: 1, c: 17 }, // Kina
+    { tip: 'P', igrac: 4, r: 2, c: 14 }, // Kina
+    { tip: 'G', igrac: 4, r: 2, c: 15 }, // Kina
+    { tip: 'K', igrac: 4, r: 2, c: 16 }, // Kina
+    { tip: 'P', igrac: 4, r: 3, c: 15 }, // Kina
+    { tip: 'T', igrac: 4, r: 3, c: 16 }, // Kina
+    { tip: 'B', igrac: 1, r: 7, c: 4 }, // Inke
+    { tip: 'B', igrac: 1, r: 9, c: 6 }, // Inke
+    { tip: 'B', igrac: 2, r: 2, c: 7 }, // Rim
+    { tip: 'B', igrac: 4, r: 2, c: 17 }, // Kina
+    { tip: 'B', igrac: 0, r: 1, c: 1 }, // Maje
+    { tip: 'B', igrac: 1, r: 8, c: 4 }, // Inke
+    { tip: 'B', igrac: 4, r: 2, c: 18 }, // Kina
+    { tip: 'B', igrac: 3, r: 8, c: 12 }, // Indija
+    { tip: 'B', igrac: 3, r: 7, c: 15 }, // Indija
+    { tip: 'B', igrac: 3, r: 5, c: 14 }, // Indija
+    { tip: 'B', igrac: 4, r: 1, c: 19 }, // Kina
+    { tip: 'B', igrac: 3, r: 7, c: 14 }, // Indija
+    { tip: 'B', igrac: 3, r: 8, c: 13 }, // Indija
+    { tip: 'B', igrac: 3, r: 8, c: 11 }, // Indija
+    { tip: 'B', igrac: 0, r: 4, c: 2 }, // Maje
+    { tip: 'B', igrac: 4, r: 3, c: 17 }, // Kina
+    { tip: 'B', igrac: 3, r: 6, c: 14 }, // Indija
+    { tip: 'B', igrac: 3, r: 7, c: 12 }, // Indija
+    { tip: 'B', igrac: 4, r: 5, c: 17 }, // Kina
+    { tip: 'B', igrac: 1, r: 9, c: 7 }, // Inke
+    { tip: 'B', igrac: 0, r: 5, c: 3 }, // Maje
+    { tip: 'B', igrac: 0, r: 3, c: 1 }, // Maje
+    { tip: 'B', igrac: 2, r: 2, c: 8 }, // Rim
+    { tip: 'B', igrac: 2, r: 1, c: 9 }, // Rim
+  ],
+  svijet5: [
+    { tip: 'S', igrac: 0, r: 1, c: 3 }, // Sijuksi
+    { tip: 'D', igrac: 0, r: 1, c: 4 }, // Sijuksi
+    { tip: 'G', igrac: 0, r: 1, c: 5 }, // Sijuksi
+    { tip: 'D', igrac: 0, r: 2, c: 2 }, // Sijuksi
+    { tip: 'S', igrac: 0, r: 2, c: 3 }, // Sijuksi
+    { tip: 'K', igrac: 0, r: 2, c: 4 }, // Sijuksi
+    { tip: 'S', igrac: 0, r: 2, c: 5 }, // Sijuksi
+    { tip: 'L', igrac: 0, r: 3, c: 3 }, // Sijuksi
+    { tip: 'S', igrac: 0, r: 3, c: 4 }, // Sijuksi
+    { tip: 'L', igrac: 0, r: 3, c: 5 }, // Sijuksi
+    { tip: 'E', igrac: 1, r: 8, c: 5 }, // Inke
+    { tip: 'L', igrac: 1, r: 8, c: 6 }, // Inke
+    { tip: 'G', igrac: 1, r: 8, c: 7 }, // Inke
+    { tip: 'K', igrac: 1, r: 9, c: 5 }, // Inke
+    { tip: 'D', igrac: 1, r: 9, c: 6 }, // Inke
+    { tip: 'D', igrac: 1, r: 9, c: 7 }, // Inke
+    { tip: 'L', igrac: 1, r: 10, c: 5 }, // Inke
+    { tip: 'E', igrac: 1, r: 10, c: 6 }, // Inke
+    { tip: 'L', igrac: 2, r: 2, c: 10 }, // Rim
+    { tip: 'L', igrac: 2, r: 3, c: 8 }, // Rim
+    { tip: 'D', igrac: 2, r: 3, c: 9 }, // Rim
+    { tip: 'K', igrac: 2, r: 3, c: 10 }, // Rim
+    { tip: 'D', igrac: 2, r: 4, c: 8 }, // Rim
+    { tip: 'T', igrac: 2, r: 4, c: 9 }, // Rim
+    { tip: 'T', igrac: 2, r: 4, c: 10 }, // Rim
+    { tip: 'O', igrac: 3, r: 7, c: 8 }, // Egipat
+    { tip: 'O', igrac: 3, r: 7, c: 9 }, // Egipat
+    { tip: 'D', igrac: 3, r: 7, c: 10 }, // Egipat
+    { tip: 'T', igrac: 3, r: 7, c: 11 }, // Egipat
+    { tip: 'S', igrac: 3, r: 8, c: 9 }, // Egipat
+    { tip: 'K', igrac: 3, r: 8, c: 10 }, // Egipat
+    { tip: 'O', igrac: 3, r: 8, c: 11 }, // Egipat
+    { tip: 'L', igrac: 3, r: 9, c: 10 }, // Egipat
+    { tip: 'S', igrac: 4, r: 1, c: 12 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 1, c: 13 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 1, c: 14 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 1, c: 15 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 1, c: 16 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 1, c: 17 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 2, c: 13 }, // Mongoli
+    { tip: 'K', igrac: 4, r: 2, c: 14 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 2, c: 15 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 2, c: 16 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 2, c: 17 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 3, c: 14 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 3, c: 15 }, // Mongoli
+    { tip: 'S', igrac: 4, r: 3, c: 16 }, // Mongoli
+    { tip: 'D', igrac: 5, r: 8, c: 16 }, // Polinežani
+    { tip: 'L', igrac: 5, r: 8, c: 17 }, // Polinežani
+    { tip: 'P', igrac: 5, r: 9, c: 15 }, // Polinežani
+    { tip: 'L', igrac: 5, r: 9, c: 16 }, // Polinežani
+    { tip: 'K', igrac: 5, r: 9, c: 17 }, // Polinežani
+    { tip: 'L', igrac: 5, r: 10, c: 15 }, // Polinežani
+    { tip: 'D', igrac: 5, r: 10, c: 16 }, // Polinežani
+    { tip: 'B', igrac: 1, r: 10, c: 4 }, // Inke
+    { tip: 'B', igrac: 2, r: 1, c: 9 }, // Rim
+    { tip: 'B', igrac: 3, r: 10, c: 11 }, // Egipat
+    { tip: 'B', igrac: 0, r: 1, c: 2 }, // Sijuksi
+    { tip: 'B', igrac: 2, r: 4, c: 11 }, // Rim
+    { tip: 'B', igrac: 5, r: 7, c: 18 }, // Polinežani
+    { tip: 'B', igrac: 5, r: 10, c: 18 }, // Polinežani
+    { tip: 'B', igrac: 3, r: 9, c: 12 }, // Egipat
+    { tip: 'B', igrac: 5, r: 12, c: 17 }, // Polinežani
+    { tip: 'B', igrac: 5, r: 9, c: 18 }, // Polinežani
+    { tip: 'B', igrac: 1, r: 11, c: 7 }, // Inke
+    { tip: 'B', igrac: 5, r: 8, c: 18 }, // Polinežani
+    { tip: 'B', igrac: 5, r: 11, c: 16 }, // Polinežani
+    { tip: 'B', igrac: 2, r: 1, c: 10 }, // Rim
+    { tip: 'B', igrac: 1, r: 8, c: 4 }, // Inke
+    { tip: 'B', igrac: 1, r: 11, c: 3 }, // Inke
+    { tip: 'B', igrac: 3, r: 10, c: 13 }, // Egipat
+    { tip: 'B', igrac: 3, r: 9, c: 13 }, // Egipat
+  ],
   svijet7: [
     { tip: 'B', igrac: 0, r: 1, c: 2 }, // Sijuksi
     { tip: 'S', igrac: 0, r: 1, c: 3 }, // Sijuksi
@@ -115,159 +306,284 @@ export const RAZMJESTAJ = {
     { tip: 'K', igrac: 6, r: 10, c: 18 }, // Polinežani
     { tip: 'D', igrac: 6, r: 10, c: 19 }, // Polinežani
   ],
+  svijet9: [
+    { tip: 'S', igrac: 0, r: 1, c: 3 }, // Sijuksi
+    { tip: 'G', igrac: 0, r: 1, c: 4 }, // Sijuksi
+    { tip: 'L', igrac: 0, r: 1, c: 5 }, // Sijuksi
+    { tip: 'D', igrac: 0, r: 2, c: 3 }, // Sijuksi
+    { tip: 'K', igrac: 0, r: 2, c: 4 }, // Sijuksi
+    { tip: 'L', igrac: 0, r: 2, c: 5 }, // Sijuksi
+    { tip: 'S', igrac: 0, r: 3, c: 3 }, // Sijuksi
+    { tip: 'S', igrac: 0, r: 3, c: 4 }, // Sijuksi
+    { tip: 'S', igrac: 0, r: 3, c: 5 }, // Sijuksi
+    { tip: 'D', igrac: 0, r: 3, c: 6 }, // Sijuksi
+    { tip: 'E', igrac: 1, r: 9, c: 6 }, // Inke
+    { tip: 'L', igrac: 1, r: 9, c: 7 }, // Inke
+    { tip: 'E', igrac: 1, r: 9, c: 8 }, // Inke
+    { tip: 'D', igrac: 1, r: 10, c: 6 }, // Inke
+    { tip: 'K', igrac: 1, r: 10, c: 7 }, // Inke
+    { tip: 'G', igrac: 1, r: 10, c: 8 }, // Inke
+    { tip: 'D', igrac: 1, r: 11, c: 6 }, // Inke
+    { tip: 'L', igrac: 1, r: 11, c: 7 }, // Inke
+    { tip: 'S', igrac: 2, r: 1, c: 8 }, // Vikinzi
+    { tip: 'T', igrac: 2, r: 1, c: 9 }, // Vikinzi
+    { tip: 'D', igrac: 2, r: 1, c: 10 }, // Vikinzi
+    { tip: 'S', igrac: 2, r: 2, c: 9 }, // Vikinzi
+    { tip: 'K', igrac: 2, r: 2, c: 11 }, // Vikinzi
+    { tip: 'T', igrac: 2, r: 2, c: 12 }, // Vikinzi
+    { tip: 'P', igrac: 2, r: 3, c: 10 }, // Vikinzi
+    { tip: 'L', igrac: 2, r: 3, c: 11 }, // Vikinzi
+    { tip: 'P', igrac: 2, r: 3, c: 12 }, // Vikinzi
+    { tip: 'T', igrac: 3, r: 5, c: 9 }, // Rim
+    { tip: 'D', igrac: 3, r: 5, c: 10 }, // Rim
+    { tip: 'D', igrac: 3, r: 5, c: 11 }, // Rim
+    { tip: 'T', igrac: 3, r: 5, c: 12 }, // Rim
+    { tip: 'L', igrac: 3, r: 6, c: 9 }, // Rim
+    { tip: 'L', igrac: 3, r: 6, c: 11 }, // Rim
+    { tip: 'K', igrac: 3, r: 6, c: 12 }, // Rim
+    { tip: 'O', igrac: 4, r: 8, c: 9 }, // Egipat
+    { tip: 'O', igrac: 4, r: 8, c: 10 }, // Egipat
+    { tip: 'L', igrac: 4, r: 8, c: 11 }, // Egipat
+    { tip: 'K', igrac: 4, r: 8, c: 12 }, // Egipat
+    { tip: 'D', igrac: 4, r: 9, c: 10 }, // Egipat
+    { tip: 'T', igrac: 4, r: 9, c: 11 }, // Egipat
+    { tip: 'S', igrac: 4, r: 9, c: 12 }, // Egipat
+    { tip: 'O', igrac: 4, r: 9, c: 13 }, // Egipat
+    { tip: 'O', igrac: 5, r: 3, c: 14 }, // Perzija
+    { tip: 'D', igrac: 5, r: 3, c: 15 }, // Perzija
+    { tip: 'N', igrac: 5, r: 3, c: 16 }, // Perzija
+    { tip: 'E', igrac: 5, r: 4, c: 14 }, // Perzija
+    { tip: 'S', igrac: 5, r: 4, c: 15 }, // Perzija
+    { tip: 'T', igrac: 5, r: 4, c: 16 }, // Perzija
+    { tip: 'O', igrac: 5, r: 5, c: 14 }, // Perzija
+    { tip: 'K', igrac: 5, r: 5, c: 15 }, // Perzija
+    { tip: 'D', igrac: 5, r: 5, c: 16 }, // Perzija
+    { tip: 'K', igrac: 6, r: 7, c: 15 }, // Indija
+    { tip: 'N', igrac: 6, r: 7, c: 16 }, // Indija
+    { tip: 'D', igrac: 6, r: 8, c: 15 }, // Indija
+    { tip: 'D', igrac: 6, r: 8, c: 16 }, // Indija
+    { tip: 'N', igrac: 6, r: 9, c: 16 }, // Indija
+    { tip: 'S', igrac: 7, r: 1, c: 17 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 1, c: 18 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 1, c: 19 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 1, c: 20 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 1, c: 21 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 1, c: 22 }, // Mongoli
+    { tip: 'K', igrac: 7, r: 2, c: 18 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 2, c: 19 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 2, c: 20 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 2, c: 21 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 2, c: 22 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 2, c: 23 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 3, c: 19 }, // Mongoli
+    { tip: 'S', igrac: 7, r: 3, c: 20 }, // Mongoli
+    { tip: 'G', igrac: 8, r: 5, c: 19 }, // Kina
+    { tip: 'T', igrac: 8, r: 5, c: 20 }, // Kina
+    { tip: 'G', igrac: 8, r: 5, c: 21 }, // Kina
+    { tip: 'K', igrac: 8, r: 6, c: 18 }, // Kina
+    { tip: 'T', igrac: 8, r: 6, c: 19 }, // Kina
+    { tip: 'D', igrac: 8, r: 6, c: 20 }, // Kina
+    { tip: 'T', igrac: 8, r: 7, c: 19 }, // Kina
+    { tip: 'O', igrac: 8, r: 7, c: 20 }, // Kina
+    { tip: 'L', igrac: 9, r: 11, c: 21 }, // Polinežani
+    { tip: 'L', igrac: 9, r: 11, c: 22 }, // Polinežani
+    { tip: 'L', igrac: 9, r: 11, c: 23 }, // Polinežani
+    { tip: 'P', igrac: 9, r: 12, c: 20 }, // Polinežani
+    { tip: 'K', igrac: 9, r: 12, c: 21 }, // Polinežani
+    { tip: 'D', igrac: 9, r: 12, c: 22 }, // Polinežani
+    { tip: 'D', igrac: 9, r: 12, c: 23 }, // Polinežani
+    { tip: 'B', igrac: 9, r: 13, c: 22 }, // Polinežani
+    { tip: 'B', igrac: 4, r: 11, c: 10 }, // Egipat
+    { tip: 'B', igrac: 6, r: 10, c: 18 }, // Indija
+    { tip: 'B', igrac: 3, r: 7, c: 7 }, // Rim
+    { tip: 'B', igrac: 3, r: 6, c: 8 }, // Rim
+    { tip: 'B', igrac: 1, r: 10, c: 5 }, // Inke
+    { tip: 'B', igrac: 9, r: 13, c: 23 }, // Polinežani
+    { tip: 'B', igrac: 2, r: 1, c: 12 }, // Vikinzi
+    { tip: 'B', igrac: 9, r: 14, c: 24 }, // Polinežani
+    { tip: 'B', igrac: 1, r: 9, c: 5 }, // Inke
+    { tip: 'B', igrac: 6, r: 9, c: 17 }, // Indija
+    { tip: 'B', igrac: 0, r: 1, c: 2 }, // Sijuksi
+    { tip: 'B', igrac: 2, r: 1, c: 14 }, // Vikinzi
+    { tip: 'B', igrac: 6, r: 11, c: 17 }, // Indija
+    { tip: 'B', igrac: 4, r: 11, c: 15 }, // Egipat
+    { tip: 'B', igrac: 6, r: 9, c: 15 }, // Indija
+    { tip: 'B', igrac: 3, r: 6, c: 7 }, // Rim
+    { tip: 'B', igrac: 4, r: 10, c: 10 }, // Egipat
+    { tip: 'B', igrac: 2, r: 2, c: 10 }, // Vikinzi
+    { tip: 'B', igrac: 1, r: 12, c: 5 }, // Inke
+    { tip: 'B', igrac: 9, r: 12, c: 25 }, // Polinežani
+    { tip: 'B', igrac: 8, r: 6, c: 21 }, // Kina
+    { tip: 'B', igrac: 4, r: 11, c: 14 }, // Egipat
+    { tip: 'B', igrac: 6, r: 10, c: 17 }, // Indija
+    { tip: 'B', igrac: 6, r: 8, c: 17 }, // Indija
+    { tip: 'B', igrac: 8, r: 5, c: 23 }, // Kina
+    { tip: 'B', igrac: 6, r: 11, c: 18 }, // Indija
+    { tip: 'B', igrac: 1, r: 8, c: 4 }, // Inke
+    { tip: 'B', igrac: 9, r: 14, c: 22 }, // Polinežani
+    { tip: 'B', igrac: 2, r: 1, c: 7 }, // Vikinzi
+    { tip: 'B', igrac: 8, r: 5, c: 22 }, // Kina
+    { tip: 'B', igrac: 8, r: 7, c: 22 }, // Kina
+    { tip: 'B', igrac: 6, r: 9, c: 18 }, // Indija
+    { tip: 'B', igrac: 2, r: 1, c: 11 }, // Vikinzi
+    { tip: 'B', igrac: 9, r: 14, c: 23 }, // Polinežani
+  ],
   svijet12: [
-    { tip: 'G', igrac: 0, r: 1, c: 1 }, // Sijuksi
-    { tip: 'L', igrac: 0, r: 1, c: 2 }, // Sijuksi
+    { tip: 'S', igrac: 0, r: 1, c: 1 }, // Sijuksi
+    { tip: 'S', igrac: 0, r: 1, c: 2 }, // Sijuksi
     { tip: 'S', igrac: 0, r: 1, c: 3 }, // Sijuksi
     { tip: 'P', igrac: 0, r: 1, c: 4 }, // Sijuksi
-    { tip: 'S', igrac: 0, r: 1, c: 5 }, // Sijuksi
-    { tip: 'S', igrac: 0, r: 2, c: 2 }, // Sijuksi
-    { tip: 'S', igrac: 0, r: 2, c: 3 }, // Sijuksi
-    { tip: 'K', igrac: 0, r: 2, c: 4 }, // Sijuksi
-    { tip: 'G', igrac: 0, r: 2, c: 5 }, // Sijuksi
-    { tip: 'D', igrac: 0, r: 2, c: 6 }, // Sijuksi
-    { tip: 'P', igrac: 0, r: 3, c: 3 }, // Sijuksi
+    { tip: 'P', igrac: 0, r: 1, c: 5 }, // Sijuksi
+    { tip: 'D', igrac: 0, r: 2, c: 2 }, // Sijuksi
+    { tip: 'L', igrac: 0, r: 2, c: 3 }, // Sijuksi
+    { tip: 'S', igrac: 0, r: 2, c: 4 }, // Sijuksi
+    { tip: 'K', igrac: 0, r: 2, c: 5 }, // Sijuksi
+    { tip: 'G', igrac: 0, r: 2, c: 6 }, // Sijuksi
+    { tip: 'G', igrac: 0, r: 3, c: 3 }, // Sijuksi
     { tip: 'P', igrac: 0, r: 3, c: 4 }, // Sijuksi
     { tip: 'P', igrac: 0, r: 3, c: 5 }, // Sijuksi
     { tip: 'P', igrac: 0, r: 3, c: 6 }, // Sijuksi
-    { tip: 'B', igrac: 1, r: 8, c: 5 }, // Maje
-    { tip: 'B', igrac: 1, r: 7, c: 7 }, // Maje
     { tip: 'B', igrac: 1, r: 7, c: 4 }, // Maje
+    { tip: 'B', igrac: 1, r: 7, c: 7 }, // Maje
+    { tip: 'B', igrac: 1, r: 8, c: 5 }, // Maje
     { tip: 'L', igrac: 1, r: 5, c: 4 }, // Maje
     { tip: 'G', igrac: 1, r: 5, c: 5 }, // Maje
     { tip: 'K', igrac: 1, r: 5, c: 6 }, // Maje
     { tip: 'P', igrac: 1, r: 5, c: 7 }, // Maje
     { tip: 'L', igrac: 1, r: 6, c: 5 }, // Maje
-    { tip: 'L', igrac: 1, r: 6, c: 6 }, // Maje
+    { tip: 'D', igrac: 1, r: 6, c: 6 }, // Maje
     { tip: 'P', igrac: 1, r: 6, c: 7 }, // Maje
     { tip: 'L', igrac: 1, r: 7, c: 5 }, // Maje
-    { tip: 'D', igrac: 1, r: 7, c: 6 }, // Maje
+    { tip: 'L', igrac: 1, r: 7, c: 6 }, // Maje
     { tip: 'D', igrac: 1, r: 8, c: 6 }, // Maje
     { tip: 'P', igrac: 2, r: 10, c: 7 }, // Inke
     { tip: 'P', igrac: 2, r: 10, c: 8 }, // Inke
     { tip: 'G', igrac: 2, r: 10, c: 9 }, // Inke
-    { tip: 'P', igrac: 2, r: 11, c: 7 }, // Inke
-    { tip: 'K', igrac: 2, r: 11, c: 8 }, // Inke
-    { tip: 'G', igrac: 2, r: 11, c: 9 }, // Inke
+    { tip: 'L', igrac: 2, r: 11, c: 7 }, // Inke
+    { tip: 'L', igrac: 2, r: 11, c: 8 }, // Inke
+    { tip: 'D', igrac: 2, r: 11, c: 9 }, // Inke
     { tip: 'P', igrac: 2, r: 11, c: 10 }, // Inke
-    { tip: 'L', igrac: 2, r: 12, c: 8 }, // Inke
-    { tip: 'L', igrac: 2, r: 12, c: 9 }, // Inke
-    { tip: 'E', igrac: 2, r: 12, c: 10 }, // Inke
-    { tip: 'L', igrac: 2, r: 13, c: 8 }, // Inke
-    { tip: 'D', igrac: 2, r: 13, c: 9 }, // Inke
+    { tip: 'E', igrac: 2, r: 12, c: 8 }, // Inke
+    { tip: 'K', igrac: 2, r: 12, c: 9 }, // Inke
+    { tip: 'G', igrac: 2, r: 12, c: 10 }, // Inke
+    { tip: 'E', igrac: 2, r: 13, c: 8 }, // Inke
+    { tip: 'L', igrac: 2, r: 13, c: 9 }, // Inke
     { tip: 'P', igrac: 2, r: 13, c: 10 }, // Inke
-    { tip: 'E', igrac: 2, r: 14, c: 8 }, // Inke
+    { tip: 'P', igrac: 2, r: 14, c: 8 }, // Inke
     { tip: 'B', igrac: 3, r: 0, c: 14 }, // Vikinzi
-    { tip: 'B', igrac: 3, r: 1, c: 12 }, // Vikinzi
+    { tip: 'B', igrac: 3, r: 3, c: 10 }, // Vikinzi
+    { tip: 'B', igrac: 3, r: 2, c: 11 }, // Vikinzi
     { tip: 'B', igrac: 3, r: 1, c: 13 }, // Vikinzi
-    { tip: 'B', igrac: 3, r: 2, c: 13 }, // Vikinzi
     { tip: 'B', igrac: 3, r: 1, c: 14 }, // Vikinzi
-    { tip: 'T', igrac: 3, r: 1, c: 10 }, // Vikinzi
-    { tip: 'D', igrac: 3, r: 1, c: 11 }, // Vikinzi
-    { tip: 'L', igrac: 3, r: 1, c: 15 }, // Vikinzi
+    { tip: 'D', igrac: 3, r: 1, c: 10 }, // Vikinzi
+    { tip: 'T', igrac: 3, r: 1, c: 11 }, // Vikinzi
+    { tip: 'K', igrac: 3, r: 1, c: 15 }, // Vikinzi
     { tip: 'S', igrac: 3, r: 1, c: 16 }, // Vikinzi
     { tip: 'S', igrac: 3, r: 2, c: 10 }, // Vikinzi
     { tip: 'P', igrac: 3, r: 2, c: 12 }, // Vikinzi
     { tip: 'T', igrac: 3, r: 2, c: 14 }, // Vikinzi
     { tip: 'P', igrac: 3, r: 2, c: 15 }, // Vikinzi
-    { tip: 'K', igrac: 3, r: 2, c: 16 }, // Vikinzi
+    { tip: 'L', igrac: 3, r: 2, c: 16 }, // Vikinzi
     { tip: 'B', igrac: 4, r: 4, c: 12 }, // Rim
     { tip: 'B', igrac: 4, r: 4, c: 13 }, // Rim
     { tip: 'B', igrac: 4, r: 5, c: 12 }, // Rim
     { tip: 'B', igrac: 4, r: 5, c: 14 }, // Rim
     { tip: 'O', igrac: 4, r: 4, c: 14 }, // Rim
-    { tip: 'T', igrac: 4, r: 4, c: 15 }, // Rim
+    { tip: 'D', igrac: 4, r: 4, c: 15 }, // Rim
     { tip: 'O', igrac: 4, r: 4, c: 16 }, // Rim
     { tip: 'T', igrac: 4, r: 4, c: 17 }, // Rim
-    { tip: 'D', igrac: 4, r: 5, c: 13 }, // Rim
+    { tip: 'T', igrac: 4, r: 5, c: 13 }, // Rim
     { tip: 'T', igrac: 4, r: 5, c: 15 }, // Rim
     { tip: 'D', igrac: 4, r: 5, c: 16 }, // Rim
     { tip: 'K', igrac: 4, r: 5, c: 17 }, // Rim
-    { tip: 'B', igrac: 5, r: 10, c: 13 }, // Mali
     { tip: 'B', igrac: 5, r: 10, c: 12 }, // Mali
+    { tip: 'B', igrac: 5, r: 11, c: 13 }, // Mali
     { tip: 'B', igrac: 5, r: 9, c: 12 }, // Mali
-    { tip: 'B', igrac: 5, r: 11, c: 12 }, // Mali
+    { tip: 'B', igrac: 5, r: 10, c: 13 }, // Mali
     { tip: 'B', igrac: 5, r: 10, c: 14 }, // Mali
     { tip: 'B', igrac: 5, r: 7, c: 12 }, // Mali
     { tip: 'L', igrac: 5, r: 7, c: 13 }, // Mali
     { tip: 'T', igrac: 5, r: 7, c: 14 }, // Mali
     { tip: 'D', igrac: 5, r: 8, c: 12 }, // Mali
     { tip: 'S', igrac: 5, r: 8, c: 13 }, // Mali
-    { tip: 'L', igrac: 5, r: 8, c: 14 }, // Mali
-    { tip: 'T', igrac: 5, r: 9, c: 13 }, // Mali
+    { tip: 'T', igrac: 5, r: 8, c: 14 }, // Mali
+    { tip: 'L', igrac: 5, r: 9, c: 13 }, // Mali
     { tip: 'K', igrac: 5, r: 9, c: 14 }, // Mali
-    { tip: 'B', igrac: 6, r: 7, c: 17 }, // Egipat
     { tip: 'B', igrac: 6, r: 12, c: 17 }, // Egipat
+    { tip: 'B', igrac: 6, r: 7, c: 17 }, // Egipat
     { tip: 'B', igrac: 6, r: 10, c: 18 }, // Egipat
     { tip: 'B', igrac: 6, r: 11, c: 18 }, // Egipat
-    { tip: 'S', igrac: 6, r: 7, c: 16 }, // Egipat
-    { tip: 'O', igrac: 6, r: 8, c: 16 }, // Egipat
+    { tip: 'O', igrac: 6, r: 7, c: 16 }, // Egipat
+    { tip: 'L', igrac: 6, r: 8, c: 16 }, // Egipat
     { tip: 'T', igrac: 6, r: 8, c: 17 }, // Egipat
-    { tip: 'O', igrac: 6, r: 9, c: 16 }, // Egipat
-    { tip: 'K', igrac: 6, r: 9, c: 17 }, // Egipat
-    { tip: 'L', igrac: 6, r: 9, c: 18 }, // Egipat
+    { tip: 'K', igrac: 6, r: 9, c: 16 }, // Egipat
+    { tip: 'S', igrac: 6, r: 9, c: 17 }, // Egipat
+    { tip: 'O', igrac: 6, r: 9, c: 18 }, // Egipat
     { tip: 'O', igrac: 6, r: 10, c: 16 }, // Egipat
     { tip: 'D', igrac: 6, r: 10, c: 17 }, // Egipat
-    { tip: 'S', igrac: 7, r: 2, c: 19 }, // Perzija
-    { tip: 'D', igrac: 7, r: 2, c: 20 }, // Perzija
+    { tip: 'D', igrac: 7, r: 2, c: 19 }, // Perzija
+    { tip: 'O', igrac: 7, r: 2, c: 20 }, // Perzija
     { tip: 'N', igrac: 7, r: 2, c: 21 }, // Perzija
     { tip: 'E', igrac: 7, r: 3, c: 19 }, // Perzija
-    { tip: 'O', igrac: 7, r: 3, c: 20 }, // Perzija
-    { tip: 'T', igrac: 7, r: 3, c: 21 }, // Perzija
+    { tip: 'E', igrac: 7, r: 3, c: 20 }, // Perzija
+    { tip: 'O', igrac: 7, r: 3, c: 21 }, // Perzija
     { tip: 'E', igrac: 7, r: 4, c: 19 }, // Perzija
     { tip: 'D', igrac: 7, r: 4, c: 20 }, // Perzija
-    { tip: 'E', igrac: 7, r: 4, c: 21 }, // Perzija
-    { tip: 'O', igrac: 7, r: 5, c: 19 }, // Perzija
-    { tip: 'N', igrac: 7, r: 5, c: 20 }, // Perzija
-    { tip: 'K', igrac: 7, r: 5, c: 21 }, // Perzija
-    { tip: 'B', igrac: 8, r: 9, c: 22 }, // Indija
-    { tip: 'B', igrac: 8, r: 10, c: 23 }, // Indija
-    { tip: 'B', igrac: 8, r: 10, c: 20 }, // Indija
+    { tip: 'T', igrac: 7, r: 4, c: 21 }, // Perzija
+    { tip: 'N', igrac: 7, r: 5, c: 19 }, // Perzija
+    { tip: 'K', igrac: 7, r: 5, c: 20 }, // Perzija
+    { tip: 'S', igrac: 7, r: 5, c: 21 }, // Perzija
+    { tip: 'B', igrac: 8, r: 8, c: 22 }, // Indija
+    { tip: 'B', igrac: 8, r: 7, c: 19 }, // Indija
     { tip: 'B', igrac: 8, r: 10, c: 22 }, // Indija
-    { tip: 'K', igrac: 8, r: 7, c: 20 }, // Indija
-    { tip: 'N', igrac: 8, r: 7, c: 21 }, // Indija
+    { tip: 'B', igrac: 8, r: 9, c: 22 }, // Indija
+    { tip: 'N', igrac: 8, r: 7, c: 20 }, // Indija
+    { tip: 'K', igrac: 8, r: 7, c: 21 }, // Indija
     { tip: 'T', igrac: 8, r: 8, c: 20 }, // Indija
-    { tip: 'N', igrac: 8, r: 8, c: 21 }, // Indija
+    { tip: 'D', igrac: 8, r: 8, c: 21 }, // Indija
     { tip: 'N', igrac: 8, r: 9, c: 20 }, // Indija
     { tip: 'D', igrac: 8, r: 9, c: 21 }, // Indija
-    { tip: 'D', igrac: 8, r: 10, c: 21 }, // Indija
-    { tip: 'T', igrac: 9, r: 1, c: 23 }, // Mongoli
+    { tip: 'N', igrac: 8, r: 10, c: 21 }, // Indija
+    { tip: 'S', igrac: 9, r: 1, c: 22 }, // Mongoli
+    { tip: 'S', igrac: 9, r: 1, c: 23 }, // Mongoli
     { tip: 'S', igrac: 9, r: 1, c: 24 }, // Mongoli
     { tip: 'S', igrac: 9, r: 1, c: 25 }, // Mongoli
-    { tip: 'E', igrac: 9, r: 1, c: 26 }, // Mongoli
-    { tip: 'D', igrac: 9, r: 1, c: 27 }, // Mongoli
-    { tip: 'G', igrac: 9, r: 2, c: 23 }, // Mongoli
+    { tip: 'S', igrac: 9, r: 1, c: 26 }, // Mongoli
+    { tip: 'S', igrac: 9, r: 1, c: 27 }, // Mongoli
+    { tip: 'S', igrac: 9, r: 2, c: 23 }, // Mongoli
     { tip: 'K', igrac: 9, r: 2, c: 24 }, // Mongoli
-    { tip: 'T', igrac: 9, r: 2, c: 25 }, // Mongoli
+    { tip: 'S', igrac: 9, r: 2, c: 25 }, // Mongoli
     { tip: 'S', igrac: 9, r: 2, c: 26 }, // Mongoli
-    { tip: 'O', igrac: 9, r: 2, c: 27 }, // Mongoli
+    { tip: 'S', igrac: 9, r: 2, c: 27 }, // Mongoli
     { tip: 'S', igrac: 9, r: 2, c: 28 }, // Mongoli
-    { tip: 'B', igrac: 10, r: 8, c: 25 }, // Kina
-    { tip: 'B', igrac: 10, r: 7, c: 25 }, // Kina
-    { tip: 'B', igrac: 10, r: 5, c: 25 }, // Kina
-    { tip: 'B', igrac: 10, r: 7, c: 26 }, // Kina
+    { tip: 'S', igrac: 9, r: 3, c: 24 }, // Mongoli
+    { tip: 'S', igrac: 9, r: 3, c: 25 }, // Mongoli
+    { tip: 'B', igrac: 10, r: 9, c: 25 }, // Kina
     { tip: 'B', igrac: 10, r: 6, c: 25 }, // Kina
+    { tip: 'B', igrac: 10, r: 7, c: 24 }, // Kina
+    { tip: 'B', igrac: 10, r: 5, c: 25 }, // Kina
+    { tip: 'B', igrac: 10, r: 7, c: 25 }, // Kina
     { tip: 'G', igrac: 10, r: 4, c: 23 }, // Kina
-    { tip: 'G', igrac: 10, r: 4, c: 24 }, // Kina
-    { tip: 'K', igrac: 10, r: 5, c: 23 }, // Kina
+    { tip: 'T', igrac: 10, r: 4, c: 24 }, // Kina
+    { tip: 'G', igrac: 10, r: 5, c: 23 }, // Kina
     { tip: 'T', igrac: 10, r: 5, c: 24 }, // Kina
     { tip: 'T', igrac: 10, r: 6, c: 23 }, // Kina
-    { tip: 'O', igrac: 10, r: 6, c: 24 }, // Kina
-    { tip: 'T', igrac: 10, r: 7, c: 23 }, // Kina
-    { tip: 'B', igrac: 11, r: 13, c: 29 }, // Polinežani
-    { tip: 'B', igrac: 11, r: 10, c: 26 }, // Polinežani
+    { tip: 'K', igrac: 10, r: 6, c: 24 }, // Kina
+    { tip: 'O', igrac: 10, r: 7, c: 23 }, // Kina
+    { tip: 'B', igrac: 11, r: 12, c: 27 }, // Polinežani
+    { tip: 'B', igrac: 11, r: 14, c: 27 }, // Polinežani
     { tip: 'B', igrac: 11, r: 16, c: 26 }, // Polinežani
-    { tip: 'B', igrac: 11, r: 14, c: 24 }, // Polinežani
+    { tip: 'B', igrac: 11, r: 15, c: 25 }, // Polinežani
     { tip: 'P', igrac: 11, r: 12, c: 24 }, // Polinežani
     { tip: 'P', igrac: 11, r: 12, c: 25 }, // Polinežani
     { tip: 'L', igrac: 11, r: 12, c: 26 }, // Polinežani
     { tip: 'P', igrac: 11, r: 13, c: 23 }, // Polinežani
-    { tip: 'L', igrac: 11, r: 13, c: 24 }, // Polinežani
-    { tip: 'K', igrac: 11, r: 13, c: 25 }, // Polinežani
-    { tip: 'D', igrac: 11, r: 13, c: 26 }, // Polinežani
+    { tip: 'G', igrac: 11, r: 13, c: 24 }, // Polinežani
+    { tip: 'L', igrac: 11, r: 13, c: 25 }, // Polinežani
+    { tip: 'K', igrac: 11, r: 13, c: 26 }, // Polinežani
     { tip: 'P', igrac: 11, r: 13, c: 27 }, // Polinežani
-    { tip: 'G', igrac: 11, r: 14, c: 23 }, // Polinežani
-    { tip: 'P', igrac: 11, r: 14, c: 25 }, // Polinežani
-    { tip: 'L', igrac: 11, r: 14, c: 26 }, // Polinežani
+    { tip: 'P', igrac: 11, r: 14, c: 23 }, // Polinežani
+    { tip: 'L', igrac: 11, r: 14, c: 25 }, // Polinežani
+    { tip: 'D', igrac: 11, r: 14, c: 26 }, // Polinežani
   ],
 };

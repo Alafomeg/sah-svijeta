@@ -10,6 +10,7 @@ test('upute prikazuju svaku figuru i njezina dopuštena polja', () => {
     assert.ok(broj(tip) > 0, f.ime);
     assert.match(uputeFigure(), new RegExp(`</svg>${f.ime}</h3>`, 'i'));
   }
-  assert.deepEqual(['K', 'D', 'T', 'L', 'S', 'N', 'E', 'G'].map(broj), [8, 24, 12, 12, 8, 8, 4, 4]);
+  assert.match(uputeFigure(), /<\/svg>Mongolski kralj<\/h3>/);
+  assert.deepEqual(['kraljNaKonju', 'K', 'D', 'T', 'L', 'S', 'N', 'E', 'G'].map(broj), [8, 8, 24, 12, 12, 8, 8, 4, 4]);
   assert.ok(!/undefined|NaN/.test(uputeFigure() + uputePravila()));
 });

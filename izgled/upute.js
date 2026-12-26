@@ -1,10 +1,11 @@
 // Tekst pravila i slike kretanja figura za početni izbornik.
 // Dopuštena polja računa isti kod kao i u igri, pa slike uvijek odgovaraju pravilima.
-import { FIGURE } from '../igra/podaci/figure.js';
+import { FIGURE, KRALJ_NA_KONJU } from '../igra/podaci/figure.js';
 import { doseg, KRUGOVA_DO_REMIJA, SEKUNDI_PO_KRUGU } from '../igra/pravila.js';
 import { P, figuraSvg } from './ploca.js';
 
 const BOJE = [{ boja: '#1d6b45' }, { boja: '#a3243b' }]; // moja i protivnička vojska
+const boje = (tip) => [{ ...BOJE[0], kraljSkace: tip === 'kraljNaKonju' }, BOJE[1]];
 const KOPNO = Array(7).fill('#######');
 
 // Posebni primjeri; ostale figure stoje same na sredini kopna.
@@ -22,8 +23,9 @@ const DODATAK = {
 
 export function primjerKretanja(tip) {
   const { teren = KOPNO, ostale = [] } = PRIMJERI[tip] ?? {};
-  const f = { id: 0, tip, igrac: 0, r: 3, c: 3 };
-  const s = { sirina: 7, visina: 7, teren, sunce: { r: -9, c: -9 }, figure: [f, ...ostale.map((x, i) => ({ id: i + 1, ...x }))] };
+  const kraljSkace = tip === 'kraljNaKonju';
+  const f = { id: 0, tip: kraljSkace ? 'K' : tip, igrac: 0, r: 3, c: 3 };
+  const s = { igraci: [{ kraljSkace }, {}], sirina: 7, visina: 7, teren, sunce: { r: -9, c: -9 }, figure: [f, ...ostale.map((x, i) => ({ id: i + 1, ...x }))] };
   return { s, polja: doseg(s, f) };
 }
 
@@ -34,8 +36,14 @@ function slika(tip) {
     const uzima = s.figure.some((f) => f.r === r && f.c === c);
     return `<circle class="${uzima ? 'meta' : 'cilj'}" cx="${c * P + P / 2}" cy="${r * P + P / 2}" r="${uzima ? 25 : 11}"/>`;
   }).join('');
-  const figure = s.figure.map((f) => `<g transform="translate(${f.c * P} ${f.r * P})">${figuraSvg(f, BOJE)}</g>`).join('');
+  const figure = s.figure.map((f) => `<g transform="translate(${f.c * P} ${f.r * P})">${figuraSvg(f, boje(tip))}</g>`).join('');
   return `<svg viewBox="0 0 ${7 * P} ${7 * P}" aria-hidden="true">${ploca}${figure}${oznake}</svg>`;
+}
+
+// Sve figure, a odmah iza kralja i mongolski kralj.
+function popisFigura() {
+  const [kralj, ...ostale] = Object.entries(FIGURE);
+  return [kralj, ['kraljNaKonju', { ...KRALJ_NA_KONJU, ime: 'mongolski kralj' }], ...ostale];
 }
 
 const naslov = (tekst) => `<h2 tabindex="-1" autofocus>${tekst}</h2>`;
@@ -43,7 +51,7 @@ const natrag = '<div class="dno"><button class="glavni" data-vrijednost="natrag"
 
 export const uputeFigure = () => `${naslov('Kretanje figura')}
   <p class="tiho">Zelena je tvoja figura, a crvena protivnička. Žuta točka je polje na koje figura može, a crveni krug figura koju može uzeti. „Ravno“ znači gore, dolje, lijevo ili desno.</p>
-  <ul class="upute-figure">${Object.entries(FIGURE).map(([tip, f]) => `<li>${slika(tip)}<div><h3><svg class="znak" viewBox="0 0 56 56" aria-hidden="true">${figuraSvg({ tip, igrac: 0 }, BOJE)}</svg>${f.ime[0].toUpperCase() + f.ime.slice(1)}</h3><p>${f.opis} ${DODATAK[tip] ?? ''}</p></div></li>`).join('')}</ul>
+  <ul class="upute-figure">${popisFigura().map(([tip, f]) => `<li>${slika(tip)}<div><h3><svg class="znak" viewBox="0 0 56 56" aria-hidden="true">${figuraSvg({ tip: tip === 'kraljNaKonju' ? 'K' : tip, igrac: 0 }, boje(tip))}</svg>${f.ime[0].toUpperCase() + f.ime.slice(1)}</h3><p>${f.opis} ${DODATAK[tip] ?? ''}</p></div></li>`).join('')}</ul>
   <p>Figure ne prelaze s istočnog ruba karte na zapadni ni obrnuto.</p>${natrag}`;
 
 export const uputePravila = () => `${naslov('Pravila igre')}
