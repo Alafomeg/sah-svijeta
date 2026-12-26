@@ -14,11 +14,13 @@ export const KARTE = {
 export const NAJMANJE_IGRACA = 2;
 export const NAJVISE_IGRACA = 12;
 
-// Karta i narodi za zadani broj igrača.
-export function postavaZa(broj) {
+// Karta i narodi za zadani broj igrača. Odabrani narodi (imena) sigurno igraju,
+// a ostatak se popunjava po redoslijedu karte.
+export function postavaZa(broj, odabrani = []) {
   const [id, k] = Object.entries(KARTE).find(([, x]) => broj >= x.igraca[0] && broj <= x.igraca[1]) ?? [];
   if (!id) throw new Error('Igra je za 2 do 12 igrača.');
-  return sastavi(id, k.redoslijed.slice(0, broj).map((ime) => k.narodi.findIndex((n) => n.ime === ime)));
+  const imena = [...new Set([...odabrani, ...k.redoslijed])].filter((ime) => k.redoslijed.includes(ime));
+  return sastavi(id, imena.slice(0, broj).map((ime) => k.narodi.findIndex((n) => n.ime === ime)));
 }
 
 // indeksi[i] je narod koji vodi igrač i.

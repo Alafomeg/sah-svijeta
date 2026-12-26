@@ -1,5 +1,5 @@
 // Online igra: ulazak u sobu, čekaonica i praćenje onoga što šalje server.
-import { sastavi, postavaZa, NAJMANJE_IGRACA, NAJVISE_IGRACA } from '../igra/podaci/karte.js';
+import { KARTE, sastavi, postavaZa, NAJMANJE_IGRACA, NAJVISE_IGRACA } from '../igra/podaci/karte.js';
 import { nazivPolja } from '../igra/pravila.js';
 import { $, cisti, cekaj, igra, postaviPlocu, crtajFigure, crtajPanel, poruka, gumbi, prozor, zatvoriProzor, pitajPromociju, pokreniSat, zaustaviSat, biraj, prekiniBiranje, pokaziVojsku, prikaziKrug, narod, narodIme, nazivFigure, tekstKraja, mojIgrac } from './prikaz.js';
 
@@ -237,15 +237,24 @@ function cekaonica(v, x) {
   const domacin = x.ja === x.domacin;
   const broj = x.igraci.length + x.racunala;
   const poveznica = `${location.origin}/?soba=${x.kod}`;
+  const karta = broj < NAJMANJE_IGRACA ? null : KARTE[postavaZa(broj).id];
+  const naKarti = (narod) => karta?.narodi.some((n) => n.ime === narod);
+  const mojNarod = naKarti(x.igraci[x.ja].narod) ? x.igraci[x.ja].narod : null;
+  const fokus = document.activeElement?.dataset?.narod; // da tipkovnica ne izgubi mjesto kad se popis osvježi
+  const gumbNaroda = (ime, natpis, boja = null) => {
+    const vlasnik = ime && x.igraci.find((y, i) => i !== x.ja && y.narod === ime);
+    return `<button data-narod="${ime}" aria-pressed="${(mojNarod ?? '') === ime}"${vlasnik ? ' disabled' : ''}>${boja ? `<span class="boja" style="background:${boja}"></span>` : ''}${natpis}${vlasnik ? ` <span class="tiho">${cisti(vlasnik.ime)}</span>` : ''}</button>`;
+  };
   const ishod = prozor(`<h2>Soba ${x.kod}</h2>
     <p>Pošalji prijateljima ovu poveznicu ili kod:</p>
     <p><input id="poveznica" readonly value="${poveznica}" aria-label="Poveznica za ulazak"></p>
     <button class="sirok" id="kopiraj">${navigator.share ? 'Podijeli' : 'Kopiraj poveznicu'}</button>
     <h3>Igrači (${broj})</h3>
-    <ul class="igraci">${x.igraci.map((y, i) => `<li>${cisti(y.ime)} <span class="tiho">${[i === x.domacin && 'domaćin', i === x.ja && 'ti', !y.spojen && 'nije spojen'].filter(Boolean).join(', ')}</span></li>`).join('')}${x.racunala ? `<li>Računala: ${x.racunala}</li>` : ''}</ul>
+    <ul class="igraci">${x.igraci.map((y, i) => `<li>${cisti(y.ime)} <span class="tiho">${[i === x.domacin && 'domaćin', i === x.ja && 'ti', y.narod && y.narod + (naKarti(y.narod) ? '' : ' (nema na ovoj karti)'), !y.spojen && 'nije spojen'].filter(Boolean).join(', ')}</span></li>`).join('')}${x.racunala ? `<li>Računala: ${x.racunala}</li>` : ''}</ul>
+    ${karta ? `<h3>Tvoj narod</h3><div class="narodi">${gumbNaroda('', 'Slučajno')}${karta.narodi.map((n) => gumbNaroda(n.ime, n.ime, n.boja)).join('')}</div>` : ''}
     <label>Igrači koje vodi računalo <select id="racunala"${domacin ? '' : ' disabled'}>${Array.from({ length: NAJVISE_IGRACA - x.igraci.length + 1 }, (_, i) => `<option${i === x.racunala ? ' selected' : ''}>${i}</option>`).join('')}</select></label>
     <label>Vrijeme za potez <select id="sekundi"${domacin ? '' : ' disabled'}>${[40, 90, 180].map((n) => `<option value="${n}"${n === x.sekundi ? ' selected' : ''}>${n} s</option>`).join('')}</select></label>
-    <p class="tiho">${broj < NAJMANJE_IGRACA ? 'Potrebna su barem 2 igrača.' : `Karta: ${postavaZa(broj).naziv}. Narode dodjeljuje ždrijeb.`}</p>
+    <p class="tiho">${broj < NAJMANJE_IGRACA ? 'Potrebna su barem 2 igrača. Narod biraš kad se netko pridruži.' : `Karta: ${karta.naziv}. Tko ne odabere narod, dobiva ga ždrijebom.`}</p>
     <p class="greska" role="alert"></p>
     ${domacin ? `<button class="glavni" id="kreni"${broj < NAJMANJE_IGRACA ? ' disabled' : ''}>Počni igru</button>` : '<p class="sredina">Čekamo da domaćin pokrene igru.</p>'}
     <button class="sirok" data-vrijednost="izadji">Izađi iz sobe</button>`);
@@ -259,6 +268,10 @@ function cekaonica(v, x) {
   d.onchange = (e) => {
     if (['racunala', 'sekundi'].includes(e.target.id)) zovi('postavke', { [e.target.id]: Number(e.target.value) }).catch(javiGresku);
   };
+  for (const b of d.querySelectorAll('[data-narod]')) {
+    b.onclick = () => zovi('narod', { narod: b.dataset.narod || null }).catch(javiGresku);
+    if (b.dataset.narod === fokus) b.focus({ preventScroll: true });
+  }
   if (domacin) d.querySelector('#kreni').onclick = () => zovi('kreni').catch(javiGresku);
   d.querySelector('#kopiraj').onclick = async (e) => {
     const gumb = e.currentTarget;

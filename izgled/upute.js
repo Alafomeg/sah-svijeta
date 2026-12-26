@@ -51,7 +51,8 @@ export const uputePravila = () => `${naslov('Pravila igre')}
   <p>Pobjeđuje igrač čiji kralj posljednji ostane na ploči.</p>
   <h3>Krug</h3>
   <ul>
-    <li>Svi istovremeno i potajno odaberu po jedan potez. Imaju ${SEKUNDI_PO_KRUGU} sekundi, a online domaćin može odabrati i više.</li>
+    <li>Svi istovremeno i potajno odaberu potez. Svatko ima samo jedan potez po krugu.</li>
+    <li>Za odabir imaš ${SEKUNDI_PO_KRUGU} sekundi. U online igri onaj tko je napravio sobu može to vrijeme produljiti na 90 ili 180 sekundi.</li>
     <li>Zatim se potezi odigraju jedan po jedan, redom prednosti.</li>
     <li>Tko ne odabere na vrijeme, preskače krug.</li>
     <li>Istom figurom ne smiješ igrati dva puta zaredom, osim kraljem.</li>

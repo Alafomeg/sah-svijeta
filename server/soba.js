@@ -1,7 +1,7 @@
 // Jedna online soba: čekaonica, krugovi, sat i računalni igrači.
 // Ne zna ništa o internetu, pa se može provjeravati bez njega.
 import { randomBytes, randomInt } from 'node:crypto';
-import { postavaZa, NAJMANJE_IGRACA, NAJVISE_IGRACA } from '../igra/podaci/karte.js';
+import { KARTE, postavaZa, NAJMANJE_IGRACA, NAJVISE_IGRACA } from '../igra/podaci/karte.js';
 import { novaIgra, greskaPoteza, odigrajKrug, odaberiPromociju, SEKUNDI_PO_KRUGU } from '../igra/pravila.js';
 import { PROMOCIJE } from '../igra/podaci/figure.js';
 import { potezRacunala, trajanjePrikaza } from '../igra/zajednicko.js';
@@ -17,7 +17,7 @@ export class Soba {
     this.kod = kod;
     this.vrijeme = { prikaz: trajanjePrikaza, promocija: 20000, sekunda: 1000, ...vrijeme };
     this.status = 'cekanje'; // cekanje, igra, kraj
-    this.igraci = []; // { ime, kljuc, racunalo, slusatelji, propustio, napustio }
+    this.igraci = []; // { ime, kljuc, narod, racunalo, slusatelji, propustio, napustio }
     this.domacin = null;
     this.racunala = 0;
     this.sekundi = sekundi;
@@ -40,7 +40,7 @@ export class Soba {
     if (!ime) throw new Greska('Upiši svoje ime.');
     if (this.igraci.some((x) => x.ime.toLowerCase() === ime.toLowerCase())) throw new Greska('To ime je već u sobi, odaberi drugo.');
     if (this.igraci.length >= NAJVISE_IGRACA) throw new Greska('Soba je puna.');
-    const x = { ime, kljuc: randomBytes(24).toString('base64url'), racunalo: false, slusatelji: new Set(), propustio: 0, napustio: false };
+    const x = { ime, kljuc: randomBytes(24).toString('base64url'), narod: null, racunalo: false, slusatelji: new Set(), propustio: 0, napustio: false };
     this.igraci.push(x);
     this.domacin ??= x;
     this.racunala = Math.min(this.racunala, NAJVISE_IGRACA - this.igraci.length);
@@ -73,19 +73,42 @@ export class Soba {
     this.javi();
   }
 
+  // Popis imena naroda na karti koja se igra s trenutačnim brojem igrača.
+  #narodiNaKarti() {
+    const broj = this.igraci.length + this.racunala;
+    return broj < NAJMANJE_IGRACA ? [] : KARTE[postavaZa(broj).id].redoslijed;
+  }
+
+  // narod je ime naroda ili null (ždrijeb). Izbor ostaje zapamćen i ako se karta
+  // promijeni, ali vrijedi samo dok je taj narod na karti.
+  odaberiNarod(kljuc, narod) {
+    const x = this.igrac(kljuc);
+    if (this.status !== 'cekanje') throw new Greska('Igra je već počela.');
+    if (narod !== null) {
+      if (!this.#narodiNaKarti().includes(narod)) throw new Greska('Tog naroda nema na ovoj karti.');
+      if (this.igraci.some((y) => y !== x && y.narod === narod)) throw new Greska('Taj narod je već odabran.');
+    }
+    x.narod = narod;
+    this.javi();
+  }
+
   kreni(kljuc) {
     this.#samoDomacin(kljuc);
     const broj = this.igraci.length + this.racunala;
     if (broj < NAJMANJE_IGRACA) throw new Greska('Potrebna su barem 2 igrača.');
+    const naKarti = this.#narodiNaKarti(); // prije nego što dodamo računala
     for (let i = 0; i < this.racunala; i++) {
-      this.igraci.push({ ime: 'Računalo ' + (i + 1), kljuc: null, racunalo: true, slusatelji: new Set(), propustio: 0, napustio: false });
+      this.igraci.push({ ime: 'Računalo ' + (i + 1), kljuc: null, narod: null, racunalo: true, slusatelji: new Set(), propustio: 0, napustio: false });
     }
-    // Narodi se dodjeljuju ždrijebom.
-    for (let i = this.igraci.length - 1; i > 0; i--) {
+    // Tko nije odabrao narod, dobiva ga ždrijebom.
+    const birali = this.igraci.filter((x) => naKarti.includes(x.narod));
+    const zdrijeb = this.igraci.filter((x) => !birali.includes(x));
+    for (let i = zdrijeb.length - 1; i > 0; i--) {
       const j = randomInt(i + 1);
-      [this.igraci[i], this.igraci[j]] = [this.igraci[j], this.igraci[i]];
+      [zdrijeb[i], zdrijeb[j]] = [zdrijeb[j], zdrijeb[i]];
     }
-    this.postava = postavaZa(broj);
+    this.postava = postavaZa(broj, birali.map((x) => x.narod));
+    this.igraci = this.postava.narodi.map((n) => birali.find((x) => x.narod === n.ime) ?? zdrijeb.pop());
     this.s = novaIgra({ karta: this.postava.karta, igraci: this.postava.narodi, figure: this.postava.razmjestaj });
     this.status = 'igra';
     this.#novaFaza(0);
@@ -238,7 +261,7 @@ export class Soba {
       sekundi: this.sekundi,
       racunala: this.racunala,
       igraci: this.igraci.map((y, j) => ({
-        ime: y.ime, racunalo: y.racunalo, napustio: y.napustio,
+        ime: y.ime, narod: y.narod, racunalo: y.racunalo, napustio: y.napustio,
         spojen: y.racunalo || y.slusatelji.size > 0,
         predao: this.status === 'igra' && !y.racunalo && j in this.potezi,
       })),

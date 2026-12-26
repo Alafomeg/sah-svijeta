@@ -59,6 +59,7 @@ export function napraviServer({ vrijeme, izaPosrednika = false } = {}) {
       return { kod: x.kod, kljuc: x.udji(ime) };
     },
     postavke: ({ kod, kljuc, racunala, sekundi }) => soba(kod).promijeniPostavke(String(kljuc), { racunala, sekundi }),
+    narod: ({ kod, kljuc, narod }) => soba(kod).odaberiNarod(kljuc, narod ?? null),
     kreni: ({ kod, kljuc }) => soba(kod).kreni(kljuc),
     potez: ({ kod, kljuc, krug, potez }) => soba(kod).predaj(kljuc, { krug, potez }),
     promocija: ({ kod, kljuc, krug, tip }) => soba(kod).promocija(kljuc, { krug, tip }),

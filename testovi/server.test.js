@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { napraviServer } from '../server/server.js';
 import { dopusteniPotezi } from '../igra/pravila.js';
+import { KARTE } from '../igra/podaci/karte.js';
 
 const BRZO = { prikaz: () => 1, promocija: 40, sekunda: 5 }; // krug od 40 "sekundi" traje 200 ms
 const cekaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -66,6 +67,39 @@ test('čekaonica: pravila ulaska i domaćina', () => sServerom({}, async (h) => 
   await h.zovi('napusti', tko(a));
   await h.dok(() => b.zadnji.domacin === 0 && b.zadnji.igraci.length === 1, 'novi domaćin');
   assert.match((await h.zovi('kreni', tko(b))).greska, /2 igrača/);
+}));
+
+test('biranje naroda u sobi', () => sServerom({}, async (h) => {
+  const [a, b, c] = await novaSoba(h, 3, 1);
+  const biraj = (x, narod) => h.zovi('narod', { ...tko(x), narod });
+  assert.equal((await biraj(a, 'Rim')).status, 200);
+  assert.match((await biraj(b, 'Rim')).greska, /već odabran/);
+  assert.match((await biraj(b, 'Mali')).greska, /nema na ovoj karti/);
+  assert.match((await biraj(b, { x: 1 })).greska, /nema na ovoj karti/);
+  await biraj(b, 'Indija');
+  await biraj(b, 'Inke'); // predomislio se, Indija je opet slobodna
+  assert.equal((await biraj(c, 'Indija')).status, 200);
+  assert.equal((await biraj(c, null)).status, 200);
+  await h.zovi('kreni', tko(a));
+  await h.dok(() => [a, b, c].every((x) => x.zadnji?.status === 'igra'), 'početak');
+  const narod = (x) => KARTE[x.zadnji.karta].narodi[x.zadnji.narodi[x.zadnji.ja]].ime;
+  assert.equal(narod(a), 'Rim');
+  assert.equal(narod(b), 'Inke');
+  assert.ok(!['Rim', 'Inke'].includes(narod(c)));
+  assert.equal(new Set(a.zadnji.narodi).size, 4);
+  assert.equal(new Set([a, b, c].map((x) => x.zadnji.ja)).size, 3);
+  assert.match((await biraj(a, 'Kina')).greska, /već počela/);
+}));
+
+test('izbor naroda ostaje zapamćen kad ga nova karta nema', () => sServerom({}, async (h) => {
+  const [a, b] = await novaSoba(h, 2);
+  await h.zovi('narod', { ...tko(a), narod: 'Maje' });
+  await h.zovi('postavke', { ...tko(a), racunala: 3 });
+  assert.equal((await h.zovi('narod', { ...tko(b), narod: 'Kina' })).status, 200);
+  await h.zovi('kreni', tko(a)); // Maja nema na srednjoj karti: ždrijeb
+  await h.dok(() => a.zadnji?.status === 'igra' && b.zadnji?.status === 'igra', 'početak');
+  assert.equal(a.zadnji.narodi.length, 5);
+  assert.equal(KARTE.svijet7.narodi[b.zadnji.narodi[b.zadnji.ja]].ime, 'Kina');
 }));
 
 test('server ne šalje svoje datoteke ni tuđe tajne', () => sServerom({}, async (h) => {

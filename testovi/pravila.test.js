@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { novaIgra, doseg, dopusteniPotezi, greskaPoteza, redPrednosti, odigrajKrug, odaberiPromociju, nazivPolja, figuraNa, KRUGOVA_DO_REMIJA } from '../igra/pravila.js';
 import { FIGURE } from '../igra/podaci/figure.js';
-import { KARTE, postavaZa } from '../igra/podaci/karte.js';
+import { KARTE, postavaZa, sastavi } from '../igra/podaci/karte.js';
 
 const pocetak = ({ karta, narodi, razmjestaj }) => novaIgra({ karta, igraci: narodi, figure: razmjestaj });
 
@@ -259,4 +259,21 @@ for (const opis of Object.values(KARTE)) test(opis.naziv + ': nasumične partije
       }
     }
   }
+});
+
+// U sobi igrači slobodno biraju narode, pa svaki izbor mora biti siguran.
+test('ni u jednoj kombinaciji naroda kralj nije napadnut na početku', () => {
+  let kombinacija = 0;
+  for (const [ime, k] of Object.entries(KARTE)) for (let m = 1; m < 2 ** k.narodi.length; m++) {
+    const indeksi = k.narodi.map((_, i) => i).filter((i) => (m >> i) & 1);
+    if (indeksi.length < k.igraca[0] || indeksi.length > k.igraca[1]) continue;
+    const s = pocetak(sastavi(ime, indeksi));
+    const mjesta = new Map(s.figure.map((f) => [f.r * 100 + f.c, f]));
+    const nadji = (_, r, c) => mjesta.get(r * 100 + c) ?? null;
+    for (const f of s.figure) for (const p of doseg(s, f, nadji)) {
+      assert.notEqual(nadji(s, p.r, p.c)?.tip, 'K', ime + ' ' + indeksi);
+    }
+    kombinacija++;
+  }
+  assert.equal(kombinacija, 894);
 });

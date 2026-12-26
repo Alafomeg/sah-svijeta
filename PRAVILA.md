@@ -24,7 +24,7 @@ Početne veličine, koje se mogu promijeniti nakon testiranja:
 | 8-12 | veliki svijet | 30 × 17 | 510 |
 
 - Mala i srednja karta imaju okvir mora, da brodovi mogu oploviti cijelu kartu. Na svim kartama brodovi počinju na otvorenom moru.
-- Ako igrača ima manje nego naroda na karti, igraju narodi raspoređeni po cijeloj karti. Tko vodi koji narod, online određuje ždrijeb.
+- Ako igrača ima manje nego naroda na karti, igraju narodi raspoređeni po cijeloj karti. U online sobi svatko može odabrati bilo koji slobodan narod s te karte, a tko ne odabere, dobiva ga ždrijebom.
 
 ## 3. Tijek kruga
 
@@ -156,7 +156,7 @@ Igra završava neriješeno nakon 30 krugova zaredom bez ijednog uzimanja.
 ## 9. Početne vojske
 
 - Vrijednost vojske ovisi o početnom položaju: sredina karte (Rim, Perzija) 49 bodova, kutovi (Sijuksi, Inke, Kina, Polinežani) 33, ostali 40. To vrijedi za veliku kartu; na maloj i srednjoj svi imaju 40. Kralj se ne računa.
-- Vojske se mogu razlikovati. Slažemo ih unaprijed, a igra ih dodjeljuje ždrijebom.
+- Vojske se mogu razlikovati. Slažemo ih unaprijed, a igrač dobiva vojsku svojeg naroda.
 - Broj figura nije propisan i može se razlikovati od naroda do naroda.
 - Kopnene figure počinju samo na kopnu, a brodovi samo na moru.
 
@@ -205,7 +205,7 @@ Svaki narod počinje na svojem dijelu karte, a oblik početnog položaja prati o
 ## 10. Online igra
 
 - Server provjerava svaki potez. Tuđi odabir nitko ne vidi prije odigravanja kruga.
-- Krug traje 40 sekundi. Domaćin sobe može odabrati i 90 ili 180.
+- Za odabir poteza ima 40 sekundi. Onaj tko je napravio sobu (domaćin) može to vrijeme produljiti na 90 ili 180 sekundi. Broj poteza je uvijek isti: jedan po krugu.
 - Tko ne odabere na vrijeme, preskače krug.
 - Tko ostane bez veze, može se vratiti. Prvi krug ga čekamo do isteka vremena, a zatim ne zadržava ostale.
 - Tko izađe iz igre, ne može se vratiti. Figure mu ostaju na ploči i ne miču se, a kralja i dalje treba uzeti.

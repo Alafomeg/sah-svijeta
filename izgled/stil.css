@@ -54,6 +54,9 @@ dialog li { font-size: 16px; }
 .upute-figure .znak { width: 40px; height: 40px; }
 .upute-figure p { margin: 0; }
 .dno { position: sticky; bottom: -20px; margin: 0 -20px -20px; padding: 2px 20px 16px; background: var(--tamno); }
+.narodi { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.narodi button { text-align: left; overflow-wrap: anywhere; }
+.narodi button[aria-pressed=true] { border-color: var(--zlato); box-shadow: inset 0 0 0 1px var(--zlato); font-weight: 600; }
 .igraci { list-style: none; padding: 0; font-size: 16px; overflow-wrap: anywhere; }
 .greska { color: #ff9b85; margin: 8px 0 0; }
 .greska:empty { display: none; }
