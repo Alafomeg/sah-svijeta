@@ -1,0 +1,16 @@
+{
+  "name": "sah-svijeta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "mreza": "node server/server.js --mreza",
+    "test": "node --test testovi/*.test.js",
+    "razmjestaj": "node alati/razmjestaj.js",
+    "karta": "node alati/nacrtaj-kartu.js"
+  },
+  "engines": {
+    "node": ">=22 <27"
+  }
+}

@@ -1,0 +1,15 @@
+# Postavke za Render. Plan 0.5c-512mb je najmanji plaćeni plan (prije "Starter").
+services:
+  - type: web
+    name: sah-svijeta
+    runtime: node
+    plan: 0.5c-512mb
+    region: frankfurt
+    numInstances: 1 # sobe su u memoriji jednog servera, zato mora biti jedan
+    buildCommand: node --test testovi/pravila.test.js
+    startCommand: node server/server.js --mreza
+    healthCheckPath: /zdravlje
+    autoDeployTrigger: "off" # nova verzija prekida partije, pa je objavljuješ ručno
+    envVars:
+      - key: NODE_VERSION
+        value: 26.15.1

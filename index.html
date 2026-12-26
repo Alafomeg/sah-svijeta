@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16222d">
+<title>Šah svijeta</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="izgled/stil.css">
+</head>
+<body>
+<main id="igra" hidden>
+  <section id="okvir-ploce">
+    <svg id="ploca" role="img" aria-label="Ploča"></svg>
+    <div id="zumiranje">
+      <button data-zum="plus" aria-label="Približi">+</button>
+      <button data-zum="minus" aria-label="Udalji">−</button>
+      <button data-zum="sve">Cijela karta</button>
+      <button data-zum="moje">Moja vojska</button>
+    </div>
+  </section>
+  <aside>
+    <header><span id="krug"></span><span id="sat"></span><button id="izlaz">Izađi</button></header>
+    <div id="poruka" aria-live="polite"></div>
+    <div id="gumbi"></div>
+    <details open><summary>Red prednosti</summary><ol id="red"></ol></details>
+    <details open><summary>Prošli krug</summary><ul id="zapis"></ul></details>
+  </aside>
+</main>
+<p id="veza" role="status" hidden>Veza je prekinuta, ponovno se spajam…</p>
+<dialog id="prozor"></dialog>
+<script type="module" src="izgled/igra.js"></script>
+</body>
+</html>

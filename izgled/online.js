@@ -1,0 +1,273 @@
+// Online igra: ulazak u sobu, čekaonica i praćenje onoga što šalje server.
+import { sastavi, postavaZa, NAJMANJE_IGRACA, NAJVISE_IGRACA } from '../igra/podaci/karte.js';
+import { nazivPolja } from '../igra/pravila.js';
+import { $, cisti, cekaj, igra, postaviPlocu, crtajFigure, crtajPanel, poruka, gumbi, prozor, zatvoriProzor, pitajPromociju, pokreniSat, zaustaviSat, biraj, prekiniBiranje, pokaziVojsku, prikaziKrug, narod, narodIme, nazivFigure, tekstKraja, mojIgrac } from './prikaz.js';
+
+const SPREMISTE = 'sah-svijeta-soba';
+let veza = null; // { kod, kljuc, prekid, natrag }
+
+async function zovi(radnja, podaci = {}) {
+  let o;
+  try {
+    o = await fetch(`/api/${radnja}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...podaci, ...(veza && { kod: veza.kod, kljuc: veza.kljuc }) }) });
+  } catch { throw new Error('Nema veze sa serverom.'); }
+  const x = await o.json().catch(() => ({}));
+  if (!o.ok) throw new Error(x.greska ?? 'Greška na serveru.');
+  return x;
+}
+
+const spremljenaSoba = () => {
+  try { return JSON.parse(localStorage.getItem(SPREMISTE)); } catch { return null; }
+};
+export const imaSobu = (kod) => {
+  const x = spremljenaSoba();
+  return x && (!kod || x.kod === kod) ? x : null;
+};
+
+// ---------- ulazak ----------
+
+// Vraća false ako se igrač predomislio.
+export async function udjiUSobu(natrag, zadaniKod = '') {
+  let ime = localStorage.getItem('sah-svijeta-ime') ?? '';
+  let kod = zadaniKod;
+  let greska = '';
+  for (;;) {
+    const d = $('prozor');
+    const odgovor = await prozor(`<h2>Online igra</h2>
+      <label>Tvoje ime <input id="ime" maxlength="20" autocomplete="nickname" value="${cisti(ime)}"></label>
+      ${zadaniKod ? '' : '<button class="glavni" data-vrijednost="nova">Napravi novu sobu</button><p class="tiho sredina">ili uđi u prijateljevu</p>'}
+      <label>Kod sobe <input id="kod" maxlength="5" autocapitalize="characters" autocomplete="off" value="${cisti(kod)}"></label>
+      <button class="${zadaniKod ? 'glavni' : 'sirok'}" data-vrijednost="udji">Uđi u sobu</button>
+      <p class="greska" role="alert">${cisti(greska)}</p>
+      <button class="sirok" data-vrijednost="">Natrag</button>`);
+    if (!odgovor) return false;
+    ime = d.querySelector('#ime').value;
+    kod = d.querySelector('#kod').value.trim().toUpperCase();
+    localStorage.setItem('sah-svijeta-ime', ime);
+    try {
+      const x = await zovi(odgovor === 'nova' ? 'soba' : 'udji', { ime, kod });
+      localStorage.setItem(SPREMISTE, JSON.stringify(x));
+      spojiSe(x, natrag);
+      return true;
+    } catch (e) { greska = e.message; }
+  }
+}
+
+export function spojiSe({ kod, kljuc }, natrag) {
+  veza = { kod, kljuc, natrag, prekid: new AbortController() };
+  history.replaceState(null, '', `?soba=${kod}`);
+  prati(veza);
+}
+
+export async function izadjiIzSobe() {
+  if (!veza) return;
+  const stara = veza;
+  try { await zovi('napusti'); } catch { /* soba možda više ne postoji */ }
+  ocisti(stara);
+}
+
+function ocisti(v) {
+  v.prekid.abort();
+  if (veza === v) veza = null;
+  localStorage.removeItem(SPREMISTE);
+  history.replaceState(null, '', location.pathname);
+  prekiniBiranje();
+  zaustaviSat();
+}
+
+// ---------- veza sa serverom ----------
+
+// Čita prikaze sa servera i sam se ponovno spaja ako veza pukne.
+async function prati(v) {
+  const red = { najnoviji: null, probudi: () => {} };
+  prikazuj(v, red);
+  while (veza === v) {
+    const pokusaj = new AbortController();
+    const prekini = () => pokusaj.abort();
+    v.prekid.signal.addEventListener('abort', prekini);
+    let tisina;
+    const ziva = () => { clearTimeout(tisina); tisina = setTimeout(prekini, 40000); };
+    try {
+      ziva();
+      const o = await fetch('/api/slusaj', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kod: v.kod, kljuc: v.kljuc }), signal: pokusaj.signal });
+      if (o.status === 400) { // sobe više nema
+        const { greska } = await o.json();
+        if (veza !== v) return;
+        ocisti(v);
+        await prozor(`<h2>Soba je zatvorena</h2><p>${cisti(greska)}</p><button class="glavni" data-vrijednost="ok">U redu</button>`);
+        return v.natrag();
+      }
+      const citac = o.body.getReader();
+      const tekst = new TextDecoder();
+      let ostatak = '';
+      $('veza').hidden = true;
+      for (;;) {
+        const { done, value } = await citac.read();
+        if (done) break;
+        ziva();
+        const redovi = (ostatak + tekst.decode(value, { stream: true })).split('\n');
+        ostatak = redovi.pop();
+        const zadnji = redovi.filter((r) => r.startsWith('data: ')).at(-1);
+        if (zadnji) {
+          red.najnoviji = { ...JSON.parse(zadnji.slice(6)), stigao: Date.now() };
+          red.probudi();
+        }
+      }
+    } catch { /* pokušavamo ponovno */ }
+    clearTimeout(tisina);
+    v.prekid.signal.removeEventListener('abort', prekini);
+    if (veza !== v) return;
+    $('veza').hidden = false;
+    await cekaj(1500);
+  }
+}
+
+// ---------- prikaz ----------
+
+async function prikazuj(v, red) {
+  const prekinuto = () => veza !== v;
+  let krugNaEkranu = null; // stanje koje igrač trenutačno vidi
+  let biramKrug = null;
+  let pitamKrug = null;
+  v.prekid.signal.addEventListener('abort', () => red.probudi());
+
+  for (;;) {
+    if (!red.najnoviji) await new Promise((ok) => { red.probudi = ok; });
+    if (prekinuto()) return;
+    const x = red.najnoviji;
+    red.najnoviji = null;
+    if (!x) continue;
+
+    if (x.status === 'cekanje') {
+      cekaonica(v, x);
+      continue;
+    }
+
+    if (krugNaEkranu === null) { // početak igre ili povratak u nju
+      zatvoriProzor();
+      igra.opis = sastavi(x.karta, x.narodi);
+      igra.imena = x.igraci.map((y) => y.ime);
+      igra.zapis = [];
+      igra.s = x.s;
+      mojIgrac.i = x.ja;
+      postaviPlocu();
+      crtajFigure(x.s);
+      if (innerWidth <= 760) pokaziVojsku(x.ja);
+      krugNaEkranu = x.s.krug;
+    }
+
+    if (x.s.krug !== krugNaEkranu) {
+      if (biramKrug !== null) prekiniBiranje();
+      biramKrug = null;
+      zatvoriPromociju();
+      zaustaviSat();
+      if (x.zadnji.krug === krugNaEkranu) await prikaziKrug(igra.s, x.zadnji.dogadaji, prekinuto);
+      if (prekinuto()) return;
+      krugNaEkranu = x.s.krug;
+    }
+    const promoviran = igra.s.promocija !== null && x.s.promocija === null && x.s.figure.find((f) => f.id === igra.s.promocija);
+    if (promoviran) igra.zapis.push(`${narod(promoviran.igrac)}: pješak na ${nazivPolja(x.s, promoviran)} postaje ${nazivFigure(promoviran.tip)}`);
+    igra.s = x.s;
+    igra.gotovi = x.igraci.map((y) => y.predao);
+    igra.imena = x.igraci.map((y) => y.ime + (y.napustio ? ', izašao' : ''));
+    crtajFigure(x.s);
+    crtajPanel();
+
+    if (x.status === 'kraj') {
+      zatvoriPromociju();
+      zaustaviSat();
+      poruka(x.s.kraj ? tekstKraja() : 'Partija je prekinuta zbog greške na serveru.');
+      gumbi(['Natrag na izbornik', async () => { await izadjiIzSobe(); v.natrag(); }, true]);
+      continue;
+    }
+
+    pokreniSat(x.ostaloMs - (Date.now() - x.stigao));
+    const ja = x.s.igraci[x.ja];
+    if (x.s.promocija !== null) {
+      const vlasnik = x.s.figure.find((f) => f.id === x.s.promocija).igrac;
+      if (vlasnik !== x.ja) poruka(`${narodIme(vlasnik)} bira promociju.`);
+      else if (pitamKrug !== x.s.krug) {
+        pitamKrug = x.s.krug;
+        poruka('Odaberi promociju.');
+        pitajPromociju().then((tip) => tip && !(promocijaOtvorena = false) && zovi('promocija', { krug: x.s.krug, tip }).catch(() => {}));
+        promocijaOtvorena = true;
+      }
+      continue;
+    }
+    zatvoriPromociju();
+    if (ja.ziv && !x.igraci[x.ja].predao) {
+      if (biramKrug === x.s.krug) continue;
+      biramKrug = x.s.krug;
+      posaljiIzbor(v, x, () => { biramKrug = null; });
+    } else {
+      const cekamo = x.igraci.flatMap((y, i) => (!y.racunalo && !y.napustio && !y.predao && x.s.igraci[i].ziv ? [cisti(y.ime) + (y.spojen ? '' : ' (nije spojen)')] : []));
+      poruka(ja.ziv ? 'Potez je predan.' : 'Tvoj kralj je uzet. Možeš gledati do kraja.', cekamo.length ? `Čekamo: ${cekamo.join(', ')}` : '');
+      gumbi();
+    }
+  }
+
+  async function posaljiIzbor(vezaPoteza, x, ponovi) {
+    let napomena = '';
+    for (;;) {
+      const izbor = biraj(x.ja);
+      if (napomena) poruka(napomena, 'Pokušaj ponovno.');
+      const potez = await izbor;
+      if (potez === undefined || veza !== vezaPoteza) return;
+      poruka('Šaljem potez…');
+      try {
+        await zovi('potez', { krug: x.s.krug, potez });
+        return;
+      } catch (e) {
+        if (veza !== vezaPoteza || krugNaEkranu !== x.s.krug || biramKrug !== x.s.krug) return ponovi();
+        napomena = cisti(e.message);
+      }
+    }
+  }
+}
+
+let promocijaOtvorena = false;
+function zatvoriPromociju() {
+  if (promocijaOtvorena) zatvoriProzor();
+  promocijaOtvorena = false;
+}
+
+// ---------- čekaonica ----------
+
+function cekaonica(v, x) {
+  const domacin = x.ja === x.domacin;
+  const broj = x.igraci.length + x.racunala;
+  const poveznica = `${location.origin}/?soba=${x.kod}`;
+  const ishod = prozor(`<h2>Soba ${x.kod}</h2>
+    <p>Pošalji prijateljima ovu poveznicu ili kod:</p>
+    <p><input id="poveznica" readonly value="${poveznica}" aria-label="Poveznica za ulazak"></p>
+    <button class="sirok" id="kopiraj">${navigator.share ? 'Podijeli' : 'Kopiraj poveznicu'}</button>
+    <h3>Igrači (${broj})</h3>
+    <ul class="igraci">${x.igraci.map((y, i) => `<li>${cisti(y.ime)} <span class="tiho">${[i === x.domacin && 'domaćin', i === x.ja && 'ti', !y.spojen && 'nije spojen'].filter(Boolean).join(', ')}</span></li>`).join('')}${x.racunala ? `<li>Računala: ${x.racunala}</li>` : ''}</ul>
+    <label>Igrači koje vodi računalo <select id="racunala"${domacin ? '' : ' disabled'}>${Array.from({ length: NAJVISE_IGRACA - x.igraci.length + 1 }, (_, i) => `<option${i === x.racunala ? ' selected' : ''}>${i}</option>`).join('')}</select></label>
+    <label>Vrijeme za potez <select id="sekundi"${domacin ? '' : ' disabled'}>${[40, 90, 180].map((n) => `<option value="${n}"${n === x.sekundi ? ' selected' : ''}>${n} s</option>`).join('')}</select></label>
+    <p class="tiho">${broj < NAJMANJE_IGRACA ? 'Potrebna su barem 2 igrača.' : `Karta: ${postavaZa(broj).naziv}. Narode dodjeljuje ždrijeb.`}</p>
+    <p class="greska" role="alert"></p>
+    ${domacin ? `<button class="glavni" id="kreni"${broj < NAJMANJE_IGRACA ? ' disabled' : ''}>Počni igru</button>` : '<p class="sredina">Čekamo da domaćin pokrene igru.</p>'}
+    <button class="sirok" data-vrijednost="izadji">Izađi iz sobe</button>`);
+  ishod.then(async (odgovor) => {
+    if (odgovor !== 'izadji') return;
+    await izadjiIzSobe();
+    v.natrag();
+  });
+  const d = $('prozor');
+  const javiGresku = (e) => { d.querySelector('.greska').textContent = e.message; };
+  d.onchange = (e) => {
+    if (['racunala', 'sekundi'].includes(e.target.id)) zovi('postavke', { [e.target.id]: Number(e.target.value) }).catch(javiGresku);
+  };
+  if (domacin) d.querySelector('#kreni').onclick = () => zovi('kreni').catch(javiGresku);
+  d.querySelector('#kopiraj').onclick = async (e) => {
+    const gumb = e.currentTarget;
+    try {
+      if (navigator.share) await navigator.share({ title: 'Šah svijeta', url: poveznica });
+      else {
+        await navigator.clipboard.writeText(poveznica);
+        gumb.textContent = 'Kopirano';
+      }
+    } catch { d.querySelector('#poveznica').select(); }
+  };
+}
