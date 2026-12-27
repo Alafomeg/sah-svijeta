@@ -101,7 +101,7 @@ export function prozor(html, prozirno = false) {
   const d = $('prozor');
   d.className = prozirno ? 'prozirno' : '';
   d.innerHTML = html;
-  d.onchange = null;
+  d.onchange = d.oninput = null;
   if (!d.open) d.showModal();
   return new Promise((ok) => {
     odustaniOdProzora = () => ok(null);

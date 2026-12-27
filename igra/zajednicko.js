@@ -2,6 +2,12 @@
 import { FIGURE } from './podaci/figure.js';
 import { dopusteniPotezi, figuraNa } from './pravila.js';
 
+// Koliko sekundi za potez igrači smiju upisati.
+export const NAJMANJE_SEKUNDI = 10;
+export const NAJVISE_SEKUNDI = 600;
+export const valjaneSekunde = (n) => Number.isInteger(n) && n >= NAJMANJE_SEKUNDI && n <= NAJVISE_SEKUNDI;
+export const PORUKA_SEKUNDE = `Vrijeme za potez mora biti od ${NAJMANJE_SEKUNDI} do ${NAJVISE_SEKUNDI} sekundi.`;
+
 // Koliko milisekundi traje prikaz jednog događaja i cijelog kruga.
 export const brzinaPrikaza = (broj) => (broj > 8 ? 380 : 650);
 export const trajanjePrikaza = (dogadaji) => dogadaji.length * brzinaPrikaza(dogadaji.length) + 500;

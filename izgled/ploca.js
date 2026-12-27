@@ -52,7 +52,10 @@ ${ploha.join('')}${sah.join('')}
 export function figuraSvg(f, narodi) {
   const kralj = f.tip === 'K';
   const znak = kralj && narodi[f.igrac].kraljSkace ? 'kraljNaKonju' : f.tip;
-  return `<circle cx="28" cy="29.5" r="25" fill="#000" opacity=".28"/><circle cx="28" cy="28" r="24.5" fill="${narodi[f.igrac].boja}" stroke="${kralj ? '#ffd54a' : '#fff8e6'}" stroke-width="${kralj ? 4 : 1.5}"/><g class="simbol" transform="translate(10 9.5) scale(.75)">${SIMBOLI[znak]}</g>`;
+  if (kralj) { // veći od ostalih, sa zlatnim znakom i dvostrukim zlatnim rubom
+    return `<circle cx="28" cy="28" r="31" fill="#ffd54a" opacity=".45"/><circle cx="28" cy="28" r="26" fill="${narodi[f.igrac].boja}" stroke="#ffd54a" stroke-width="5"/><circle cx="28" cy="28" r="28.5" fill="none" stroke="#1b1b22" stroke-width="1"/><g class="simbol kraljevski" transform="translate(5.500 4.500) scale(.94)">${SIMBOLI[znak]}</g>`;
+  }
+  return `<circle cx="28" cy="29.5" r="25" fill="#000" opacity=".28"/><circle cx="28" cy="28" r="24.5" fill="${narodi[f.igrac].boja}" stroke="#fff8e6" stroke-width="1.5"/><g class="simbol" transform="translate(10 9.5) scale(.75)">${SIMBOLI[znak]}</g>`;
 }
 
 export const SUNCE = `<g transform="translate(28 28)" fill="#ffb300" stroke="#a85b00" stroke-width="1.2">${Array.from({ length: 12 }, (_, i) => `<path d="m-4-17 4-9 4 9z" transform="rotate(${i * 30})"/>`).join('')}<circle r="15" fill="#ffd23e"/></g>`;

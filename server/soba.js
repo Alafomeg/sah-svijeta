@@ -1,12 +1,10 @@
 // Jedna online soba: čekaonica, krugovi, sat i računalni igrači.
 // Ne zna ništa o internetu, pa se može provjeravati bez njega.
 import { randomBytes, randomInt } from 'node:crypto';
-import { KARTE, postavaZa, NAJMANJE_IGRACA, NAJVISE_IGRACA } from '../igra/podaci/karte.js';
+import { VRSTE_KARTE, kartaZa, ponudjeniNarodi, mozeOdabrati, postavaZa, NAJMANJE_IGRACA, NAJVISE_IGRACA } from '../igra/podaci/karte.js';
 import { novaIgra, greskaPoteza, odigrajKrug, odaberiPromociju, SEKUNDI_PO_KRUGU } from '../igra/pravila.js';
 import { PROMOCIJE } from '../igra/podaci/figure.js';
-import { potezRacunala, trajanjePrikaza } from '../igra/zajednicko.js';
-
-export const DOPUSTENE_SEKUNDE = [SEKUNDI_PO_KRUGU, 90, 180];
+import { potezRacunala, trajanjePrikaza, valjaneSekunde, PORUKA_SEKUNDE } from '../igra/zajednicko.js';
 
 // Greška koju smijemo pokazati igraču.
 export class Greska extends Error {}
@@ -21,6 +19,7 @@ export class Soba {
     this.domacin = null;
     this.racunala = 0;
     this.sekundi = sekundi;
+    this.vrsta = 'auto'; // vrsta karte
     this.s = null;
     this.postava = null;
     this.potezi = {};
@@ -60,11 +59,15 @@ export class Soba {
     if (this.status !== 'cekanje') throw new Greska('Igra je već počela.');
   }
 
-  promijeniPostavke(kljuc, { racunala, sekundi }) {
+  promijeniPostavke(kljuc, { racunala, sekundi, vrsta }) {
     if (kljuc !== null) this.#samoDomacin(kljuc);
     if (sekundi !== undefined) {
-      if (!DOPUSTENE_SEKUNDE.includes(sekundi)) throw new Greska('Nedopušteno vrijeme kruga.');
+      if (!valjaneSekunde(sekundi)) throw new Greska(PORUKA_SEKUNDE);
       this.sekundi = sekundi;
+    }
+    if (vrsta !== undefined) {
+      if (typeof vrsta !== 'string' || !Object.hasOwn(VRSTE_KARTE, vrsta)) throw new Greska('Takva karta ne postoji.');
+      this.vrsta = vrsta;
     }
     if (racunala !== undefined) {
       if (!Number.isInteger(racunala) || racunala < 0 || racunala + this.igraci.length > NAJVISE_IGRACA) throw new Greska('Previše igrača.');
@@ -73,20 +76,17 @@ export class Soba {
     this.javi();
   }
 
-  // Popis imena naroda na karti koja se igra s trenutačnim brojem igrača.
-  #narodiNaKarti() {
-    const broj = this.igraci.length + this.racunala;
-    return broj < NAJMANJE_IGRACA ? [] : KARTE[postavaZa(broj).id].redoslijed;
-  }
-
   // narod je ime naroda ili null (ždrijeb). Izbor ostaje zapamćen i ako se karta
   // promijeni, ali vrijedi samo dok je taj narod na karti.
   odaberiNarod(kljuc, narod) {
     const x = this.igrac(kljuc);
     if (this.status !== 'cekanje') throw new Greska('Igra je već počela.');
     if (narod !== null) {
-      if (!this.#narodiNaKarti().includes(narod)) throw new Greska('Tog naroda nema na ovoj karti.');
-      if (this.igraci.some((y) => y !== x && y.narod === narod)) throw new Greska('Taj narod je već odabran.');
+      const broj = this.igraci.length + this.racunala;
+      const tudji = this.igraci.filter((y) => y !== x && y.narod).map((y) => y.narod);
+      if (broj < NAJMANJE_IGRACA || !ponudjeniNarodi(broj, this.vrsta).some((n) => n.ime === narod)) throw new Greska('Tog naroda nema na ovoj karti.');
+      if (tudji.includes(narod)) throw new Greska('Taj narod je već odabran.');
+      if (!mozeOdabrati(broj, this.vrsta, tudji, narod)) throw new Greska('Taj narod nije na istoj karti kao narod koji je netko već odabrao.');
     }
     x.narod = narod;
     this.javi();
@@ -96,7 +96,7 @@ export class Soba {
     this.#samoDomacin(kljuc);
     const broj = this.igraci.length + this.racunala;
     if (broj < NAJMANJE_IGRACA) throw new Greska('Potrebna su barem 2 igrača.');
-    const naKarti = this.#narodiNaKarti(); // prije nego što dodamo računala
+    const naKarti = kartaZa(broj, this.vrsta, this.igraci.map((x) => x.narod)).redoslijed;
     for (let i = 0; i < this.racunala; i++) {
       this.igraci.push({ ime: 'Računalo ' + (i + 1), kljuc: null, narod: null, racunalo: true, slusatelji: new Set(), propustio: 0, napustio: false });
     }
@@ -107,7 +107,7 @@ export class Soba {
       const j = randomInt(i + 1);
       [zdrijeb[i], zdrijeb[j]] = [zdrijeb[j], zdrijeb[i]];
     }
-    this.postava = postavaZa(broj, birali.map((x) => x.narod));
+    this.postava = postavaZa(broj, birali.map((x) => x.narod), this.vrsta);
     this.igraci = this.postava.narodi.map((n) => birali.find((x) => x.narod === n.ime) ?? zdrijeb.pop());
     this.s = novaIgra({ karta: this.postava.karta, igraci: this.postava.narodi, figure: this.postava.razmjestaj });
     this.status = 'igra';
@@ -259,6 +259,7 @@ export class Soba {
       ja: i,
       domacin: this.igraci.indexOf(this.domacin),
       sekundi: this.sekundi,
+      vrsta: this.vrsta,
       racunala: this.racunala,
       igraci: this.igraci.map((y, j) => ({
         ime: y.ime, narod: y.narod, racunalo: y.racunalo, napustio: y.napustio,

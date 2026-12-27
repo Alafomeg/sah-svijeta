@@ -105,3 +105,80 @@ export const NARODI9 = [
   narod('Kina', 'KDTTTOGG', 4, '5:19-21 6:18-20 7:19-20'),
   narod('Polinežani', 'KDDLLLP', 6, '11:21-23 12:20-23'),
 ];
+
+// ---------- karte bez Amerika ----------
+
+export const STARO3 = nacrtana('staro3', [
+  '................',
+  '.EEE.AAAAAAAAA..',
+  '.EEEEAAAAAAAAAA.',
+  '..EEEAAAAAAAAA..',
+  '..E.E.AAAAAAA.A.',
+  '.FFFF..AAAAA....',
+  '.FFFFFF.AA.A....',
+  '.FFFFFF.AA...OO.',
+  '...FFF..A..OOOO.',
+  '...FF......OOO..',
+  '................',
+]);
+export const NARODI_STARO3 = [
+  narod('Rim', 'KDDTTLL', 3, '1:1-3 2:1-4'),
+  narod('Egipat', 'KDTOOOLS', 4, '6:2-5 7:2-5'),
+  narod('Indija', 'KDDNN', 8, '6:8-9 7:8-9 8:8'),
+  narod('Kina', 'KDTTTGGPP', 5, '1:11-13 2:11-14 3:12-13'),
+  narod('Polinežani', 'KDDLLLP', 6, '7:13-14 8:12-14 9:12-13'),
+];
+
+export const STARO5 = nacrtana('staro5', [
+  '....................',
+  '.L.EEE.AAAAAAAAAAA..',
+  '..EEEEEAAAAAAAAAAAA.',
+  '..EEEEEAAAAAAAAAAA..',
+  '.E.EE.EAAAAAAAAAA.A.',
+  '...E..E.AAAAAAAAA...',
+  '..FFFFF..AAAA.AAA...',
+  '.FFFFFFF..AAA.AA.A..',
+  '.FFFFFFFF..AA..A....',
+  '...FFFFF...A....OO..',
+  '....FFF........OOOO.',
+  '....FF.F.......OOO..',
+  '....................',
+]);
+export const NARODI_STARO5 = [
+  narod('Rim', 'KDDTTLL', 3, '2:2-5 3:3-5'),
+  narod('Egipat', 'KDTOOOLS', 4, '7:3-6 8:3-6'),
+  narod('Perzija', 'KDDTOOSNE', 0, '3:8-10 4:8-10 5:8-10'),
+  narod('Indija', 'KDDNN', 8, '7:11-12 8:11-12 9:11'),
+  mongoli('1:11-17 2:12-17 3:14'),
+  narod('Kina', 'KDTTTOGG', 4, '5:14-16 6:14-16 7:14-15'),
+  narod('Polinežani', 'KDDLLLP', 6, '9:16-17 10:15-18 11:15'),
+];
+
+export const STARO7 = nacrtana('staro7', [
+  '........................',
+  '.LL..EEE.AAAAAAAAAAAA...',
+  '.L..EEEEE.AAAAAAAAAAAA..',
+  '....EEEEEAAAAAAAAAAAA...',
+  '.E...EE.EAAAAAAAAAAA.A..',
+  '.EE.EEEEEAAAAAAAAAAA.A..',
+  '...EEE.EE.AAAAAAAAAA....',
+  '...E..E....AAAA.AAA.....',
+  '..FFFFFFF.A.AAA.AA.A....',
+  '..FFFFFFFF...AA..A......',
+  '...FFFFFFF...A....A.OO..',
+  '.....FFFF..........OOOO.',
+  '.....FFF..F......OOOOO..',
+  '......F...........OO..O.',
+  '........................',
+]);
+export const NARODI_STARO7 = [
+  narod('Vikinzi', 'KDTTSSLPP', 5, '1:5-7 2:4-8 3:6'),
+  narod('Rim', 'KDDTTLL', 3, '5:4-7 6:3-5'),
+  { ...narod('Mali', 'KDTTLLS', 6, '8:2-4 9:2-4 10:3'), boja: '#2d2d2d' },
+  narod('Egipat', 'KDTOOOLS', 4, '8:7-8 9:6-9 10:8-9'),
+  narod('Perzija', 'KDDTOOSNE', 0, '4:10-12 5:10-12 6:10-12'),
+  narod('Indija', 'KDDNN', 8, '8:12-14 9:13-14'),
+  mongoli('1:12-17 2:13-18 3:15-16'),
+  narod('Kina', 'KDTTTOGG', 4, '5:17-19 6:17-19 7:17-18'),
+  narod('Polinežani', 'KDDLLLP', 6, '11:19-22 12:19-21'),
+];

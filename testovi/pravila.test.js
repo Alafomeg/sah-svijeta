@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { novaIgra, doseg, dopusteniPotezi, greskaPoteza, redPrednosti, odigrajKrug, odaberiPromociju, nazivPolja, figuraNa, KRUGOVA_DO_REMIJA } from '../igra/pravila.js';
 import { FIGURE } from '../igra/podaci/figure.js';
-import { KARTE, postavaZa, sastavi } from '../igra/podaci/karte.js';
+import { KARTE, VRSTE_KARTE, vrsteZa, kartaZa, ponudjeniNarodi, mozeOdabrati, postavaZa, sastavi } from '../igra/podaci/karte.js';
 
 const pocetak = ({ karta, narodi, razmjestaj }) => novaIgra({ karta, igraci: narodi, figure: razmjestaj });
 
@@ -74,7 +74,7 @@ test('mongolski kralj kreće se kao skakač i smije dva puta zaredom', () => {
 
 test('Mongoli su na svakoj karti samo konji i kralj na konju', () => {
   const s = Object.values(KARTE).flatMap((k) => k.narodi.filter((n) => n.ime === 'Mongoli'));
-  assert.equal(s.length, 3);
+  assert.equal(s.length, 5);
   for (const n of s) assert.ok(n.kraljSkace && /^KS{13}$/.test(n.vojska) && !n.brodova);
 });
 
@@ -219,10 +219,12 @@ test('nedopušten potez se odbija, a staro stanje ostaje netaknuto', () => {
 });
 
 for (let n = 2; n <= 12; n++) test(`${n} igrača: svi narodi postoje i nijedan kralj nije napadnut`, () => {
-  const opis = postavaZa(n);
-  const s = pocetak(opis);
-  assert.equal(new Set(opis.narodi.map((x) => x.ime)).size, n);
-  for (let i = 0; i < n; i++) for (const p of dopusteniPotezi(s, i)) assert.notEqual(figuraNa(s, p.na.r, p.na.c)?.tip, 'K');
+  for (const vrsta of Object.keys(VRSTE_KARTE)) {
+    const opis = postavaZa(n, [], vrsta);
+    const s = pocetak(opis);
+    assert.equal(new Set(opis.narodi.map((x) => x.ime)).size, n);
+    for (let i = 0; i < n; i++) for (const p of dopusteniPotezi(s, i)) assert.notEqual(figuraNa(s, p.na.r, p.na.c)?.tip, 'K');
+  }
 });
 
 test('brodovi na svim kartama počinju na otvorenom moru, a sve karte osim velike imaju okvir mora', () => {
@@ -281,11 +283,33 @@ for (const opis of Object.values(KARTE)) test(opis.naziv + ': nasumične partije
 });
 
 // U sobi igrači slobodno biraju narode, pa svaki izbor mora biti siguran.
+test('izbor karte: bez Amerika dok nitko ne odabere njihov narod', () => {
+  const amerika = ['Sijuksi', 'Maje', 'Inke'];
+  for (let n = 2; n <= 7; n++) {
+    assert.ok(kartaZa(n).bezAmerika && kartaZa(n, 'bez').bezAmerika && !kartaZa(n, 'svijet').bezAmerika);
+    assert.ok(!kartaZa(n, 'bez').narodi.some((x) => amerika.includes(x.ime)));
+    const svijet = kartaZa(n, 'svijet').narodi.map((x) => x.ime);
+    for (const ime of svijet) assert.equal(!kartaZa(n, 'auto', [ime]).bezAmerika, amerika.includes(ime), n + ' ' + ime);
+    // Tko je birao na karti s Amerikama, ostaje na karti i kad se Amerike maknu.
+    for (const ime of svijet) if (!amerika.includes(ime)) assert.ok(kartaZa(n, 'bez').redoslijed.includes(ime), n + ' ' + ime);
+    assert.deepEqual(vrsteZa(n), ['auto', 'svijet', 'bez', 'velika']);
+  }
+  assert.ok(kartaZa(7, 'bez').narodi.length === 9);
+  assert.deepEqual(vrsteZa(9), ['svijet', 'velika']);
+  assert.deepEqual(vrsteZa(10), []);
+  for (let n = 2; n <= 12; n++) assert.equal(ponudjeniNarodi(n, 'velika').length, 12);
+  for (let n = 10; n <= 12; n++) assert.equal(ponudjeniNarodi(n, 'auto').length, 12);
+  // Rima nema na maloj karti s Amerikama, pa uz njega nitko ne može odabrati Maje.
+  assert.equal(mozeOdabrati(2, 'auto', ['Rim'], 'Maje'), false);
+  assert.equal(mozeOdabrati(2, 'auto', ['Kina'], 'Maje'), true);
+});
+
 test('ni u jednoj kombinaciji naroda kralj nije napadnut na početku', () => {
   let kombinacija = 0;
   for (const [ime, k] of Object.entries(KARTE)) for (let m = 1; m < 2 ** k.narodi.length; m++) {
     const indeksi = k.narodi.map((_, i) => i).filter((i) => (m >> i) & 1);
-    if (indeksi.length < k.igraca[0] || indeksi.length > k.igraca[1]) continue;
+    // Najveća karta može se odabrati za bilo koji broj igrača.
+    if (indeksi.length < (ime === 'svijet12' ? 2 : k.igraca[0]) || indeksi.length > k.igraca[1]) continue;
     const s = pocetak(sastavi(ime, indeksi));
     const mjesta = new Map(s.figure.map((f) => [f.r * 100 + f.c, f]));
     const nadji = (_, r, c) => mjesta.get(r * 100 + c) ?? null;
@@ -294,5 +318,5 @@ test('ni u jednoj kombinaciji naroda kralj nije napadnut na početku', () => {
     }
     kombinacija++;
   }
-  assert.equal(kombinacija, 158);
+  assert.equal(kombinacija, 4358);
 });

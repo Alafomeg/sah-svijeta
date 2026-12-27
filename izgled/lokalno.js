@@ -1,18 +1,18 @@
 // Igra na jednom uređaju: igrači si dodaju uređaj ili igraju protiv računala.
-import { KARTE, postavaZa, sastavi, NAJMANJE_IGRACA, NAJVISE_IGRACA } from '../igra/podaci/karte.js';
+import { KARTE, VRSTE_KARTE, vrsteZa, kartaZa, postavaZa, sastavi, NAJMANJE_IGRACA, NAJVISE_IGRACA } from '../igra/podaci/karte.js';
 import { novaIgra, odigrajKrug, odaberiPromociju, nazivPolja, SEKUNDI_PO_KRUGU, VERZIJA_PRAVILA } from '../igra/pravila.js';
-import { potezRacunala } from '../igra/zajednicko.js';
+import { potezRacunala, valjaneSekunde, PORUKA_SEKUNDE, NAJMANJE_SEKUNDI, NAJVISE_SEKUNDI } from '../igra/zajednicko.js';
 import { $, igra, postaviPlocu, crtajFigure, crtajPanel, poruka, gumbi, prozor, pitajPromociju, pokreniSat, zaustaviSat, biraj, prekiniBiranje, pokaziVojsku, prikaziKrug, narod, nazivFigure, tekstKraja, mojIgrac } from './prikaz.js';
 
 const SPREMISTE = 'sah-svijeta';
 let ljudi = []; // ljudi[i] === true ako igrača vodi čovjek
-let saSatom = true;
+let sekundi = SEKUNDI_PO_KRUGU; // 0 znači bez sata
 let potezi = {};
 let partija = 0; // raste s novom partijom, da stara stane
 
 function spremi() {
   try {
-    localStorage.setItem(SPREMISTE, JSON.stringify({ s: igra.s, narodi: igra.opis.indeksi, ljudi, saSatom, zapis: igra.zapis, potezi }));
+    localStorage.setItem(SPREMISTE, JSON.stringify({ s: igra.s, narodi: igra.opis.indeksi, ljudi, sekundi, zapis: igra.zapis, potezi }));
   } catch { /* bez spremanja igra i dalje radi */ }
 }
 
@@ -40,7 +40,7 @@ function pocni(uIzbornik) {
 }
 
 export function nastaviLokalno(x, uIzbornik) {
-  ({ ljudi, saSatom, potezi } = x);
+  ({ ljudi, sekundi = SEKUNDI_PO_KRUGU, potezi } = x);
   igra.s = x.s;
   igra.zapis = x.zapis;
   igra.opis = sastavi(x.s.karta, x.narodi);
@@ -50,23 +50,59 @@ export function nastaviLokalno(x, uIzbornik) {
 // Vraća false ako se igrač predomislio.
 export async function novaLokalna(uIzbornik) {
   let broj = 2;
+  let vrsta = 'svijet';
+  let narodi = []; // ime naroda za svakog igrača
+  let vodi = [true]; // vodi[i] === true ako igrača vodi čovjek
+  const vrste = () => vrsteZa(broj).filter((x) => x !== 'auto');
+  const noviNarodi = () => {
+    if (!vrste().includes(vrsta)) vrsta = 'svijet';
+    narodi = postavaZa(broj, [], vrsta).narodi.map((n) => n.ime);
+  };
+  noviNarodi();
+  let upis = String(SEKUNDI_PO_KRUGU);
+  let saSatom = true;
   const nacrt = () => `<h2>Na ovom uređaju</h2>
     <label>Broj igrača <select id="broj">${Array.from({ length: NAJVISE_IGRACA - NAJMANJE_IGRACA + 1 }, (_, i) => i + NAJMANJE_IGRACA).map((n) => `<option${n === broj ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
-    <p class="tiho">Karta: ${postavaZa(broj).naziv}</p>
-    ${postavaZa(broj).narodi.map((n, i) => `<label><span><span class="boja" style="background:${n.boja}"></span>${n.ime}</span><select data-igrac="${i}"><option value="1">Čovjek</option><option value=""${i ? ' selected' : ''}>Računalo</option></select></label>`).join('')}
-    <label>Sat od ${SEKUNDI_PO_KRUGU} sekundi <input type="checkbox" id="sa-satom" checked></label>
+    ${vrste().length ? `<label>Karta <select id="vrsta">${vrste().map((x) => `<option value="${x}"${x === vrsta ? ' selected' : ''}>${VRSTE_KARTE[x]}</option>`).join('')}</select></label>` : ''}
+    <p class="tiho">Igra se na karti: ${kartaZa(broj, vrsta).naziv}</p>
+    ${narodi.map((ime, i) => {
+      const svi = kartaZa(broj, vrsta).narodi;
+      return `<div class="red-igraca"><span class="boja" style="background:${svi.find((n) => n.ime === ime).boja}"></span><select data-narod-igraca="${i}" aria-label="Narod igrača ${i + 1}">${svi.map((n) => `<option${n.ime === ime ? ' selected' : ''}>${n.ime}</option>`).join('')}</select><select data-igrac="${i}" aria-label="Tko vodi igrača ${i + 1}"><option value="1">Čovjek</option><option value=""${vodi[i] ? '' : ' selected'}>Računalo</option></select></div>`;
+    }).join('')}
+    <label>Igra na vrijeme <input type="checkbox" id="sa-satom"${saSatom ? ' checked' : ''}></label>
+    <label><span>Sekundi za potez <span class="tiho">(${NAJMANJE_SEKUNDI}-${NAJVISE_SEKUNDI})</span></span><input id="sekundi" class="broj" inputmode="numeric" maxlength="3" autocomplete="off" value="${upis}"></label>
+    <p class="greska" role="alert"></p>
     <button class="glavni" data-vrijednost="ok">Počni igru</button><button class="sirok" data-vrijednost="">Natrag</button>`;
   const d = $('prozor');
   const odgovor = prozor(nacrt());
   d.onchange = (e) => {
-    if (e.target.id !== 'broj') return;
-    broj = Number(e.target.value);
+    const { igrac, narodIgraca } = e.target.dataset;
+    if (igrac) return void (vodi[igrac] = !!e.target.value);
+    if (e.target.id === 'broj') broj = Number(e.target.value);
+    else if (e.target.id === 'vrsta') vrsta = e.target.value;
+    else if (!narodIgraca) return;
+    if (narodIgraca) { // ako je narod zauzet, dva igrača se zamijene
+      const drugi = narodi.indexOf(e.target.value);
+      if (drugi >= 0) narodi[drugi] = narodi[narodIgraca];
+      narodi[narodIgraca] = e.target.value;
+    } else noviNarodi();
+    const mjesto = d.scrollTop;
     d.innerHTML = nacrt();
+    d.scrollTop = mjesto;
+    d.oninput();
+  };
+  d.oninput = () => {
+    upis = d.querySelector('#sekundi').value.replace(/\D/g, '');
+    saSatom = d.querySelector('#sa-satom').checked;
+    const uRedu = !saSatom || valjaneSekunde(Number(upis));
+    d.querySelector('#sekundi').disabled = !saSatom;
+    d.querySelector('[data-vrijednost=ok]').disabled = !uRedu;
+    d.querySelector('.greska').textContent = uRedu ? '' : PORUKA_SEKUNDE;
   };
   if (!(await odgovor)) return false;
-  ljudi = [...d.querySelectorAll('[data-igrac]')].map((x) => !!x.value);
-  saSatom = d.querySelector('#sa-satom').checked;
-  const opis = postavaZa(broj);
+  ljudi = narodi.map((_, i) => !!vodi[i]);
+  sekundi = saSatom ? Number(upis) : 0;
+  const opis = postavaZa(broj, narodi, vrsta);
   igra.opis = opis;
   igra.s = novaIgra({ karta: opis.karta, igraci: opis.narodi, figure: opis.razmjestaj });
   igra.zapis = [];
@@ -93,7 +129,7 @@ async function igraj(uIzbornik) {
         }
         if (innerWidth <= 760) pokaziVojsku(i);
         const izbor = biraj(i);
-        if (saSatom) pokreniSat(SEKUNDI_PO_KRUGU * 1000, prekiniBiranje, true);
+        if (sekundi) pokreniSat(sekundi * 1000, prekiniBiranje, true);
         const p = await izbor;
         if (prekinuto()) return;
         zaustaviSat();

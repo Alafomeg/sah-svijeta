@@ -3,6 +3,7 @@ import { $, prozor } from './prikaz.js';
 import { novaLokalna, nastaviLokalno, prekiniLokalno, procitajSpremljeno } from './lokalno.js';
 import { udjiUSobu, spojiSe, izadjiIzSobe, imaSobu } from './online.js';
 import { uputePravila, uputeFigure } from './upute.js';
+import { mozeCijeliZaslon, natpisZaslona } from './zaslon.js';
 
 let online = false;
 
@@ -12,7 +13,8 @@ async function izbornik() {
     const x = await prozor(`<h1>Šah svijeta</h1><p>Svi potajno odaberu potez, a zatim se odigraju redom prednosti. Pobjeđuje onaj čiji kralj ostane posljednji.</p>
       <button class="glavni" data-vrijednost="online">Igraj online</button>
       <button class="sirok" data-vrijednost="lokalno">Igraj na ovom uređaju</button>
-      <div class="par"><button data-vrijednost="pravila">Pravila igre</button><button data-vrijednost="figure">Kretanje figura</button></div>`);
+      <div class="par"><button data-vrijednost="pravila">Pravila igre</button><button data-vrijednost="figure">Kretanje figura</button></div>
+      ${mozeCijeliZaslon ? `<button class="sirok" data-zaslon="natpis">${natpisZaslona()}</button>` : ''}`);
     if (x === 'pravila') await prozor(uputePravila());
     if (x === 'figure') await prozor(uputeFigure());
     if (x === 'online' && (await udjiUSobu(izbornik))) return (online = true);

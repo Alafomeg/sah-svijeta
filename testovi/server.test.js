@@ -64,6 +64,10 @@ test('čekaonica: pravila ulaska i domaćina', () => sServerom({}, async (h) => 
   assert.match((await h.zovi('kreni', tko(b))).greska, /domaćin/);
   assert.match((await h.zovi('postavke', { ...tko(a), racunala: 11 })).greska, /Previše/);
   assert.match((await h.zovi('kreni', { kod: a.kod, kljuc: 'krivi' })).greska, /Nisi/);
+  for (const sekundi of [9, 601, 40.5, '60', null, -1]) assert.match((await h.zovi('postavke', { ...tko(a), sekundi })).greska, /od 10 do 600/, String(sekundi));
+  assert.match((await h.zovi('postavke', { ...tko(b), sekundi: 60 })).greska, /domaćin/);
+  for (const sekundi of [10, 600, 75]) assert.equal((await h.zovi('postavke', { ...tko(a), sekundi })).status, 200);
+  await h.dok(() => b.zadnji.sekundi === 75, 'svi vide novo vrijeme');
   await h.zovi('napusti', tko(a));
   await h.dok(() => b.zadnji.domacin === 0 && b.zadnji.igraci.length === 1, 'novi domaćin');
   assert.match((await h.zovi('kreni', tko(b))).greska, /2 igrača/);
@@ -96,10 +100,26 @@ test('izbor naroda ostaje zapamćen kad ga nova karta nema', () => sServerom({},
   await h.zovi('narod', { ...tko(a), narod: 'Maje' });
   await h.zovi('postavke', { ...tko(a), racunala: 4 });
   assert.equal((await h.zovi('narod', { ...tko(b), narod: 'Kina' })).status, 200);
-  await h.zovi('kreni', tko(a)); // Maja nema na srednjoj karti: ždrijeb
+  await h.zovi('kreni', tko(a)); // Maja nema na srednjoj karti: ždrijeb, i karta je bez Amerika
   await h.dok(() => a.zadnji?.status === 'igra' && b.zadnji?.status === 'igra', 'početak');
   assert.equal(a.zadnji.narodi.length, 6);
-  assert.equal(KARTE.svijet7.narodi[b.zadnji.narodi[b.zadnji.ja]].ime, 'Kina');
+  assert.equal(KARTE[b.zadnji.karta].narodi[b.zadnji.narodi[b.zadnji.ja]].ime, 'Kina');
+}));
+
+test('izbor karte u sobi', () => sServerom({}, async (h) => {
+  const [a, b] = await novaSoba(h, 2);
+  const biraj = (x, narod) => h.zovi('narod', { ...tko(x), narod });
+  for (const vrsta of ['x', 'toString', 5, null]) assert.match((await h.zovi('postavke', { ...tko(a), vrsta })).greska, /ne postoji/);
+  assert.match((await h.zovi('postavke', { ...tko(b), vrsta: 'bez' })).greska, /domaćin/);
+  assert.equal((await biraj(a, 'Rim')).status, 200);
+  assert.match((await biraj(b, 'Maje')).greska, /nije na istoj karti/);
+  assert.equal((await h.zovi('postavke', { ...tko(a), vrsta: 'velika' })).status, 200);
+  assert.equal((await biraj(b, 'Maje')).status, 200);
+  await h.zovi('kreni', tko(a));
+  await h.dok(() => [a, b].every((x) => x.zadnji?.status === 'igra'), 'početak');
+  assert.equal(a.zadnji.karta, 'svijet12');
+  const narod = (x) => KARTE[x.zadnji.karta].narodi[x.zadnji.narodi[x.zadnji.ja]].ime;
+  assert.deepEqual([narod(a), narod(b)], ['Rim', 'Maje']);
 }));
 
 test('server ne šalje svoje datoteke ni tuđe tajne', () => sServerom({}, async (h) => {

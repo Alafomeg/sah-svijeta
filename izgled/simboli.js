@@ -25,6 +25,7 @@ export const SIMBOLI = {
 
 export const STIL_SIMBOLA = `
 .simbol{fill:#fffdf5;stroke:#1b1b22;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.simbol.kraljevski{fill:#ffe07a}
 .simbol .oko{fill:#1b1b22;stroke:none}
 .simbol .drska{fill:none;stroke:#1b1b22;stroke-width:3.4}
 .simbol .kotac-rub{fill:none;stroke:#1b1b22;stroke-width:7.5}

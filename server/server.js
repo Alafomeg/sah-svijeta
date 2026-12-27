@@ -58,7 +58,7 @@ export function napraviServer({ vrijeme, izaPosrednika = false } = {}) {
       const x = soba(kod);
       return { kod: x.kod, kljuc: x.udji(ime) };
     },
-    postavke: ({ kod, kljuc, racunala, sekundi }) => soba(kod).promijeniPostavke(String(kljuc), { racunala, sekundi }),
+    postavke: ({ kod, kljuc, racunala, sekundi, vrsta }) => soba(kod).promijeniPostavke(String(kljuc), { racunala, sekundi, vrsta }),
     narod: ({ kod, kljuc, narod }) => soba(kod).odaberiNarod(kljuc, narod ?? null),
     kreni: ({ kod, kljuc }) => soba(kod).kreni(kljuc),
     potez: ({ kod, kljuc, krug, potez }) => soba(kod).predaj(kljuc, { krug, potez }),

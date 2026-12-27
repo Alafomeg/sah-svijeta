@@ -26,8 +26,13 @@ Početne veličine, koje se mogu promijeniti nakon testiranja:
 | 6-7 | Srednji svijet | 22 × 13 | 7 |
 | 8-9 | Prošireni svijet | 26 × 15 | 10 |
 | 10-12 | Veliki svijet | 30 × 17 | 12 |
+| 2-3 | Mali svijet bez Amerika | 16 × 11 | 5 |
+| 4-5 | Svijet za 4-5 igrača bez Amerika | 20 × 13 | 7 |
+| 6-7 | Srednji svijet bez Amerika | 24 × 15 | 9 |
 
 - Sve karte osim velike imaju okvir mora, da brodovi mogu oploviti cijelu kartu. Na svim kartama brodovi počinju na otvorenom moru.
+- Za 2-7 igrača postoji i karta **bez Amerika**, samo s narodima Europe, Afrike, Azije i Oceanije. U online sobi karta je obično automatska: Amerike su na njoj samo ako netko odabere Sijukse, Maje ili Inke.
+- Domaćin može kartu odabrati i sam: cijeli svijet, bez Amerika ili najveću kartu. Na najvećoj se može birati svih 12 naroda, koliko god bilo igrača.
 - Ako igrača ima manje nego naroda na karti, igraju narodi raspoređeni po cijeloj karti. U online sobi svatko može odabrati bilo koji slobodan narod s te karte, a tko ne odabere, dobiva ga ždrijebom.
 
 ## 3. Tijek kruga
@@ -254,6 +259,42 @@ Veliki svijet:
 | Kina | 33 | 12 | 3 topa, kočija, 2 stražara, 5 brodova |
 | Polinežani | 33 | 15 | dama, 3 lovca, stražar, 4 broda, 5 pješaka |
 
+Mali svijet bez Amerika:
+
+| Narod | Bodovi | Figura | Uz kralja ima |
+|---|---|---|---|
+| Rim | 40 | 10 | 2 dame, 2 topa, 2 lovca, 3 broda |
+| Egipat | 40 | 12 | dama, top, 3 kočije, lovac, skakač, 4 broda |
+| Indija | 40 | 13 | 2 dame, 2 slona, 8 brodova |
+| Kina | 40 | 14 | dama, 3 topa, 2 stražara, 5 brodova, 2 pješaka |
+| Polinežani | 40 | 13 | 2 dame, 3 lovca, 6 brodova, pješak |
+
+Svijet za 4-5 igrača bez Amerika:
+
+| Narod | Bodovi | Figura | Uz kralja ima |
+|---|---|---|---|
+| Rim | 40 | 10 | 2 dame, 2 topa, 2 lovca, 3 broda |
+| Egipat | 40 | 12 | dama, top, 3 kočije, lovac, skakač, 4 broda |
+| Perzija | 40 | 9 | 2 dame, top, 2 kočije, skakač, slon, deva |
+| Indija | 40 | 13 | 2 dame, 2 slona, 8 brodova |
+| Mongoli | 39 | 14 | 13 skakača |
+| Kina | 40 | 12 | dama, 3 topa, kočija, 2 stražara, 4 broda |
+| Polinežani | 40 | 13 | 2 dame, 3 lovca, 6 brodova, pješak |
+
+Srednji svijet bez Amerika:
+
+| Narod | Bodovi | Figura | Uz kralja ima |
+|---|---|---|---|
+| Vikinzi | 40 | 14 | dama, 2 topa, lovac, 2 skakača, 5 brodova, 2 pješaka |
+| Rim | 40 | 10 | 2 dame, 2 topa, 2 lovca, 3 broda |
+| Mali | 40 | 13 | dama, 2 topa, 2 lovca, skakač, 6 brodova |
+| Egipat | 40 | 12 | dama, top, 3 kočije, lovac, skakač, 4 broda |
+| Perzija | 40 | 9 | 2 dame, top, 2 kočije, skakač, slon, deva |
+| Indija | 40 | 13 | 2 dame, 2 slona, 8 brodova |
+| Mongoli | 39 | 14 | 13 skakača |
+| Kina | 40 | 12 | dama, 3 topa, kočija, 2 stražara, 4 broda |
+| Polinežani | 40 | 13 | 2 dame, 3 lovca, 6 brodova, pješak |
+
 Sijuksi, Maje i Inke nemaju topove ni slonove.
 
 Svaki narod počinje na svojem dijelu karte, a oblik početnog položaja prati oblik zemlje. Točna polja su u datoteci KARTE.md. U početnom položaju nijedan kralj nije napadnut.
@@ -261,7 +302,7 @@ Svaki narod počinje na svojem dijelu karte, a oblik početnog položaja prati o
 ## 10. Online igra
 
 - Server provjerava svaki potez. Tuđi odabir nitko ne vidi prije odigravanja kruga.
-- Za odabir poteza ima 40 sekundi. Onaj tko je napravio sobu (domaćin) može to vrijeme produljiti na 90 ili 180 sekundi. Broj poteza je uvijek isti: jedan po krugu.
+- Za odabir poteza ima 40 sekundi. Onaj tko je napravio sobu (domaćin) može prije početka upisati drugo vrijeme, od 10 do 600 sekundi. Broj poteza je uvijek isti: jedan po krugu.
 - Tko ne odabere na vrijeme, preskače krug.
 - Tko ostane bez veze, može se vratiti. Prvi krug ga čekamo do isteka vremena, a zatim ne zadržava ostale.
 - Tko izađe iz igre, ne može se vratiti. Figure mu ostaju na ploči i ne miču se, a kralja i dalje treba uzeti.

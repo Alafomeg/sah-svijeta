@@ -2,6 +2,7 @@
 // Dopuštena polja računa isti kod kao i u igri, pa slike uvijek odgovaraju pravilima.
 import { FIGURE, KRALJ_NA_KONJU } from '../igra/podaci/figure.js';
 import { doseg, KRUGOVA_DO_REMIJA, SEKUNDI_PO_KRUGU } from '../igra/pravila.js';
+import { NAJMANJE_SEKUNDI, NAJVISE_SEKUNDI } from '../igra/zajednicko.js';
 import { P, figuraSvg } from './ploca.js';
 
 const BOJE = [{ boja: '#1d6b45' }, { boja: '#a3243b' }]; // moja i protivnička vojska
@@ -60,7 +61,7 @@ export const uputePravila = () => `${naslov('Pravila igre')}
   <h3>Krug</h3>
   <ul>
     <li>Svi istovremeno i potajno odaberu potez. Svatko ima samo jedan potez po krugu.</li>
-    <li>Za odabir imaš ${SEKUNDI_PO_KRUGU} sekundi. U online igri onaj tko je napravio sobu može to vrijeme produljiti na 90 ili 180 sekundi.</li>
+    <li>Za odabir imaš ${SEKUNDI_PO_KRUGU} sekundi, osim ako je prije početka igre upisano drukčije (od ${NAJMANJE_SEKUNDI} do ${NAJVISE_SEKUNDI}). U online igri to upisuje onaj tko je napravio sobu.</li>
     <li>Zatim se potezi odigraju jedan po jedan, redom prednosti.</li>
     <li>Tko ne odabere na vrijeme, preskače krug.</li>
     <li>Istom figurom ne smiješ igrati dva puta zaredom, osim kraljem.</li>
@@ -74,6 +75,8 @@ export const uputePravila = () => `${naslov('Pravila igre')}
     <li>Ako je meta pobjegla, figura svejedno dolazi na to polje.</li>
     <li>Ako je na to polje došla protivnička figura, uzimaš je. Samo pješaku koji ide ravno potez tada propada.</li>
   </ul>
+  <h3>Karta</h3>
+  <p>Što je više igrača, to je karta veća. Za 2-7 igrača postoji i karta bez Amerika. Na najvećoj karti može se birati svih 12 naroda.</p>
   <h3>Kopno i more</h3>
   <p>Plava polja su more, a sva ostala kopno. Figura u jednom potezu smije samo jednom prijeći s kopna na more ili s mora na kopno. </p>
   <p>Kad brod dođe do kopna, staje na prvom kopnenom polju i postaje stražar. Kad stražar uđe u more, postaje brod.</p>
