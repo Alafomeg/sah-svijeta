@@ -1,0 +1,37 @@
+// K = kopno, M = more, . = izvan karte. Kralj i figure su na polju [red odozgo, stupac slijeva], brojeći od 1.
+// Ovu datoteku zapisuje editor karata (npm run editor).
+export default {
+  id: 'maldivi',
+  ime: 'Maldivi',
+  imeEn: 'Maldives',
+  boja: '#70511a',
+  kralj: null,
+  vojska: {  },
+  karta: [
+    'MMM..',
+    'MKMM.',
+    'MKKM.',
+    'MKKM.',
+    'MKKM.',
+    'MMMM.',
+    '..M..',
+    '..M..',
+    '..MMM',
+    '..MKM',
+    '..MMM',
+    '...M.',
+    '...M.',
+    '...M.',
+    '...M.',
+    '...M.',
+    '...M.',
+    '...M.',
+    '...M.',
+    '...M.',
+    '.MMM.',
+    '.MKM.',
+    '.MMM.',
+  ],
+  figure: [
+  ],
+};

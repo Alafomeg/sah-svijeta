@@ -2,6 +2,10 @@
 //   t`Krug ${broj}`   prevodi tekst napisan u kodu (ključ prijevoda je 'Krug {0}')
 //   prevedi(tekst)    prevodi gotov tekst: imena naroda i figura, poruke servera
 import en from './tekstovi/en.js';
+import { SVE_DRZAVE } from '../igra/podaci/drzave.js';
+
+// Države dodane u editoru nose engleski naziv u svojoj datoteci.
+for (const d of Object.values(SVE_DRZAVE)) if (d.imeEn || !Object.hasOwn(en, d.ime)) en[d.ime] = d.imeEn ?? d.ime;
 
 export const JEZICI = { en: 'English', hr: 'Hrvatski' };
 const SPREMISTE = 'sah-svijeta-jezik';

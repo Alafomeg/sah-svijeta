@@ -11,14 +11,20 @@ export default ({ remi }) => `
   </ul>
   <h3>Karta</h3>
   <ul>
-    <li>Dvije države spojene su u jednu kartu. Svaka vojska vrijedi 40 bodova.</li>
-    <li>Tamna polja su izvan karte. Na njima se ne može stati niti proći preko njih.</li>
-    <li>Samo skakač, slon i deva smiju ih preskočiti.</li>
+    <li>Dvije države spojene su sredinama stranica, onako kako leže na karti svijeta: bočno ili gore-dolje. Svaka vojska vrijedi 40 bodova.</li>
+    <li>Crno-siva polja su neutralno kopno, kao treća država između vas.</li>
+    <li>Kopno države, more i neutralno kopno tri su vrste polja. U jednom potezu vrstu smiješ promijeniti samo jednom.</li>
+    <li>Zato preko neutralnih polja ne možeš odmah u drugu državu: u jednom potezu staneš na neutralno polje, a u idućem ideš dalje.</li>
+    <li>Brod koji stane na neutralno polje postaje stražar.</li>
   </ul>
   <h3>Kretanje</h3>
-  <p>Figure, kopno, more i brodovi rade isto kao u World Waru.</p>
+  <p>Figure, kopno, more i brodovi rade isto kao u World Waru. Razlika je samo kod pješaka:</p>
+  <ul>
+    <li>Naprijed, prema protivničkoj državi, pješak smije uvijek. Ukoso naprijed uvijek smije uzeti figuru.</li>
+    <li>Natrag i u stranu smije samo ako se udaljava od svojeg kralja.</li>
+  </ul>
   <h3>Promocija pješaka</h3>
-  <p>Pješak se promovira kad stane na zadnje kopneno polje svojeg reda u protivničkoj državi. Biraš figuru, osim kralja i broda.</p>
+  <p>Pješak se promovira kad stane na zadnje kopneno polje svojeg reda u protivničkoj državi. Kad su države spojene gore-dolje, gleda se stupac umjesto reda. Biraš figuru, osim kralja i broda.</p>
   <h3>Vrijeme</h3>
   <p>Svaki igrač ima svoj sat. Kod 5 + 3 ima 5 minuta za cijelu partiju i dobiva 3 sekunde nakon svakog poteza. Kome istekne vrijeme, gubi. Dok se potez prikazuje, satovi stoje.</p>
   <h3>Premove</h3>

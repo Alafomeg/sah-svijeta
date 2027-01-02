@@ -4,11 +4,13 @@ import { SVIJET7, NARODI7 } from './svijet7.js';
 import { SVIJET12, NARODI12 } from './svijet12.js';
 import { SVIJET3, NARODI3, SVIJET4, NARODI4, SVIJET5, NARODI5, SVIJET9, NARODI9, STARO3, NARODI_STARO3, STARO5, NARODI_STARO5, STARO7, NARODI_STARO7 } from './novisvjetovi.js';
 import { RAZMJESTAJ } from './razmjestaj.js';
+import { SVJETOVI } from './svjetovi.js';
+import { uredi } from './pomocno.js';
 
 // igraca: za koliko je igrača karta. redoslijed: ako igrača ima manje nego naroda,
 // igraju prvi narodi s ovog popisa, tako da budu raspoređeni po cijeloj karti.
 // bezAmerika: druga karta za isti broj igrača, bez Sijuksa, Maja i Inka.
-export const KARTE = {
+export const IZVORNE_KARTE = {
   svijet2: { naziv: 'Mali svijet', igraca: [2, 2], karta: SVIJET2, narodi: NARODI2, redoslijed: ['Maje', 'Kina'], razmjestaj: RAZMJESTAJ.svijet2 },
   svijet3: { naziv: 'Svijet za 3 igrača', igraca: [3, 3], karta: SVIJET3, narodi: NARODI3, redoslijed: ['Maje', 'Kina', 'Egipat', 'Inke'], razmjestaj: RAZMJESTAJ.svijet3 },
   svijet4: { naziv: 'Svijet za 4 igrača', igraca: [4, 4], karta: SVIJET4, narodi: NARODI4, redoslijed: ['Maje', 'Kina', 'Rim', 'Inke', 'Indija'], razmjestaj: RAZMJESTAJ.svijet4 },
@@ -20,6 +22,8 @@ export const KARTE = {
   staro5: { naziv: 'Svijet za 4-5 igrača bez Amerika', bezAmerika: true, igraca: [4, 5], karta: STARO5, narodi: NARODI_STARO5, redoslijed: ['Rim', 'Kina', 'Egipat', 'Polinežani', 'Mongoli', 'Indija', 'Perzija'], razmjestaj: RAZMJESTAJ.staro5 },
   staro7: { naziv: 'Srednji svijet bez Amerika', bezAmerika: true, igraca: [6, 7], karta: STARO7, narodi: NARODI_STARO7, redoslijed: ['Rim', 'Kina', 'Egipat', 'Polinežani', 'Mongoli', 'Vikinzi', 'Indija', 'Mali', 'Perzija'], razmjestaj: RAZMJESTAJ.staro7 },
 };
+// Karte kakve su u igri: izvorne, osim onih koje su promijenjene u editoru karata.
+export const KARTE = Object.fromEntries(Object.entries(IZVORNE_KARTE).map(([id, k]) => [id, SVJETOVI[id] ? uredi(k, SVJETOVI[id]) : k]));
 export const NAJMANJE_IGRACA = 2;
 export const NAJVISE_IGRACA = 12;
 
@@ -73,8 +77,8 @@ export function postavaZa(broj, odabrani = [], vrsta = 'auto') {
 }
 
 // indeksi[i] je narod koji vodi igrač i.
-export function sastavi(id, indeksi) {
-  const k = KARTE[id];
+export function sastavi(id, indeksi, karte = KARTE) {
+  const k = karte[id];
   return {
     id,
     indeksi,

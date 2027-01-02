@@ -20,7 +20,8 @@ function spremi() {
 export function procitajSpremljeno() {
   try {
     const x = JSON.parse(localStorage.getItem(SPREMISTE));
-    return x?.s?.verzija === VERZIJA_PRAVILA && KARTE[x.s.karta] ? x : null;
+    // Ako je karta u međuvremenu promijenjena u editoru, stara partija više ne odgovara ploči.
+    return x?.s?.verzija === VERZIJA_PRAVILA && String(KARTE[x.s.karta]?.karta.teren) === String(x.s.teren) ? x : null;
   } catch { return null; }
 }
 

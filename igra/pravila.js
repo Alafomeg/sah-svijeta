@@ -12,11 +12,11 @@ export const KRUGOVA_DO_REMIJA = 30;
 const kopija = (x) => structuredClone(x);
 export const udaljenost = (a, b) => Math.max(Math.abs(a.r - b.r), Math.abs(a.c - b.c));
 const isto = (a, b) => a.r === b.r && a.c === b.c;
-const uOkviru = (s, r, c) => r >= 0 && c >= 0 && r < s.visina && c < s.sirina;
-const jePraznina = (s, r, c) => s.teren[r][c] === '.'; // izvan karte; postoji samo u Nation Waru
-const naPloci = (s, r, c) => uOkviru(s, r, c) && !jePraznina(s, r, c);
+// Razmak u terenu znači da tog polja nema (Nation War, pokraj manje države).
+const naPloci = (s, r, c) => r >= 0 && c >= 0 && r < s.visina && c < s.sirina && s.teren[r][c] !== ' ';
 const jeSunce = (s, r, c) => s.sunce.r === r && s.sunce.c === c;
-export const jeKopno = (s, r, c) => s.teren[r][c] === '#';
+// Vrste polja: '#' kopno, '~' more, '.' neutralno kopno (postoji samo u Nation Waru).
+export const jeKopno = (s, r, c) => s.teren[r][c] !== '~';
 export const figuraNa = (s, r, c) => s.figure.find((f) => f.r === r && f.c === c) ?? null;
 export const opisFigure = (s, f) => (f.tip === 'K' && s.igraci[f.igrac].kraljSkace ? KRALJ_NA_KONJU : FIGURE[f.tip]);
 export const kraljOd = (s, igrac) => s.figure.find((f) => f.tip === 'K' && f.igrac === igrac) ?? null;
@@ -62,23 +62,22 @@ export function novaIgra({ karta, igraci, figure, sunce }) {
 
 // ---------- kretanje ----------
 
-// Vraća true ako se na putu vrsta polja (kopno/more) promijeni najviše jednom i put ne ide preko sunca.
-// Praznine se smiju preskočiti (tako idu samo figure koje skaču), ali put na njima ne smije završiti.
+// Vraća true ako se na putu vrsta polja promijeni najviše jednom i put ne ide preko sunca.
+// Neutralno polje je zasebna vrsta: s njega se u istom potezu ne može dalje na kopno države ni na more.
 function putDopusten(s, od, koraci) {
   let { r, c } = od;
-  let vrsta = jeKopno(s, r, c);
+  let vrsta = s.teren[r][c];
   let promjena = 0;
   for (const [dr, dc] of koraci) {
     r += dr;
     c += dc;
-    if (!uOkviru(s, r, c) || jeSunce(s, r, c)) return false;
-    if (jePraznina(s, r, c)) continue;
-    if (jeKopno(s, r, c) !== vrsta) {
-      vrsta = !vrsta;
+    if (!naPloci(s, r, c) || jeSunce(s, r, c)) return false;
+    if (s.teren[r][c] !== vrsta) {
+      vrsta = s.teren[r][c];
       promjena++;
     }
   }
-  return promjena <= 1 && !jePraznina(s, r, c);
+  return promjena <= 1;
 }
 
 // Sva polja do kojih figura može doći. Ne uključuje polja s vlastitim figurama.
@@ -107,23 +106,19 @@ export function doseg(s, f, nadji = figuraNa) {
 
   for (const [dr, dc] of opis.smjerovi) {
     let preskoceno = 0;
-    let vrsta = jeKopno(s, f.r, f.c);
+    let vrsta = s.teren[f.r][f.c];
     let promjena = 0;
     for (let k = 1; k <= (opis.domet ?? Infinity); k++) {
       const r = f.r + dr * k;
       const c = f.c + dc * k;
-      if (!uOkviru(s, r, c) || jeSunce(s, r, c)) break;
-      if (jePraznina(s, r, c)) {
-        if (opis.kretanje === 'svako2') continue;
-        break;
-      }
-      const kopno = jeKopno(s, r, c);
-      if (opis.naKopnu && kopno) { // iskrcavanje: samo prvo polje obale
+      if (!naPloci(s, r, c) || jeSunce(s, r, c)) break;
+      const polje = s.teren[r][c];
+      if (opis.naKopnu && jeKopno(s, r, c)) { // iskrcavanje: samo prvo polje obale
         dodaj(r, c);
         break;
       }
-      if (kopno !== vrsta) {
-        vrsta = kopno;
+      if (polje !== vrsta) {
+        vrsta = polje;
         promjena++;
       }
       if (promjena > 1) break;
@@ -144,19 +139,30 @@ export function doseg(s, f, nadji = figuraNa) {
   return cilj;
 }
 
+// Smjer prema protivničkoj državi u Nation Waru. U World Waru strane nema, pa nema ni smjera naprijed.
+function naprijed(s, igrac) {
+  const { strana } = s.igraci[igrac];
+  if (!strana) return null;
+  const k = strana === 'L' ? 1 : -1;
+  return s.okomito ? [k, 0] : [0, k];
+}
+
+// Pješak se mora udaljavati od svojeg kralja. U Nation Waru naprijed smije uvijek.
 function dosegPjesaka(s, f, nadji) {
   const kralj = kraljOd(s, f.igrac);
   if (!kralj) return [];
   const sada = udaljenost(f, kralj);
   const cilj = [];
   const dalje = (r, c) => udaljenost({ r, c }, kralj) > sada;
+  const smjer = naprijed(s, f.igrac);
+  const jeNaprijed = (dr, dc) => smjer !== null && dr * smjer[0] + dc * smjer[1] === 1;
   const slobodno = (r, c) => naPloci(s, r, c) && !jeSunce(s, r, c) && !nadji(s, r, c);
 
   for (const [dr, dc] of RAVNO) {
     const r = f.r + dr;
     const c = f.c + dc;
     if (!slobodno(r, c)) continue;
-    if (dalje(r, c)) cilj.push({ r, c });
+    if (jeNaprijed(dr, dc) || dalje(r, c)) cilj.push({ r, c });
     // Pješak uz kralja smije i dva polja.
     if (sada === 1 && slobodno(r + dr, c + dc) && dalje(r + dr, c + dc) && putDopusten(s, f, [[dr, dc], [dr, dc]])) {
       cilj.push({ r: r + dr, c: c + dc });
@@ -165,7 +171,7 @@ function dosegPjesaka(s, f, nadji) {
   for (const [dr, dc] of DIJAGONALNO) {
     const r = f.r + dr;
     const c = f.c + dc;
-    if (!naPloci(s, r, c) || !dalje(r, c)) continue;
+    if (!naPloci(s, r, c) || !(jeNaprijed(dr, dc) || dalje(r, c))) continue;
     const meta = nadji(s, r, c);
     if (meta && meta.igrac !== f.igrac) cilj.push({ r, c });
   }

@@ -4,7 +4,7 @@
 import { writeFileSync } from 'node:fs';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { FIGURE } from '../igra/podaci/figure.js';
-import { KARTE } from '../igra/podaci/karte.js';
+import { IZVORNE_KARTE as KARTE } from '../igra/podaci/karte.js'; // karte promijenjene u editoru imaju svoje položaje
 import { polja } from '../igra/podaci/pomocno.js';
 import { novaIgra, doseg, udaljenost } from '../igra/pravila.js';
 

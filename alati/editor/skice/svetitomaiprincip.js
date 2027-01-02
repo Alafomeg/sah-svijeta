@@ -1,0 +1,36 @@
+// K = kopno, M = more, . = izvan karte. Kralj i figure su na polju [red odozgo, stupac slijeva], brojeći od 1.
+// Ovu datoteku zapisuje editor karata (npm run editor).
+export default {
+  id: 'svetitomaiprincip',
+  ime: 'Sveti Toma i Princip',
+  imeEn: 'São Tomé and Príncipe',
+  boja: '#91225c',
+  kralj: null,
+  vojska: {  },
+  karta: [
+    '..........MMM',
+    '..........MKM',
+    '..........MKM',
+    '...MMMMMMMMMM',
+    '...M.........',
+    '...M.........',
+    '...M.........',
+    '...M.........',
+    '...M.........',
+    '...M.........',
+    '...M.........',
+    '...M.........',
+    '...M.........',
+    '...M.........',
+    '...M.........',
+    '.MMM.........',
+    'MMKMM........',
+    'MKKKM........',
+    'MKKKM........',
+    'MKKMM........',
+    'MKMM.........',
+    'MMM..........',
+  ],
+  figure: [
+  ],
+};

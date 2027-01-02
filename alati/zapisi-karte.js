@@ -1,6 +1,7 @@
 // Nakon promjene karata ili razmještaja: osvježi KARTE.md i popis vojski u PRAVILA.md.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { KARTE } from '../igra/podaci/karte.js';
+import { DRZAVE } from '../igra/podaci/drzave.js';
 import { FIGURE } from '../igra/podaci/figure.js';
 import { nazivPolja } from '../igra/pravila.js';
 
@@ -38,5 +39,6 @@ function zamijeni(tekst, od, do_, novo) {
 let p = readFileSync(url('PRAVILA.md'), 'utf8');
 p = zamijeni(p, '| Igrača | Karta |', '\n\n', `| Igrača | Karta | Širina × visina | Naroda na izbor |\n|---|---|---|---|\n${velicine.join('\n')}`);
 p = zamijeni(p, 'Broj figura uključuje kralja.\n\n', 'Sijuksi, Maje i Inke nemaju', 'Broj figura uključuje kralja.\n\n' + vojske.join(''));
+p = zamijeni(p, '| Država | Vojska |', '\n\n', `| Država | Vojska |\n|---|---|\n${Object.values(DRZAVE).map((d) => `| ${d.ime} | ${RED.filter((t) => d.vojska[t]).map((t) => `${d.vojska[t]} × ${FIGURE[t].ime}`).join(', ')} |`).join('\n')}`);
 writeFileSync(url('PRAVILA.md'), p);
 console.log('Osvježeno: KARTE.md i PRAVILA.md');

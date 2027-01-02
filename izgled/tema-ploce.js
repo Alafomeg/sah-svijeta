@@ -3,8 +3,8 @@
 export const BOJE = {
   // kontinenti
   led: '#e6eef2', sjAmerika: '#d9a066', juAmerika: '#7fb069', europa: '#a9b665', afrika: '#e2bd62', azija: '#cf9180', oceanija: '#b592bd',
-  // Nation War: države i ono što je izvan karte
-  lijevaDrzava: '#d8c48a', desnaDrzava: '#a9b98a', izvanKarte: '#16222d',
+  // Nation War: države i neutralna polja [tamna, svijetla]
+  lijevaDrzava: '#d8c48a', desnaDrzava: '#a9b98a', neutralno: ['#23272b', '#565c62'],
   // more i obala
   moreGore: '#2b6590', moreSredina: '#3a86b4', moreDolje: '#28618c', obalaDaleko: '#8fd0e6', obalaBlizu: '#c9ecf3', obalaCrta: '#6b5232',
   svijetlaPolja: '#fff', putSunca: '#ffe066', okvir: '#d8b974', oznakePolja: '#c9d6df',

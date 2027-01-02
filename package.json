@@ -8,6 +8,7 @@
     "mreza": "node server/server.js --mreza",
     "test": "node --test testovi/*.test.js",
     "razmjestaj": "node alati/razmjestaj.js",
+    "editor": "node alati/editor/server.js --otvori",
     "turnir": "node alati/turnir.js",
     "karta": "node alati/nacrtaj-kartu.js",
     "dokumenti": "node alati/zapisi-karte.js"

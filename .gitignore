@@ -2,3 +2,6 @@ node_modules/
 .claude/
 *.log
 .env*
+# kopije starih verzija iz editora karata
+alati/editor/kopije/
+alati/editor/kopije-svijeta/

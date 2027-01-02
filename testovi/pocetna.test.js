@@ -9,6 +9,7 @@ import { DODATAK } from '../izgled/upute.js';
 import { t, postaviJezik } from '../izgled/jezik.js';
 import { PROBNI_IGRACI } from '../izgled/podaci/probni-igraci.js';
 import { NACIJE, DRZAVE, VELICINE, velicinaKarte, poredajNationWar, poredajWorldWar } from '../izgled/podaci/ljestvice.js';
+import { SVE_DRZAVE } from '../igra/podaci/drzave.js';
 import { BOJE_SAHA } from '../izgled/tema-ploce.js';
 import { IME_IGRE } from '../igra/ime.js';
 
@@ -58,7 +59,7 @@ test('probni podaci: jedinstveni ID-ovi i samo nacije koje postoje u igri', () =
   assert.equal(new Set(PROBNI_IGRACI.map((x) => x.id)).size, PROBNI_IGRACI.length);
   assert.equal(NACIJE.length, 12);
   for (const x of PROBNI_IGRACI) {
-    for (const n of Object.keys(x.nationWar.nacije)) assert.ok(DRZAVE.includes(n), n);
+    for (const n of Object.keys(x.nationWar.nacije)) assert.ok(Object.values(SVE_DRZAVE).some((d) => d.ime === n), n);
     for (const [n, v] of x.worldWar.rezultati) {
       assert.ok(Object.entries(KARTE).some(([id, k]) => velicinaKarte(id) === v && k.redoslijed.includes(n)), `${x.ime}: ${n} ${v}`);
     }

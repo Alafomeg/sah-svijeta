@@ -336,18 +336,42 @@ Nation War je igra 1 na 1, na jednom uređaju ili protiv računala. Gdje ovdje n
 
 ### Karta
 
-- Jedna država je lijevo, druga desno. Isprobaju se obje strane i svi pomaci gore-dolje, i uzima se položaj s najviše dodirnih redova. Dodirni red je red u kojem se države dodiruju.
-- Ako je više položaja jednako dobro, uzima se onaj s manje dodanog mora, a zatim onaj u kojem su države bolje poravnate.
-- Ako je dodirnih redova manje od 4, prazna polja između država postaju more, u onoliko redova koliko treba da ih bude 4.
-- Na polja izvan karte ne može se stati niti proći preko njih. Skakač, slon i deva smiju ih preskočiti. Kočija ne smije, jer ona ide ravno po poljima i preskače samo figuru.
+- Karta je spoj dva pravokutnika, točno onakva kakvi su u editoru. Dodatnih polja nema: pokraj manje države ploča ne postoji.
+- Spajaju se sredinama stranica. Ako se ne mogu točno poravnati, manja je pola polja više ili lijevo.
+- Stranica se bira prema karti svijeta. Ako su države udaljenije u smjeru istok-zapad, spajaju se bočno, a inače gore-dolje. Hrvatska je zato desno od Italije, a Egipat ispod nje.
+- Gleda se obična karta svijeta, s Amerikom lijevo i Oceanijom desno. Središta država su u `igra/podaci/polozaji.js`. Izmišljena država nema mjesto na karti, pa se spaja bočno, po abecedi.
+- Crno-siva polja su neutralno kopno, kao treća država. Vojske ne počinju na njima.
+- Kopno države, more i neutralno kopno tri su vrste polja. U jednom potezu vrsta se smije promijeniti najviše jednom, i kad figura preskače polja ili druge figure.
+- Brod na neutralnom polju staje na prvom polju i postaje stražar, kao na svakom kopnu. Stražar ostaje stražar.
+- Neutralno polje nije polje promocije.
+
+| Put u jednom potezu | Dopušteno |
+|---|---|
+| država, neutralno, neutralno | da |
+| neutralno, država | da |
+| more, neutralno | da |
+| neutralno, more | da |
+| država, neutralno, druga država | ne |
+| država, neutralno, ista država | ne |
+| država, more, neutralno | ne |
+| more, neutralno, more | ne |
+
+- Država može imati koliko god polja.
+
+### Kretanje pješaka
+
+- Naprijed, prema protivničkoj državi, pješak smije uvijek, i kad se time približava svojem kralju. Ukoso naprijed uvijek smije uzeti figuru.
+- Natrag i u stranu smije samo ako se udaljava od svojeg kralja, kao u World Waru. Isto vrijedi za uzimanje ukoso natrag.
+- Dva polja smije samo pješak uz kralja, kao u World Waru.
+- Kad su države spojene gore-dolje, naprijed je dolje za gornju državu, a gore za donju.
 
 ### Promocija pješaka
 
-Pješak se promovira kad stane na zadnje kopneno polje svojeg reda gledano prema protivniku, ako je to polje u protivničkoj državi. Igrač bira figuru, osim kralja i broda. Računalo uzima damu.
+Pješak se promovira kad stane na zadnje kopneno polje svojeg reda gledano prema protivniku, ako je to polje u protivničkoj državi. Kad su države spojene gore-dolje, umjesto reda gleda se stupac. Igrač bira figuru, osim kralja i broda. Računalo uzima damu.
 
 ### Države i vojske
 
-Svaka vojska vrijedi 40 i ima još kralja. Kralj ima zadano polje. Ostale figure stoje na najbližim poljima svoje države, pješaci sprijeda, a brodovi na vlastitom moru. U početnom položaju nitko u prvom potezu ne može uzeti kralja.
+Svaka vojska vrijedi 40 i ima još kralja. Kopnene figure počinju na kopnu, a brodovi na moru svoje države. Država uređena u editoru karata ima točno zadane položaje, iste protiv svakog protivnika. Ostale imaju zadano samo polje kralja, a figure im se slažu same: na najbliža polja, pješaci sprijeda. U početnom položaju nitko u prvom potezu ne bi smio moći uzeti kralja. To provjerava gumb Provjeri sve u editoru.
 
 | Država | Vojska |
 |---|---|
@@ -360,7 +384,7 @@ Svaka vojska vrijedi 40 i ima još kralja. Kralj ima zadano polje. Ostale figure
 | SAD | 1 × dama, 4 × top, 3 × brod, 5 × pješak |
 | Rusija | 1 × dama, 3 × top, 1 × lovac, 1 × skakač, 10 × pješak |
 
-Karte su u mapi `igra/podaci/drzave`, svaka u svojoj datoteci.
+Karte su u mapi `igra/podaci/drzave`, svaka u svojoj datoteci. Uređuju se u editoru karata: `npm run editor`.
 
 ### Kasnije, s računima (još nije programirano)
 

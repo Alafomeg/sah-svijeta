@@ -1,0 +1,35 @@
+// K = kopno, M = more, . = izvan karte. Kralj i figure su na polju [red odozgo, stupac slijeva], brojeći od 1.
+// Ovu datoteku zapisuje editor karata (npm run editor).
+export default {
+  id: 'bahami',
+  ime: 'Bahami',
+  imeEn: 'Bahamas',
+  boja: '#799122',
+  kralj: null,
+  vojska: {  },
+  karta: [
+    'MMMM...............',
+    'MKKMMMM............',
+    'MMMMMKM............',
+    '...MKMM............',
+    '...MMM.............',
+    '.MMM...............',
+    '.MKM...............',
+    'MMKMM..............',
+    'MKKKMMMMMMMM.......',
+    'MMKKM....MKM.......',
+    '.MMKM....MMM.......',
+    '..MMM......M.......',
+    '...........M.......',
+    '...........MMMMM...',
+    '............MKKMMMM',
+    '............MMMMMKM',
+    '................MMM',
+    '................MMM',
+    '..............MMMKM',
+    '..............MKKMM',
+    '..............MMMM.',
+  ],
+  figure: [
+  ],
+};

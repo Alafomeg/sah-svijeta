@@ -29,11 +29,24 @@ export function terenSOkvirom(redovi, sirina) {
 }
 
 // Karta nacrtana slovima kontinenata; točka je more.
-const KONTINENTI = { L: 'led', S: 'sjAmerika', J: 'juAmerika', E: 'europa', F: 'afrika', A: 'azija', O: 'oceanija' };
+export const KONTINENTI = { L: 'led', S: 'sjAmerika', J: 'juAmerika', E: 'europa', F: 'afrika', A: 'azija', O: 'oceanija' };
 export function nacrtana(id, redovi) {
   const sirina = redovi[0].length;
   redovi.forEach((x, r) => {
     if (x.length !== sirina || /[^.LSJEFAO]/.test(x)) throw new Error(`${id}: neispravan redak ${r}`);
   });
   return { id, sirina, visina: redovi.length, teren: redovi.map((x) => x.replace(/[^.]/g, '#').replaceAll('.', '~')), kontinent: (r, c) => KONTINENTI[redovi[r][c]] };
+}
+
+// Izvorna karta (k) s izmjenama iz editora (d): novi teren, vojske i početni položaji. Narodi ostaju isti.
+export function uredi(k, d) {
+  return {
+    ...k,
+    karta: nacrtana(d.id, d.karta),
+    narodi: k.narodi.map(({ kopno, more, ...n }, i) => {
+      const tipovi = d.narodi[i].figure.map(([tip]) => tip);
+      return { ...n, bodovi: d.narodi[i].bodovi, vojska: tipovi.filter((x) => x !== 'B').sort((a, b) => (b === 'K') - (a === 'K')).join(''), brodova: tipovi.filter((x) => x === 'B').length };
+    }),
+    razmjestaj: d.narodi.flatMap((n, igrac) => n.figure.map(([tip, r, c]) => ({ tip, igrac, r: r - 1, c: c - 1 }))),
+  };
 }

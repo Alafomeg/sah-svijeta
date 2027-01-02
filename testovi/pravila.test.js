@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { novaIgra, doseg, dopusteniPotezi, greskaPoteza, redPrednosti, odigrajKrug, odaberiPromociju, nazivPolja, figuraNa, KRUGOVA_DO_REMIJA } from '../igra/pravila.js';
 import { FIGURE } from '../igra/podaci/figure.js';
-import { KARTE, VRSTE_KARTE, vrsteZa, kartaZa, ponudjeniNarodi, mozeOdabrati, postavaZa, sastavi } from '../igra/podaci/karte.js';
+import { SVJETOVI } from '../igra/podaci/svjetovi.js';
+import * as svijet from '../alati/editor/svijet.js';
+import { KARTE, IZVORNE_KARTE, VRSTE_KARTE, vrsteZa, kartaZa, ponudjeniNarodi, mozeOdabrati, postavaZa, sastavi } from '../igra/podaci/karte.js';
 
 const pocetak = ({ karta, narodi, razmjestaj }) => novaIgra({ karta, igraci: narodi, figure: razmjestaj });
 
@@ -73,7 +75,7 @@ test('mongolski kralj kreće se kao skakač i smije dva puta zaredom', () => {
 });
 
 test('Mongoli su na svakoj karti samo konji i kralj na konju', () => {
-  const s = Object.values(KARTE).flatMap((k) => k.narodi.filter((n) => n.ime === 'Mongoli'));
+  const s = Object.values(IZVORNE_KARTE).flatMap((k) => k.narodi.filter((n) => n.ime === 'Mongoli'));
   assert.equal(s.length, 5);
   for (const n of s) assert.ok(n.kraljSkace && /^KS{13}$/.test(n.vojska) && !n.brodova);
 });
@@ -223,12 +225,12 @@ for (let n = 2; n <= 12; n++) test(`${n} igrača: svi narodi postoje i nijedan k
     const opis = postavaZa(n, [], vrsta);
     const s = pocetak(opis);
     assert.equal(new Set(opis.narodi.map((x) => x.ime)).size, n);
-    for (let i = 0; i < n; i++) for (const p of dopusteniPotezi(s, i)) assert.notEqual(figuraNa(s, p.na.r, p.na.c)?.tip, 'K');
+    if (!SVJETOVI[opis.id]) for (let i = 0; i < n; i++) for (const p of dopusteniPotezi(s, i)) assert.notEqual(figuraNa(s, p.na.r, p.na.c)?.tip, 'K');
   }
 });
 
 test('brodovi na svim kartama počinju na otvorenom moru, a sve karte osim velike imaju okvir mora', () => {
-  for (const { karta, razmjestaj } of Object.values(KARTE)) {
+  for (const { karta, razmjestaj } of Object.values(IZVORNE_KARTE)) {
     const more = [razmjestaj.find((f) => f.tip === 'B')];
     const vidjeno = new Set([more[0].r + ',' + more[0].c]);
     for (const p of more) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
@@ -240,7 +242,11 @@ test('brodovi na svim kartama počinju na otvorenom moru, a sve karte osim velik
   }
 });
 
-for (const opis of Object.values(KARTE)) test(opis.naziv + ': teren, bodovi i siguran početak', () => {
+test('karte promijenjene u editoru su ispravne', () => {
+  for (const [id, d] of Object.entries(SVJETOVI)) assert.deepEqual([d.id, svijet.greskaOblika(d, IZVORNE_KARTE[id]), svijet.upozorenja(d)], [id, null, []]);
+});
+
+for (const opis of Object.values(IZVORNE_KARTE)) test(opis.naziv + ': teren, bodovi i siguran početak', () => {
   const s = pocetak(opis);
   const NARODI = opis.narodi;
   assert.ok(s.figure.filter((f) => f.r === 0 && NARODI[f.igrac].ime === 'Vikinzi').length <= 1);
@@ -306,11 +312,11 @@ test('izbor karte: bez Amerika dok nitko ne odabere njihov narod', () => {
 
 test('ni u jednoj kombinaciji naroda kralj nije napadnut na početku', () => {
   let kombinacija = 0;
-  for (const [ime, k] of Object.entries(KARTE)) for (let m = 1; m < 2 ** k.narodi.length; m++) {
+  for (const [ime, k] of Object.entries(IZVORNE_KARTE)) for (let m = 1; m < 2 ** k.narodi.length; m++) {
     const indeksi = k.narodi.map((_, i) => i).filter((i) => (m >> i) & 1);
     // Najveća karta može se odabrati za bilo koji broj igrača.
     if (indeksi.length < (ime === 'svijet12' ? 2 : k.igraca[0]) || indeksi.length > k.igraca[1]) continue;
-    const s = pocetak(sastavi(ime, indeksi));
+    const s = pocetak(sastavi(ime, indeksi, IZVORNE_KARTE));
     const mjesta = new Map(s.figure.map((f) => [f.r * 100 + f.c, f]));
     const nadji = (_, r, c) => mjesta.get(r * 100 + c) ?? null;
     for (const f of s.figure) for (const p of doseg(s, f, nadji)) {

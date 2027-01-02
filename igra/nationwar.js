@@ -1,73 +1,59 @@
 // NATION WAR: spajanje dviju država, razmještaj vojski i igra naizmjence.
 // Kretanje figura je isto kao u World Waru (pravila.js). Bez izgleda i bez interneta.
 import { FIGURE, PROMOCIJE } from './podaci/figure.js';
-import { DRZAVE } from './podaci/drzave.js';
+import { SVE_DRZAVE } from './podaci/drzave.js';
+import { POLOZAJI } from './podaci/polozaji.js';
 import { doseg, dopusteniPotezi, greskaPoteza, figuraNa, jeKopno, udaljenost, odaberiPromociju, KRUGOVA_DO_REMIJA } from './pravila.js';
 
-export const VERZIJA_NATION = 'nation-1';
-export const NAJMANJE_DODIRA = 4;
+export const VERZIJA_NATION = 'nation-2';
+
+// U što se figura pretvori na tom polju, ili undefined. Neutralno polje je kopno.
+const pretvorba = (s, tip, r, c) => FIGURE[tip][jeKopno(s, r, c) ? 'naKopnu' : 'naMoru'];
 
 // ---------- spajanje karata ----------
 
-const prvo = (red) => red.search(/[KM]/);
-const zadnje = (red) => red.length - 1 - [...red].reverse().join('').search(/[KM]/);
+// Kopija države (npr. sad2) je na istom mjestu kao izvorna.
+const mjesto = (id) => POLOZAJI[id] ?? POLOZAJI[id.replace(/\d+$/, '')];
 
-// Položaj desne države za zadani pomak dolje: koliko je redova u dodiru i kolike su praznine u ostalima.
-function polozaj(L, D, pomak) {
-  const redovi = [];
-  for (let r = Math.max(0, pomak); r < Math.min(L.length, pomak + D.length); r++) {
-    if (prvo(L[r]) >= 0 && prvo(D[r - pomak]) >= 0) redovi.push({ r, treba: zadnje(L[r]) - prvo(D[r - pomak]) + 1 });
-  }
-  if (redovi.length < NAJMANJE_DODIRA) return null;
-  const dx = Math.max(...redovi.map((x) => x.treba));
-  for (const x of redovi) x.praznina = dx - x.treba;
-  const dodir = redovi.filter((x) => x.praznina === 0).length;
-  // Redovi koje treba popuniti morem: oni s najmanjom prazninom.
-  const popuni = redovi.filter((x) => x.praznina).sort((a, b) => a.praznina - b.praznina || a.r - b.r).slice(0, Math.max(0, NAJMANJE_DODIRA - dodir));
-  return { pomak, dx, dodir, popuni, novoMore: popuni.reduce((a, x) => a + x.praznina, 0), zajednickih: redovi.length, odSredine: Math.abs(pomak + D.length / 2 - L.length / 2) };
+// Kako su dvije države položene na karti svijeta: { prva, druga, okomito }.
+// prva je zapadnija, a kod okomitog spajanja sjevernija. Odlučuje smjer u kojem su udaljenije.
+// Izmišljena država nema mjesto na karti, pa se spaja bočno, po abecedi.
+export function raspored(a, b) {
+  const [x, y] = [a, b].sort();
+  const p = mjesto(x), q = mjesto(y);
+  if (!p || !q) return { prva: x, druga: y, okomito: false };
+  const istok = (q[0] - p[0]) * Math.cos(((p[1] + q[1]) / 2) * Math.PI / 180), sjever = q[1] - p[1];
+  const okomito = Math.abs(sjever) > Math.abs(istok);
+  return (okomito ? sjever > 0 : istok < 0) ? { prva: y, druga: x, okomito } : { prva: x, druga: y, okomito };
 }
 
-// Spaja dvije države. Rezultat ne ovisi o redoslijedu kojim su zadane.
-//   teren: '#' kopno, '~' more, '.' izvan karte
-//   vlasnik: 'L' polje lijeve države, 'D' desne, '+' dodano more, '.' izvan karte
-export function spojiDrzave(a, b) {
-  const [prva, druga] = [a, b].sort();
-  if (prva === druga) throw new Error('Države moraju biti različite.');
-  const moguci = [];
-  for (const [lijeva, desna] of [[prva, druga], [druga, prva]]) {
-    const L = DRZAVE[lijeva].karta, D = DRZAVE[desna].karta;
-    for (let pomak = -D.length + 1; pomak < L.length; pomak++) {
-      const p = polozaj(L, D, pomak);
-      if (p) moguci.push({ lijeva, desna, ...p });
-    }
-  }
-  // Najviše dodirnih redova. Ako ih više položaja ima jednako: manje dodanog mora, pa što poravnatije.
-  const p = moguci.sort((x, y) => y.dodir - x.dodir || x.novoMore - y.novoMore || y.zajednickih - x.zajednickih || x.odSredine - y.odSredine)[0];
-
-  const L = DRZAVE[p.lijeva].karta, D = DRZAVE[p.desna].karta;
-  const gore = Math.min(0, p.pomak), lijevo = Math.min(0, p.dx);
-  const visina = Math.max(L.length, p.pomak + D.length) - gore;
-  const sirina = Math.max(L[0].length, p.dx + D[0].length) - lijevo;
-  const teren = Array.from({ length: visina }, () => Array(sirina).fill('.'));
-  const vlasnik = Array.from({ length: visina }, () => Array(sirina).fill('.'));
-  const upisi = (karta, r0, c0, tko) => karta.forEach((red, r) => [...red].forEach((x, c) => {
-    if (x === '.') return;
-    teren[r + r0][c + c0] = x === 'K' ? '#' : '~';
-    vlasnik[r + r0][c + c0] = tko;
-  }));
-  const pocetak = { [p.lijeva]: { r: -gore, c: -lijevo }, [p.desna]: { r: p.pomak - gore, c: p.dx - lijevo } };
-  upisi(L, pocetak[p.lijeva].r, pocetak[p.lijeva].c, 'L');
-  upisi(D, pocetak[p.desna].r, pocetak[p.desna].c, 'D');
-  for (const { r, praznina } of p.popuni) {
-    for (let k = 1; k <= praznina; k++) {
-      const c = zadnje(L[r]) - lijevo + k;
-      teren[r - gore][c] = '~';
-      vlasnik[r - gore][c] = '+';
-    }
+// Spaja dvije države: dva cijela pravokutnika iz editora dodiruju se sredinama stranica, bez dodatnih polja.
+// Rezultat ne ovisi o redoslijedu kojim su zadane.
+// drzave: podaci država; editor karata ovdje daje i one koje još nisu spremljene.
+//   lijeva, desna: kod okomitog spajanja to su gornja i donja
+//   teren: '#' kopno, '~' more, '.' neutralno kopno, ' ' nema polja
+//   vlasnik: 'L' polje lijeve države, 'D' desne, '.' neutralno, ' ' nema polja
+export function spojiDrzave(a, b, drzave = SVE_DRZAVE) {
+  if (a === b) throw new Error('Države moraju biti različite.');
+  const { prva: lijeva, druga: desna, okomito } = raspored(a, b);
+  const L = drzave[lijeva].karta, D = drzave[desna].karta;
+  const visina = okomito ? L.length + D.length : Math.max(L.length, D.length);
+  const sirina = okomito ? Math.max(L[0].length, D[0].length) : L[0].length + D[0].length;
+  const sredina = (cijelo, dio) => Math.floor((cijelo - dio) / 2);
+  const pocetak = okomito
+    ? { [lijeva]: { r: 0, c: sredina(sirina, L[0].length) }, [desna]: { r: L.length, c: sredina(sirina, D[0].length) } }
+    : { [lijeva]: { r: sredina(visina, L.length), c: 0 }, [desna]: { r: sredina(visina, D.length), c: L[0].length } };
+  const teren = Array.from({ length: visina }, () => Array(sirina).fill(' '));
+  const vlasnik = Array.from({ length: visina }, () => Array(sirina).fill(' '));
+  for (const [karta, { r: r0, c: c0 }, tko] of [[L, pocetak[lijeva], 'L'], [D, pocetak[desna], 'D']]) {
+    karta.forEach((red, r) => [...red].forEach((x, c) => {
+      teren[r + r0][c + c0] = { K: '#', M: '~', '.': '.' }[x];
+      vlasnik[r + r0][c + c0] = x === '.' ? '.' : tko;
+    }));
   }
   return {
-    id: `${p.lijeva}-${p.desna}`, lijeva: p.lijeva, desna: p.desna, sirina, visina, pocetak,
-    dodir: p.dodir, dodirnihRedova: p.dodir + p.popuni.length,
+    id: `${lijeva}-${desna}`, lijeva, desna, okomito, sirina, visina, pocetak,
+    dijelovi: [[lijeva, L], [desna, D]].map(([id, k]) => ({ ...pocetak[id], visina: k.length, sirina: k[0].length })),
     teren: teren.map((x) => x.join('')), vlasnik: vlasnik.map((x) => x.join('')),
   };
 }
@@ -77,19 +63,23 @@ export function spojiDrzave(a, b) {
 // Naprijed (prema protivniku) idu pješaci, pa lake figure, a najjače su straga.
 const RED_NAPRIJED = ['P', 'G', 'S', 'N', 'E', 'L', 'O', 'T', 'D'];
 
-function pocetnaVojska(karta, id) {
-  const d = DRZAVE[id];
+function pocetnaVojska(karta, id, d) {
   const { r: r0, c: c0 } = karta.pocetak[id];
+  // Položaji iz editora vrijede točno kako su spremljeni. Bez njih se vojska slaže sama.
+  if (d.figure) return { zadana: true, figure: d.figure.map(([tip, r, c]) => ({ tip, r: r0 + r - 1, c: c0 + c - 1 })) };
   const kralj = { r: r0 + d.kralj[0] - 1, c: c0 + d.kralj[1] - 1 };
-  const smjer = id === karta.lijeva ? 1 : -1;
+  // naprijed: koliko je polje blizu protivniku; bocno: položaj po drugoj osi
+  const [os, druga] = karta.okomito ? ['r', 'c'] : ['c', 'r'];
+  const naprijed = (x) => x[os] * (id === karta.lijeva ? 1 : -1);
+  const bocno = (x) => x[druga];
   const najblize = (vrsta) => d.karta.flatMap((red, r) => [...red].flatMap((x, c) => (x === vrsta ? [{ r: r + r0, c: c + c0 }] : [])))
     .filter((x) => x.r !== kralj.r || x.c !== kralj.c)
-    .sort((a, b) => udaljenost(a, kralj) - udaljenost(b, kralj) || Math.hypot(a.r - kralj.r, a.c - kralj.c) - Math.hypot(b.r - kralj.r, b.c - kralj.c) || (b.c - a.c) * smjer || a.r - b.r);
+    .sort((a, b) => udaljenost(a, kralj) - udaljenost(b, kralj) || Math.hypot(a.r - kralj.r, a.c - kralj.c) - Math.hypot(b.r - kralj.r, b.c - kralj.c) || naprijed(b) - naprijed(a) || bocno(a) - bocno(b));
   const kopnene = RED_NAPRIJED.flatMap((tip) => Array(d.vojska[tip] ?? 0).fill(tip));
   const kopno = najblize('K'), more = najblize('M');
   const brodova = d.vojska.B ?? 0;
   if (kopnene.length > kopno.length || brodova > more.length) throw new Error('Vojska ne stane na kartu: ' + d.ime);
-  const mjesta = kopno.slice(0, kopnene.length).sort((a, b) => (b.c - a.c) * smjer || Math.abs(a.r - kralj.r) - Math.abs(b.r - kralj.r) || a.r - b.r);
+  const mjesta = kopno.slice(0, kopnene.length).sort((a, b) => naprijed(b) - naprijed(a) || Math.abs(bocno(a) - bocno(kralj)) - Math.abs(bocno(b) - bocno(kralj)) || bocno(a) - bocno(b));
   return {
     kralj,
     figure: [{ tip: 'K', ...kralj }, ...kopnene.map((tip, i) => ({ tip, ...mjesta[i] })), ...more.slice(0, brodova).map((x) => ({ tip: 'B', ...x }))],
@@ -119,6 +109,7 @@ function smiri(s, vojske) {
     for (const f of s.figure) {
       if (f.tip === 'K') continue;
       const v = vojske[f.igrac];
+      if (v.zadana) continue;
       const moguca = v.slobodna[f.tip === 'B' ? 'M' : 'K'].filter((x) => udaljenost(x, v.kralj) <= 4);
       for (const na of moguca) {
         const drugi = figuraNa(s, na.r, na.c);
@@ -139,46 +130,57 @@ function smiri(s, vojske) {
   }
 }
 
-const razmjestaji = new Map(); // spojena karta i razmještaj računaju se jednom po paru
+const razmjestaji = new WeakMap(); // spojena karta i razmještaj računaju se jednom po paru
 
-function pripremi(a, b) {
+function pripremi(a, b, drzave) {
   const kljuc = [a, b].sort().join();
-  if (!razmjestaji.has(kljuc)) {
-    const karta = spojiDrzave(a, b);
+  if (!razmjestaji.has(drzave)) razmjestaji.set(drzave, new Map());
+  const parovi = razmjestaji.get(drzave);
+  if (!parovi.has(kljuc)) {
+    const karta = spojiDrzave(a, b, drzave);
     const strane = [karta.lijeva, karta.desna];
-    const vojske = strane.map((id) => pocetnaVojska(karta, id));
-    const s = { ...stanje(karta), igraci: [{}, {}], figure: vojske.flatMap((v, igrac) => v.figure.map((f) => ({ ...f, igrac }))) };
+    const vojske = strane.map((id) => pocetnaVojska(karta, id, drzave[id]));
+    const s = { ...stanje(karta), igraci: [{ strana: 'L' }, { strana: 'D' }], figure: vojske.flatMap((v, igrac) => v.figure.map((f) => ({ ...f, igrac }))) };
     smiri(s, vojske);
-    razmjestaji.set(kljuc, { karta, figure: s.figure.map(({ igrac, ...f }) => ({ ...f, drzava: strane[igrac] })) });
+    parovi.set(kljuc, { karta, figure: s.figure.map(({ igrac, ...f }) => ({ ...f, drzava: strane[igrac] })) });
   }
-  return razmjestaji.get(kljuc);
+  return parovi.get(kljuc);
 }
 
 // ---------- partija ----------
 
 // Isti oblik stanja kao u World Waru, pa kretanje i prikaz rade s njim bez promjena.
 const stanje = (karta) => ({
-  verzija: VERZIJA_NATION, karta: karta.id, sirina: karta.sirina, visina: karta.visina, teren: karta.teren, vlasnik: karta.vlasnik,
+  verzija: VERZIJA_NATION, karta: karta.id, sirina: karta.sirina, visina: karta.visina, teren: karta.teren, vlasnik: karta.vlasnik, okomito: karta.okomito, pocetak: karta.pocetak,
   krug: 1, polupoteza: 0, bezUzimanja: 0, sunce: { r: -9, c: -9 }, promocija: null, kraj: null,
 });
 
 // drzave: [id prvog igrača, id drugog]; prvi: tko počinje (0 ili 1).
-export function novaNation(drzave, prvi) {
-  const { karta, figure } = pripremi(...drzave);
+export function novaNation(drzave, prvi, podaci = SVE_DRZAVE) {
+  const { karta, figure } = pripremi(...drzave, podaci);
   return {
     ...stanje(karta),
     naPotezu: prvi,
-    igraci: drzave.map((id) => ({ ime: DRZAVE[id].ime, drzava: id, strana: id === karta.lijeva ? 'L' : 'D', kraljSkace: false, ziv: true, uzeo: 0, zadnjaFigura: null })),
+    igraci: drzave.map((id) => ({ ime: podaci[id].ime, drzava: id, strana: id === karta.lijeva ? 'L' : 'D', kraljSkace: false, ziv: true, uzeo: 0, zadnjaFigura: null })),
     figure: figure.map(({ drzava, ...f }, id) => ({ id, ...f, igrac: drzave.indexOf(drzava) })),
   };
 }
 
-// Zadnje kopneno polje u redu gledano prema protivniku, ako je u njegovoj državi. Inače null.
-export function poljePromocije(s, igrac, r) {
+// Tko u početnom položaju prvim potezom može uzeti kralja: [{ igrac, figura }]. Prazno je u redu.
+export const napadiNaKralja = (s) => [0, 1].flatMap((i) => dopusteniPotezi(s, i)
+  .filter((p) => figuraNa(s, p.na.r, p.na.c)?.tip === 'K')
+  .map((p) => ({ igrac: i, figura: s.figure.find((f) => f.id === p.figura) })));
+
+// Zadnje kopneno polje država gledano prema protivniku (neutralna se ne broje), ako je u njegovoj državi. Inače null.
+// Gleda se red i vraća stupac, a kod okomitog spajanja gleda se stupac i vraća red.
+export function poljePromocije(s, igrac, linija) {
   const lijevi = s.igraci[igrac].strana === 'L';
-  const c = lijevi ? s.teren[r].lastIndexOf('#') : s.teren[r].indexOf('#');
-  return c >= 0 && s.vlasnik[r][c] === (lijevi ? 'D' : 'L') ? c : null;
+  const polja = s.okomito ? s.teren.map((x) => x[linija]).join('') : s.teren[linija];
+  const k = lijevi ? polja.lastIndexOf('#') : polja.indexOf('#');
+  if (k < 0) return null;
+  return (s.okomito ? s.vlasnik[k][linija] : s.vlasnik[linija][k]) === (lijevi ? 'D' : 'L') ? k : null;
 }
+const naPromociji = (s, f) => f.tip === 'P' && (s.okomito ? poljePromocije(s, f.igrac, f.c) === f.r : poljePromocije(s, f.igrac, f.r) === f.c);
 
 function zavrsiPotez(s) {
   s.polupoteza++;
@@ -210,14 +212,14 @@ export function odigrajPotez(staro, potez) {
   f.r = potez.na.r;
   f.c = potez.na.c;
   const dogadaj = { vrsta: 'potez', igrac: i, figura: f.id, od, na: { r: f.r, c: f.c }, uzeta: meta?.id ?? null };
-  const postaje = FIGURE[f.tip][jeKopno(s, f.r, f.c) ? 'naKopnu' : 'naMoru'];
+  const postaje = pretvorba(s, f.tip, f.r, f.c);
   if (postaje) f.tip = dogadaj.postaje = postaje;
   if (meta?.tip === 'K') {
     s.igraci[meta.igrac].ziv = false;
     s.kraj = { pobjednik: i };
     return { stanje: s, dogadaji: [dogadaj] };
   }
-  if (f.tip === 'P' && poljePromocije(s, i, f.r) === f.c) {
+  if (naPromociji(s, f)) {
     s.promocija = f.id;
     return { stanje: s, dogadaji: [dogadaj] };
   }
@@ -271,9 +273,9 @@ export function potezRacunalaNation(staro, slucajno = Math.random) {
     if (meta) meta.uzeta = true;
     f.r = na.r;
     f.c = na.c;
-    f.tip = FIGURE[tip][jeKopno(s, f.r, f.c) ? 'naKopnu' : 'naMoru'] ?? tip;
+    f.tip = pretvorba(s, tip, f.r, f.c) ?? tip;
     let dobitak = meta ? vrijednost(meta.tip) : 0;
-    if (tip === 'P' && poljePromocije(s, f.igrac, f.r) === f.c) {
+    if (naPromociji(s, f)) {
       f.tip = 'D';
       dobitak += 8;
     }

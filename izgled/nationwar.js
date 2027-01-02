@@ -29,7 +29,9 @@ addEventListener('pagehide', () => {
 export function procitajNation() {
   try {
     const x = JSON.parse(localStorage.getItem(SPREMISTE));
-    return x?.s?.verzija === VERZIJA_NATION && x.s.igraci.every((i) => DRZAVE[i.drzava]) ? x : null;
+    if (x?.s?.verzija !== VERZIJA_NATION || !x.s.igraci.every((i) => DRZAVE[i.drzava])) return null;
+    // Ako je karta u međuvremenu promijenjena u editoru, stara partija više ne odgovara ploči.
+    return String(spojiDrzave(...x.s.igraci.map((i) => i.drzava)).teren) === String(x.s.teren) ? x : null;
   } catch { return null; }
 }
 export function prekiniNation() {
@@ -107,7 +109,7 @@ export function nastaviNation(x, uIzbornik) {
 
 // Vraća false ako se igrač predomislio.
 export async function novaNationPartija(uIzbornik) {
-  const izbor = ['hrvatska', 'italija'];
+  const izbor = [...new Set(['hrvatska', 'italija', ...Object.keys(DRZAVE)])].filter((id) => DRZAVE[id]).slice(0, 2);
   let protivRacunala = true;
   let odabranoVrijeme = ZADANO_VRIJEME;
   const popis = Object.values(DRZAVE).map((d) => [d.id, prevedi(d.ime)]).sort((a, b) => a[1].localeCompare(b[1]));

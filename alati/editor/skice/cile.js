@@ -1,0 +1,35 @@
+// K = kopno, M = more, . = izvan karte. Kralj i figure su na polju [red odozgo, stupac slijeva], brojeći od 1.
+// Ovu datoteku zapisuje editor karata (npm run editor).
+export default {
+  id: 'cile',
+  ime: 'Čile',
+  imeEn: 'Chile',
+  boja: '#801e26',
+  kralj: null,
+  vojska: {  },
+  karta: [
+    '..MKK.',
+    '..MKK.',
+    '..MKK.',
+    '..MKK.',
+    '.MMKK.',
+    '.MKKK.',
+    '.MKK..',
+    '.MKK..',
+    '.MKK..',
+    '.MKK..',
+    '.MKK..',
+    '.MKK..',
+    'MMK...',
+    'MKK...',
+    'MKKK..',
+    'MKK...',
+    'MKK...',
+    'MKK.M.',
+    'MMKKMM',
+    '.MKKKM',
+    '.MMMMM',
+  ],
+  figure: [
+  ],
+};

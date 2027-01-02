@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor karata</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<nav id="lijevo">
+  <div class="igre"><a href="/" aria-current="page">Nation War</a><a href="/svijet">World War</a></div>
+  <h1>Države</h1>
+  <button id="nova">Nova država…</button>
+  <button id="kopiraj">Kopiraj ovu državu…</button>
+  <button id="sakrij"></button>
+  <input id="trazi" type="search" placeholder="Traži državu…" aria-label="Traži državu">
+  <ul id="popis"></ul>
+</nav>
+<main>
+  <header>
+    <div id="brojaci" aria-live="polite"></div>
+    <div class="red">
+      <button id="spremi" class="glavni">Spremi</button>
+      <button id="ponisti" title="Ctrl + Z">Poništi</button>
+      <button id="ponovi" title="Ctrl + Y">Ponovi</button>
+      <button id="prijasnja">Vrati prijašnju verziju…</button>
+      <label>Ime <input id="ime" maxlength="40"></label>
+      <label>Englesko ime <input id="ime-en" maxlength="40" placeholder="isto"></label>
+      <label>Boja <input id="boja" type="color"></label>
+    </div>
+    <p id="obavijest" role="status"></p>
+  </header>
+  <div id="sredina">
+    <div id="okvir">
+      <div class="rub gore"><button data-rub="gore" data-n="1">+ red gore</button><button data-rub="gore" data-n="-1">− red gore</button></div>
+      <div class="rub lijevo"><button data-rub="lijevo" data-n="1">+ stupac lijevo</button><button data-rub="lijevo" data-n="-1">− stupac lijevo</button></div>
+      <div id="ploca"></div>
+      <div class="rub desno"><button data-rub="desno" data-n="1">+ stupac desno</button><button data-rub="desno" data-n="-1">− stupac desno</button></div>
+      <div class="rub dolje"><button data-rub="dolje" data-n="1">+ red dolje</button><button data-rub="dolje" data-n="-1">− red dolje</button></div>
+    </div>
+    <section>
+      <h2>Upozorenja</h2>
+      <ul id="upozorenja"></ul>
+    </section>
+    <section id="spojeno" hidden>
+      <h2 id="naslov-spojeno"></h2>
+      <div id="spojena-karta"></div>
+    </section>
+  </div>
+</main>
+<aside>
+  <h2>Polja</h2>
+  <div class="alati">
+    <button data-alat="kopno"><span class="uzorak kopno"></span>Kopno</button>
+    <button data-alat="more"><span class="uzorak more"></span>More</button>
+    <button data-alat="izvan"><span class="uzorak izvan"></span>Neutralno</button>
+  </div>
+  <h2>Figure</h2>
+  <div class="alati">
+    <button data-alat="ruka">Premjesti</button>
+    <button data-alat="gumica">Gumica</button>
+  </div>
+  <div id="figure"></div>
+  <p class="tiho">Povuci figuru na ploču, ili klikni figuru pa polje. Figuru na ploči premjestiš povlačenjem, a brišeš desnim klikom.</p>
+  <h2>Isprobavanje</h2>
+  <label>Protivnik <select id="protivnik"></select></label>
+  <button id="isprobaj">Isprobaj</button>
+  <button id="provjeri">Provjeri sve</button>
+  <div id="parovi" role="status"></div>
+</aside>
+<dialog id="prozor"></dialog>
+<script type="module" src="editor.js"></script>
+</body>
+</html>

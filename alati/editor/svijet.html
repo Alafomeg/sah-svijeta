@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor karata - World War</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<nav id="lijevo">
+  <div class="igre"><a href="/">Nation War</a><a href="/svijet" aria-current="page">World War</a></div>
+  <h1>Karte</h1>
+  <ul id="popis"></ul>
+</nav>
+<main>
+  <header>
+    <div id="brojaci" aria-live="polite"></div>
+    <div class="red">
+      <button id="spremi" class="glavni">Spremi</button>
+      <button id="ponisti" title="Ctrl + Z">Poništi</button>
+      <button id="ponovi" title="Ctrl + Y">Ponovi</button>
+      <button id="prijasnja">Vrati prijašnju verziju…</button>
+    </div>
+    <div class="red rubovi">
+      <span>Gore <button data-rub="gore" data-n="1" aria-label="Dodaj red gore">+</button><button data-rub="gore" data-n="-1" aria-label="Makni red gore">−</button></span>
+      <span>Dolje <button data-rub="dolje" data-n="1" aria-label="Dodaj red dolje">+</button><button data-rub="dolje" data-n="-1" aria-label="Makni red dolje">−</button></span>
+      <span>Lijevo <button data-rub="lijevo" data-n="1" aria-label="Dodaj stupac lijevo">+</button><button data-rub="lijevo" data-n="-1" aria-label="Makni stupac lijevo">−</button></span>
+      <span>Desno <button data-rub="desno" data-n="1" aria-label="Dodaj stupac desno">+</button><button data-rub="desno" data-n="-1" aria-label="Makni stupac desno">−</button></span>
+    </div>
+    <p id="obavijest" role="status"></p>
+  </header>
+  <div id="sredina">
+    <div id="ploca"></div>
+    <p class="tiho">Žuti okvir je red po kojem ide sunce.</p>
+    <section>
+      <h2>Upozorenja</h2>
+      <ul id="upozorenja"></ul>
+    </section>
+  </div>
+</main>
+<aside>
+  <h2>Narod</h2>
+  <div id="narodi"></div>
+  <label>Zadana jačina <input id="bodovi" type="number" min="1" max="200" step="1"></label>
+  <h2>Figure</h2>
+  <div class="alati">
+    <button data-alat="ruka">Premjesti</button>
+    <button data-alat="gumica">Gumica</button>
+  </div>
+  <div id="figure"></div>
+  <p class="tiho">Povuci figuru na ploču, ili klikni figuru pa polje. Figuru na ploči premjestiš povlačenjem, a brišeš desnim klikom. Klik na figuru odabire njezin narod.</p>
+  <h2>Polja</h2>
+  <div class="alati" id="polja"></div>
+  <h2>Isprobavanje</h2>
+  <label>Igram kao <select id="narod"></select></label>
+  <label>Broj igrača <select id="broj"></select></label>
+  <button id="isprobaj">Isprobaj</button>
+</aside>
+<dialog id="prozor"></dialog>
+<script type="module" src="svijet-editor.js"></script>
+</body>
+</html>
