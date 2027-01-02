@@ -9,9 +9,11 @@ import { extname, join, normalize, sep } from 'node:path';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Soba, Greska } from './soba.js';
+import { IME_IGRE } from '../igra/ime.js';
 
 const MAPA = fileURLToPath(new URL('..', import.meta.url));
-const VRSTE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const VRSTE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const SLIKE = ['.webp', '.png', '.jpg', '.svg']; // ovim se redom traži slika kad je zatražena bez nastavka
 const JAVNO = ['igra', 'izgled', 'index.html']; // server i testovi se ne šalju van
 const SLOVA = 'ABCDEFGHJKLMNPRSTUVZ'; // bez slova koja se lako zamijene
 const NAJVISE_SOBA = 500;
@@ -28,6 +30,15 @@ const ZASTITA = {
 function adresaOd(zahtjev, izaPosrednika) {
   const prava = izaPosrednika && zahtjev.headers['x-forwarded-for']?.split(',')[0].trim();
   return prava || zahtjev.socket.remoteAddress;
+}
+
+// Slike u izgled/slike traže se po imenu bez nastavka, pa ih dizajner može zamijeniti drugom vrstom.
+async function pronadji(ime) {
+  if (extname(ime) || !ime.startsWith(join('izgled', 'slike') + sep)) return { ime, sadrzaj: await readFile(join(MAPA, ime)) };
+  for (const nastavak of SLIKE) {
+    try { return { ime: ime + nastavak, sadrzaj: await readFile(join(MAPA, ime + nastavak)) }; } catch { /* sljedeća vrsta */ }
+  }
+  throw new Error('nema slike');
 }
 
 export function napraviServer({ vrijeme, izaPosrednika = false } = {}) {
@@ -102,11 +113,11 @@ export function napraviServer({ vrijeme, izaPosrednika = false } = {}) {
 
   async function datoteka(zahtjev, odgovor) {
     const put = decodeURIComponent(new URL(zahtjev.url, 'http://x').pathname);
-    const ime = normalize(put === '/' ? 'index.html' : put.slice(1));
-    if (!JAVNO.includes(ime.split(sep)[0])) throw new Error('nije javno');
-    const sadrzaj = await readFile(join(MAPA, ime));
+    const trazeno = normalize(put === '/' ? 'index.html' : put.slice(1));
+    if (!JAVNO.includes(trazeno.split(sep)[0])) throw new Error('nije javno');
+    const { ime, sadrzaj } = await pronadji(trazeno);
     odgovor.writeHead(200, { 'content-type': (VRSTE[extname(ime)] ?? 'text/plain') + '; charset=utf-8', 'cache-control': 'no-cache', ...ZASTITA });
-    odgovor.end(sadrzaj);
+    odgovor.end(ime === 'index.html' ? sadrzaj.toString().replaceAll('{{IME_IGRE}}', IME_IGRE) : sadrzaj);
   }
 
   const server = createServer(async (zahtjev, odgovor) => {

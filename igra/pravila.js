@@ -12,7 +12,9 @@ export const KRUGOVA_DO_REMIJA = 30;
 const kopija = (x) => structuredClone(x);
 export const udaljenost = (a, b) => Math.max(Math.abs(a.r - b.r), Math.abs(a.c - b.c));
 const isto = (a, b) => a.r === b.r && a.c === b.c;
-const naPloci = (s, r, c) => r >= 0 && c >= 0 && r < s.visina && c < s.sirina;
+const uOkviru = (s, r, c) => r >= 0 && c >= 0 && r < s.visina && c < s.sirina;
+const jePraznina = (s, r, c) => s.teren[r][c] === '.'; // izvan karte; postoji samo u Nation Waru
+const naPloci = (s, r, c) => uOkviru(s, r, c) && !jePraznina(s, r, c);
 const jeSunce = (s, r, c) => s.sunce.r === r && s.sunce.c === c;
 export const jeKopno = (s, r, c) => s.teren[r][c] === '#';
 export const figuraNa = (s, r, c) => s.figure.find((f) => f.r === r && f.c === c) ?? null;
@@ -61,6 +63,7 @@ export function novaIgra({ karta, igraci, figure, sunce }) {
 // ---------- kretanje ----------
 
 // Vraća true ako se na putu vrsta polja (kopno/more) promijeni najviše jednom i put ne ide preko sunca.
+// Praznine se smiju preskočiti (tako idu samo figure koje skaču), ali put na njima ne smije završiti.
 function putDopusten(s, od, koraci) {
   let { r, c } = od;
   let vrsta = jeKopno(s, r, c);
@@ -68,13 +71,14 @@ function putDopusten(s, od, koraci) {
   for (const [dr, dc] of koraci) {
     r += dr;
     c += dc;
-    if (!naPloci(s, r, c) || jeSunce(s, r, c)) return false;
+    if (!uOkviru(s, r, c) || jeSunce(s, r, c)) return false;
+    if (jePraznina(s, r, c)) continue;
     if (jeKopno(s, r, c) !== vrsta) {
       vrsta = !vrsta;
       promjena++;
     }
   }
-  return promjena <= 1;
+  return promjena <= 1 && !jePraznina(s, r, c);
 }
 
 // Sva polja do kojih figura može doći. Ne uključuje polja s vlastitim figurama.
@@ -108,7 +112,11 @@ export function doseg(s, f, nadji = figuraNa) {
     for (let k = 1; k <= (opis.domet ?? Infinity); k++) {
       const r = f.r + dr * k;
       const c = f.c + dc * k;
-      if (!naPloci(s, r, c) || jeSunce(s, r, c)) break;
+      if (!uOkviru(s, r, c) || jeSunce(s, r, c)) break;
+      if (jePraznina(s, r, c)) {
+        if (opis.kretanje === 'svako2') continue;
+        break;
+      }
       const kopno = jeKopno(s, r, c);
       if (opis.naKopnu && kopno) { // iskrcavanje: samo prvo polje obale
         dodaj(r, c);

@@ -1,4 +1,6 @@
 // Zvukovi poteza, napravljeni u kodu (Web Audio), bez zvučnih datoteka.
+import { t, priPromjeniJezika } from './jezik.js';
+
 const SPREMISTE = 'sah-svijeta-zvuk';
 let ukljucen = true;
 try { ukljucen = localStorage.getItem(SPREMISTE) !== 'ne'; } catch { /* bez spremanja zvuk je uključen */ }
@@ -44,14 +46,17 @@ export function zvukPoteza(uzima) {
 const gumb = document.getElementById('zvuk');
 function prikaziGumb() {
   gumb.setAttribute('aria-pressed', ukljucen);
-  gumb.title = ukljucen ? 'Isključi zvuk' : 'Uključi zvuk';
+  gumb.title = ukljucen ? t`Isključi zvuk` : t`Uključi zvuk`;
 }
-gumb.onclick = async () => {
-  ukljucen = !ukljucen;
+export const zvukUkljucen = () => ukljucen;
+export async function postaviZvuk(da) {
+  ukljucen = da;
   prikaziGumb();
   try { localStorage.setItem(SPREMISTE, ukljucen ? 'da' : 'ne'); } catch { /* izbor vrijedi do zatvaranja */ }
   if (!ukljucen) return;
   await probudi();
   zvukPoteza(false); // da se odmah čuje da radi
-};
+}
+gumb.onclick = () => postaviZvuk(!ukljucen);
 prikaziGumb();
+priPromjeniJezika(prikaziGumb);

@@ -3,6 +3,7 @@ import { KARTE, VRSTE_KARTE, vrsteZa, kartaZa, postavaZa, sastavi, NAJMANJE_IGRA
 import { novaIgra, odigrajKrug, odaberiPromociju, nazivPolja, SEKUNDI_PO_KRUGU, VERZIJA_PRAVILA } from '../igra/pravila.js';
 import { potezRacunala, valjaneSekunde, PORUKA_SEKUNDE, NAJMANJE_SEKUNDI, NAJVISE_SEKUNDI } from '../igra/zajednicko.js';
 import { $, igra, postaviPlocu, crtajFigure, crtajPanel, poruka, gumbi, prozor, pitajPromociju, pokreniSat, zaustaviSat, biraj, prekiniBiranje, pokaziVojsku, prikaziKrug, narod, nazivFigure, tekstKraja, mojIgrac } from './prikaz.js';
+import { t, prevedi } from './jezik.js';
 
 const SPREMISTE = 'sah-svijeta';
 let ljudi = []; // ljudi[i] === true ako igrača vodi čovjek
@@ -61,18 +62,18 @@ export async function novaLokalna(uIzbornik) {
   noviNarodi();
   let upis = String(SEKUNDI_PO_KRUGU);
   let saSatom = true;
-  const nacrt = () => `<h2>Na ovom uređaju</h2>
-    <label>Broj igrača <select id="broj">${Array.from({ length: NAJVISE_IGRACA - NAJMANJE_IGRACA + 1 }, (_, i) => i + NAJMANJE_IGRACA).map((n) => `<option${n === broj ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
-    ${vrste().length ? `<label>Karta <select id="vrsta">${vrste().map((x) => `<option value="${x}"${x === vrsta ? ' selected' : ''}>${VRSTE_KARTE[x]}</option>`).join('')}</select></label>` : ''}
-    <p class="tiho">Igra se na karti: ${kartaZa(broj, vrsta).naziv}</p>
+  const nacrt = () => `<h2>${t`Na ovom uređaju`}</h2>
+    <label>${t`Broj igrača`} <select id="broj">${Array.from({ length: NAJVISE_IGRACA - NAJMANJE_IGRACA + 1 }, (_, i) => i + NAJMANJE_IGRACA).map((n) => `<option${n === broj ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    ${vrste().length ? `<label>${t`Karta`} <select id="vrsta">${vrste().map((x) => `<option value="${x}"${x === vrsta ? ' selected' : ''}>${prevedi(VRSTE_KARTE[x])}</option>`).join('')}</select></label>` : ''}
+    <p class="tiho">${t`Igra se na karti: ${prevedi(kartaZa(broj, vrsta).naziv)}`}</p>
     ${narodi.map((ime, i) => {
       const svi = kartaZa(broj, vrsta).narodi;
-      return `<div class="red-igraca"><span class="boja" style="background:${svi.find((n) => n.ime === ime).boja}"></span><select data-narod-igraca="${i}" aria-label="Narod igrača ${i + 1}">${svi.map((n) => `<option${n.ime === ime ? ' selected' : ''}>${n.ime}</option>`).join('')}</select><select data-igrac="${i}" aria-label="Tko vodi igrača ${i + 1}"><option value="1">Čovjek</option><option value=""${vodi[i] ? '' : ' selected'}>Računalo</option></select></div>`;
+      return `<div class="red-igraca"><span class="boja" style="background:${svi.find((n) => n.ime === ime).boja}"></span><select data-narod-igraca="${i}" aria-label="${t`Narod igrača ${i + 1}`}">${svi.map((n) => `<option value="${n.ime}"${n.ime === ime ? ' selected' : ''}>${prevedi(n.ime)}</option>`).join('')}</select><select data-igrac="${i}" aria-label="${t`Tko vodi igrača ${i + 1}`}"><option value="1">${t`Čovjek`}</option><option value=""${vodi[i] ? '' : ' selected'}>${t`Računalo`}</option></select></div>`;
     }).join('')}
-    <label>Igra na vrijeme <input type="checkbox" id="sa-satom"${saSatom ? ' checked' : ''}></label>
-    <label><span>Sekundi za potez <span class="tiho">(${NAJMANJE_SEKUNDI}-${NAJVISE_SEKUNDI})</span></span><input id="sekundi" class="broj" inputmode="numeric" maxlength="3" autocomplete="off" value="${upis}"></label>
+    <label>${t`Igra na vrijeme`} <input type="checkbox" id="sa-satom"${saSatom ? ' checked' : ''}></label>
+    <label><span>${t`Sekundi za potez`} <span class="tiho">(${NAJMANJE_SEKUNDI}-${NAJVISE_SEKUNDI})</span></span><input id="sekundi" class="broj" inputmode="numeric" maxlength="3" autocomplete="off" value="${upis}"></label>
     <p class="greska" role="alert"></p>
-    <button class="glavni" data-vrijednost="ok">Počni igru</button><button class="sirok" data-vrijednost="">Natrag</button>`;
+    <button class="glavni" data-vrijednost="ok">${t`Počni igru`}</button><button class="sirok" data-vrijednost="">${t`Natrag`}</button>`;
   const d = $('prozor');
   const odgovor = prozor(nacrt());
   d.onchange = (e) => {
@@ -97,7 +98,7 @@ export async function novaLokalna(uIzbornik) {
     const uRedu = !saSatom || valjaneSekunde(Number(upis));
     d.querySelector('#sekundi').disabled = !saSatom;
     d.querySelector('[data-vrijednost=ok]').disabled = !uRedu;
-    d.querySelector('.greska').textContent = uRedu ? '' : PORUKA_SEKUNDE;
+    d.querySelector('.greska').textContent = uRedu ? '' : prevedi(PORUKA_SEKUNDE);
   };
   if (!(await odgovor)) return false;
   ljudi = narodi.map((_, i) => !!vodi[i]);
@@ -124,7 +125,7 @@ async function igraj(uIzbornik) {
         if (i in potezi) continue;
         if (biraju.length > 1) {
           poruka('');
-          await prozor(`<h2>${narod(i)}</h2><p>Predaj uređaj ovom igraču. Ostali ne gledaju.</p><button class="glavni" data-vrijednost="ok">Spreman sam</button>`);
+          await prozor(`<h2>${narod(i)}</h2><p>${t`Predaj uređaj ovom igraču. Ostali ne gledaju.`}</p><button class="glavni" data-vrijednost="ok">${t`Spreman sam`}</button>`);
           if (prekinuto()) return;
         }
         if (innerWidth <= 760) pokaziVojsku(i);
@@ -150,7 +151,7 @@ async function igraj(uIzbornik) {
       const tip = ljudi[p.igrac] ? await pitajPromociju() : 'D';
       if (prekinuto()) return;
       igra.s = odaberiPromociju(igra.s, p.igrac, tip);
-      igra.zapis.push(`${narod(p.igrac)}: pješak na ${nazivPolja(igra.s, p)} postaje ${nazivFigure(tip)}`);
+      igra.zapis.push(t`${narod(p.igrac)}: pješak na ${nazivPolja(igra.s, p)} postaje ${nazivFigure(tip)}`);
       spremi();
     }
   }
@@ -158,5 +159,5 @@ async function igraj(uIzbornik) {
   crtajPanel();
   localStorage.removeItem(SPREMISTE);
   poruka(tekstKraja());
-  gumbi(['Nova igra', uIzbornik, true]);
+  gumbi([t`Nova igra`, uIzbornik, true]);
 }

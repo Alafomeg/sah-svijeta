@@ -1,0 +1,75 @@
+/* Boje, fontovi i veličine cijele igre. Izgled se mijenja ovdje.
+   Boje same ploče i figura su u tema-ploce.js. Popis slika je u IZGLED.md. */
+:root {
+  color-scheme: dark;
+
+  /* fontovi */
+  --font-tekst: system-ui, sans-serif;
+  --font-naslov: Georgia, serif;
+  --font-pocetna: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --velicina-teksta: 16px;
+  --velicina-sitno: 14px;
+
+  /* igra i prozori */
+  --tamno: #16222d;
+  --ploha: #203140;
+  --rub: #3a5060;
+  --tekst: #f4ecd8;
+  --tiho: #b4c2cc;
+  --zlato: #ffd54a;
+  --crta: #1b1b22;
+  --rub-figure: #fff8e6;
+  --meta: #ff5a3c;
+  --upozorenje: #ff9b85;
+  --prekid-veze: #7a2f1f;
+  --iza-prozora: #0c141b;
+  --iza-prozora-prozirno: #0c141b99;
+
+  /* Classic Chess: figure i oznake na ploči */
+  --bijela-figura: #ffffff;
+  --crna-figura: #17171c;
+  --zadnji-potez: #3aa0ff;
+  --sah-kralju: #ff2a1a;
+  --premove: #2f8fd8;
+
+  /* početni zaslon: slika pozadine */
+  --slika-pozadine: url(slike/pozadina);
+
+  /* početni zaslon: gumbi (svaki ima gornju i donju boju) */
+  --gumb-tekst: #fff;
+  --gumb-obrub-slova: #1b1b22;
+  --gumb-zlatni: linear-gradient(#ffc93c, #ee9413);
+  --gumb-zeleni: linear-gradient(#7ed23f, #3a9420);
+  --gumb-plavi: linear-gradient(#3f8ee0, #1d57ab);
+  --gumb-ljubicasti: linear-gradient(#9a55d8, #5f2a9e);
+  --gumb-mali: linear-gradient(#ffc93c, #ee9413);
+  --gumb-mali-tekst: #1b1b22;
+  --naslov-igre: #ffd54a;
+
+  /* početni zaslon: ljestvice */
+  --ljestvica-ploha: #101a22;
+  --ljestvica-zaglavlje: #1b2833;
+  --ljestvica-rub: #d99a26;
+  --ljestvica-crta: #2b3a46;
+  --mjesto-1: linear-gradient(#8a6508, #6b4c02);
+  --mjesto-2: linear-gradient(#647382, #465462);
+  --mjesto-3: linear-gradient(#8f4d22, #6d3514);
+
+  /* početni zaslon: veličine */
+  --sirina-ljestvice: 370px;
+  --sirina-sredine: 400px;
+  --visina-loga: 140px;
+  --visina-likova: 230px;
+  --red-1: 80px;
+  --red-2: 64px;
+  --red-3: 50px;
+  --red-ostali: 30px;
+  --slova-1: 20px;
+  --slova-2: 17px;
+  --slova-3: 15px;
+  --slova-ostali: 13px;
+  --zaobljenje: 12px;
+}
+@media (max-width: 1180px) {
+  :root { --visina-loga: 100px; --visina-likova: 130px; --red-ostali: 36px; --slova-ostali: 14px; }
+}

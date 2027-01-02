@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { napraviServer } from '../server/server.js';
 import { dopusteniPotezi } from '../igra/pravila.js';
 import { KARTE } from '../igra/podaci/karte.js';
+import { IME_IGRE } from '../igra/ime.js';
 
 const BRZO = { prikaz: () => 1, promocija: 40, sekunda: 5 }; // krug od 40 "sekundi" traje 200 ms
 const cekaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -198,4 +199,13 @@ test('odspojeni igrač: krug mu istekne, više ga ne čekamo i može se vratiti'
   await h.dok(() => vracen.zadnji, 'nastavak');
   assert.equal(vracen.zadnji.s.krug, 3);
   assert.ok(vracen.zadnji.ostaloMs > 300);
+}));
+
+test('stranica: ime igre i slike bez nastavka', () => sServerom({}, async ({ url }) => {
+  const stranica = await (await fetch(url)).text();
+  assert.ok(stranica.includes(`<title>${IME_IGRE}</title>`));
+  assert.ok(!stranica.includes('{{'));
+  const slika = await fetch(url + '/izgled/slike/logo');
+  assert.deepEqual([slika.status, slika.headers.get('content-type')], [200, 'image/svg+xml; charset=utf-8']);
+  for (const x of ['/izgled/slike/nema', '/izgled/slike/..%2f..%2fpackage', '/izgled/stil', '/package.json', '/izgled/slike']) assert.equal((await fetch(url + x)).status, 404, x);
 }));

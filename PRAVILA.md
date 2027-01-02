@@ -316,3 +316,77 @@ U igri zasad vrijedi ovako:
 2. Red prednosti izračunava se jednom, na početku kruga, i svi ga vide prije biranja.
 3. Savezi među igračima su dopušteni, ali pobjednik je samo jedan.
 4. Kad sunce prelazi sa zapadnog na istočni rub, za promociju se računaju sve figure preskočene u tom pomaku.
+
+## 12. Nation War
+
+Nation War je igra 1 na 1, na jednom uređaju ili protiv računala. Gdje ovdje ne piše drukčije, vrijede pravila World Wara (kretanje figura, kopno, more i brodovi).
+
+### Tijek igre
+
+- Prije partije svaki igrač bira jednu državu. Dvije iste nisu dopuštene. Države su odvojene od naroda iz World Wara.
+- Igra se naizmjence, po jedan potez. Tko počinje, odlučuje ždrijeb.
+- Nema sunca ni reda prednosti.
+- Potez se odigra čim igrač dodirne figuru pa polje, bez potvrde.
+- Svaki igrač ima svoj sat, s istim vremenima kao u Classic Chessu (poglavlje 13). Kome istekne vrijeme, gubi. Dok se potez prikazuje i dok je igra zatvorena, satovi stoje.
+- Premove protiv računala radi kao u Classic Chessu: igrač najavi jedan potez, a odigra se čim dođe na red, ako je tada dopušten. Pješak pritom postaje dama.
+- Istom figurom smije se igrati više puta zaredom.
+- Igrač koji nema nijedan dopušten potez preskače potez.
+- Pobjeđuje tko uzme protivničkog kralja. Nema šaha ni mata.
+- Neriješeno je nakon 30 krugova bez uzimanja. Krug je po jedan potez oba igrača.
+
+### Karta
+
+- Jedna država je lijevo, druga desno. Isprobaju se obje strane i svi pomaci gore-dolje, i uzima se položaj s najviše dodirnih redova. Dodirni red je red u kojem se države dodiruju.
+- Ako je više položaja jednako dobro, uzima se onaj s manje dodanog mora, a zatim onaj u kojem su države bolje poravnate.
+- Ako je dodirnih redova manje od 4, prazna polja između država postaju more, u onoliko redova koliko treba da ih bude 4.
+- Na polja izvan karte ne može se stati niti proći preko njih. Skakač, slon i deva smiju ih preskočiti. Kočija ne smije, jer ona ide ravno po poljima i preskače samo figuru.
+
+### Promocija pješaka
+
+Pješak se promovira kad stane na zadnje kopneno polje svojeg reda gledano prema protivniku, ako je to polje u protivničkoj državi. Igrač bira figuru, osim kralja i broda. Računalo uzima damu.
+
+### Države i vojske
+
+Svaka vojska vrijedi 40 i ima još kralja. Kralj ima zadano polje. Ostale figure stoje na najbližim poljima svoje države, pješaci sprijeda, a brodovi na vlastitom moru. U početnom položaju nitko u prvom potezu ne može uzeti kralja.
+
+| Država | Vojska |
+|---|---|
+| Hrvatska | 1 × dama, 2 × top, 2 × lovac, 2 × skakač, 3 × brod, 3 × pješak |
+| Bosna i Hercegovina | 1 × dama, 1 × top, 3 × lovac, 4 × skakač, 5 × pješak |
+| Velika Britanija | 1 × dama, 2 × lovac, 12 × brod, 1 × pješak |
+| Italija | 1 × dama, 7 × lovac, 5 × brod |
+| Egipat | 1 × dama, 3 × kočija, 4 × deva, 2 × brod, 3 × pješak |
+| Kina | 3 × top, 2 × brod, 21 × pješak |
+| SAD | 1 × dama, 4 × top, 3 × brod, 5 × pješak |
+| Rusija | 1 × dama, 3 × top, 1 × lovac, 1 × skakač, 10 × pješak |
+
+Karte su u mapi `igra/podaci/drzave`, svaka u svojoj datoteci.
+
+### Kasnije, s računima (još nije programirano)
+
+Svaki igrač bira 3 različite države po prioritetu: 1., 2. i 3.
+
+1. Uspoređuje se 1. mjesto obojice igrača, pa 2., pa 3.
+2. Na prvom mjestu gdje se razlikuju svatko dobiva svoju državu s tog mjesta.
+3. Ako su sve tri iste, igrač s manjim rejtingom dobiva 1. državu, a drugi igrač 2.
+4. Ako je i rejting jednak, server ždrijeba tko dobiva 1., a tko 2. državu.
+
+Tada dolazi i otključavanje država.
+
+## 13. Classic Chess
+
+Običan šah na jednom uređaju ili protiv računala, s uobičajenim pravilima: rokada, en passant, promocija, šah, mat i pat. Figure su bijele i crne. Pravila su u `igra/sah.js`, odvojena od ostalih igara.
+
+| Vrsta | Vremena |
+|---|---|
+| Bullet | 1 min, 1 + 1, 2 + 1, 30 sek, 20 sek + 1 |
+| Blitz | 3 min, 3 + 2, 5 min, 5 + 3 (zadano) |
+| Rapid | 10 min, 10 + 5, 15 + 10, 20 min, 30 min, 60 min |
+
+- Prvi broj je vrijeme svakog igrača za cijelu partiju, a drugi sekunde koje dobiva nakon svakog svojeg poteza.
+- Kome istekne vrijeme, gubi. Ako protivnik ima samo kralja, neriješeno je.
+- Neriješeno je i kod pata, istog položaja po treći put, 50 poteza bez uzimanja i pomaka pješaka te kad nema dovoljno figura za mat. To igra prepozna sama.
+- Dok je igra zatvorena, satovi stoje.
+- Igrač bira boju ploče: jednu od gotovih ili vlastite dvije boje. Može je mijenjati i za vrijeme partije.
+- **Premove:** protiv računala igrač može odabrati jedan potez unaprijed, dok računalo razmišlja. Odigra se čim dođe na red. Ako tada nije dopušten, poništava se. Pješak pritom postaje dama. Kad dva čovjeka igraju na istom uređaju, premovea nema.
+- Računalo s potezom pričeka najviše oko 2 sekunde, a kad ima malo vremena kraće, da igrač stigne odabrati premove.

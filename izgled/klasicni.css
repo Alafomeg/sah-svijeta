@@ -1,0 +1,40 @@
+/* Classic Chess: ploča, satovi i izbor vremena. Boje i veličine su u tema.css, a boje ploče u tema-ploce.js. */
+#igra:not([data-nacin=sah]) :is(#sah, #boje-saha), #igra[data-nacin=sah] :is(#satovi, #ploca, #zumiranje, #sat, #red-prednosti) { display: none; }
+#igra[data-nacin=sah] #zvuk { margin-left: auto; }
+#sah { position: absolute; inset: 0; container-type: size; display: grid; place-content: center; justify-items: stretch; gap: 6px; --ploca: min(100cqw - 16px, 100cqh - 104px); }
+#polja { width: var(--ploca); height: var(--ploca); display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); border: 2px solid var(--rub); }
+#polja button { position: relative; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; touch-action: manipulation; }
+#polja .svijetlo { background: var(--svijetlo-polje); }
+#polja .tamno { background: var(--tamno-polje); }
+#polja button:focus-visible { outline-offset: -3px; z-index: 1; }
+#polja svg { pointer-events: none; position: absolute; inset: 4%; width: 92%; height: 92%; }
+#polja i { position: absolute; font: 700 clamp(8px, 1.6cqw, 13px)/1 var(--font-tekst); color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; pointer-events: none; }
+#polja .red-polja { left: 2px; top: 2px; }
+#polja .stupac-polja { right: 2px; bottom: 2px; }
+.figura-saha.bijela .simbol { fill: var(--bijela-figura); stroke: var(--crna-figura); stroke-width: 1.8; }
+.figura-saha.crna .simbol { fill: var(--crna-figura); stroke: var(--bijela-figura); stroke-width: 1.5; }
+.figura-saha.crna .oko { fill: var(--bijela-figura); }
+#polja :is(.zadnji-potez, .odabrano-polje, .u-sahu, .premove)::before, #polja :is(.moze-stati, .moze-uzeti)::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+#polja .zadnji-potez::before { box-shadow: inset 0 0 0 4px var(--zadnji-potez); }
+#polja .odabrano-polje::before { box-shadow: inset 0 0 0 5px var(--zlato), inset 0 0 0 6px var(--crta); }
+#polja .u-sahu::before { background: radial-gradient(var(--sah-kralju), transparent 72%); }
+#polja .premove::before { background: var(--premove); box-shadow: inset 0 0 0 4px var(--crta); }
+#polja .moze-stati::after { inset: 34%; border-radius: 50%; background: var(--zlato); border: 2px solid var(--crta); }
+#polja .moze-uzeti::after { inset: 3%; border-radius: 50%; border: 4px solid var(--zlato); outline: 1px solid var(--crta); }
+.igrac-saha { display: flex; align-items: center; gap: 8px; height: 40px; }
+.sat-saha { margin-left: auto; min-width: 84px; padding: 2px 10px; border-radius: 6px; text-align: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--ploha); border: 1px solid var(--rub); }
+.na-potezu .sat-saha { background: var(--zlato); color: var(--crta); }
+.sat-saha.malo { color: var(--upozorenje); }
+.na-potezu .sat-saha.malo { background: var(--prekid-veze); color: var(--tekst); }
+.kruzic { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--tiho); }
+.kruzic.bijela { background: var(--bijela-figura); }
+.kruzic.crna { background: var(--crna-figura); }
+.vremena { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.vremena button { padding: 6px 4px; }
+.vremena [aria-pressed=true], .boje-ploce [aria-pressed=true] { border-color: var(--zlato); box-shadow: 0 0 0 2px var(--zlato); }
+.boje-ploce { display: flex; flex-wrap: wrap; gap: 8px; }
+.boje-ploce button { padding: 4px; }
+.boje-ploce span { display: block; width: 34px; height: 34px; border-radius: 4px; }
+.vlastite-boje { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0; font-size: var(--velicina-sitno); }
+.vlastite-boje label { display: flex; align-items: center; gap: 8px; margin: 0; }
+.vlastite-boje input[type=color], dialog .vlastite-boje input[type=color] { width: 48px; padding: 3px; cursor: pointer; }

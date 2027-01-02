@@ -4,14 +4,17 @@ import { FIGURE, PROMOCIJE } from '../igra/podaci/figure.js';
 import { opisFigure, doseg, dopusteniPotezi, figuraNa, smijeIgrati, redPrednosti, nazivPolja } from '../igra/pravila.js';
 import { brzinaPrikaza } from '../igra/zajednicko.js';
 import { P, RUB, podloga, figuraSvg, SUNCE, STIL_PLOCE } from './ploca.js';
-import { SIMBOLI } from './simboli.js';
+import { SIMBOLI, STIL_SIMBOLA } from './simboli.js';
+import { t, prevedi } from './jezik.js';
 import { napraviPogled } from './pogled.js';
 import { zvukPoteza } from './zvuk.js';
 
 export const $ = (id) => document.getElementById(id);
 export const cekaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
 export const cisti = (x) => String(x).replace(/[&<>"']/g, (z) => `&#${z.charCodeAt(0)};`);
-export const nazivFigure = (tip) => FIGURE[tip].ime;
+export const nazivFigure = (tip) => prevedi(FIGURE[tip].ime);
+// Simboli figura izgledaju isto na ploči i u prozorima.
+document.head.append(Object.assign(document.createElement('style'), { textContent: STIL_SIMBOLA }));
 
 // Trenutačna partija. imena[i] je ime igrača (online) ili prazno.
 export const igra = { opis: null, s: null, imena: [], gotovi: [], zapis: [] };
@@ -21,6 +24,7 @@ let odabrana = null; // id odabrane figure
 let cilj = null; // odabrano odredište
 let zavrsiBiranje = null;
 let odbrojavanje = null;
+let najava = null; // premove u Nation Waru: { igrac, polja(f), potez }. U World Waru uvijek null.
 
 const pogled = napraviPogled($('ploca'), dodir);
 
@@ -29,6 +33,17 @@ const pogled = napraviPogled($('ploca'), dodir);
 export function postaviPlocu() {
   const { karta } = igra.opis;
   $('ploca').innerHTML = `<style>${STIL_PLOCE}</style>${podloga(karta)}<g id="tragovi"></g><g id="figure"></g><g id="sunce" style="transform:${pomak(igra.s.sunce)}">${SUNCE}</g><g id="oznake" pointer-events="none"></g>`;
+  // U Nation Waru nema sunca ni reda prednosti.
+  const { naizmjence } = igra.opis;
+  $('sunce').style.display = naizmjence ? 'none' : '';
+  for (const [id, tekst] of [['red', naizmjence ? 'Red igranja' : 'Red prednosti'], ['zapis', naizmjence ? 'Zadnji potezi' : 'Prošli krug']]) {
+    const naslov = $(id).previousElementSibling;
+    naslov.dataset.tekst = tekst;
+    naslov.textContent = prevedi(tekst);
+  }
+  delete $('igra').dataset.nacin; // ako je prije toga bio obični šah
+  $('satovi').hidden = true; // satove pokazuje samo Nation War
+  $('pocetna').hidden = true;
   $('igra').hidden = false;
   pogled.postaviGranice({ x: -RUB, y: -12, w: karta.sirina * P + RUB + 12, h: karta.visina * P + 48 });
 }
@@ -60,22 +75,22 @@ function crtajOznake() {
   const { s } = igra;
   const f = s.figure.find((x) => x.id === odabrana);
   if (!f) return ($('oznake').innerHTML = '');
-  const moja = f.igrac === naRedu;
+  const moja = f.igrac === (najava ? najava.igrac : naRedu);
   const krug = (p, klasa, r) => `<circle class="${klasa}${moja ? '' : ' tudje'}" cx="${p.c * P + P / 2}" cy="${p.r * P + P / 2}" r="${r}"/>`;
-  const polja = moja && !smijeIgrati(s, naRedu, f) ? [] : doseg(s, f);
+  const polja = najava ? (najava.potez ? [] : najava.polja(f)) : moja && !smijeIgrati(s, naRedu, f) ? [] : doseg(s, f);
   $('oznake').innerHTML = krug(f, 'odabrano', 26)
     + polja.map((p) => (figuraNa(s, p.r, p.c) ? krug(p, 'meta', 25) : krug(p, 'cilj', 9))).join('')
     + (cilj ? `<path class="trag" d="M${f.c * P + 28} ${f.r * P + 28}L${cilj.c * P + 28} ${cilj.r * P + 28}"/>${krug(cilj, 'odabrano', 22)}` : '');
 }
 
-export const narod = (i) => `<span class="boja" style="background:${igra.opis.narodi[i].boja}"></span>${igra.opis.narodi[i].ime}`;
+export const narod = (i) => `<span class="boja" style="background:${igra.opis.narodi[i].boja}"></span>${prevedi(igra.opis.narodi[i].ime)}`;
 export const narodIme = (i) => narod(i) + (igra.imena[i] ? ` <span class="tiho">(${cisti(igra.imena[i])})</span>` : '');
 
 export function crtajPanel() {
   const { s, zapis, gotovi } = igra;
-  $('krug').textContent = `Krug ${s.krug}`;
-  $('red').innerHTML = redPrednosti(s).map((i) => `<li>${narodIme(i)} <span class="tiho">uzeo ${s.igraci[i].uzeo}${gotovi[i] ? ', spreman ✓' : ''}</span></li>`).join('');
-  $('zapis').innerHTML = zapis.length ? zapis.map((x) => `<li>${x}</li>`).join('') : '<li class="tiho">Još nema poteza.</li>';
+  $('krug').textContent = t`Krug ${s.krug}`;
+  $('red').innerHTML = (igra.opis.naizmjence ? [s.naPotezu, 1 - s.naPotezu] : redPrednosti(s)).map((i) => `<li>${narodIme(i)} <span class="tiho">${t`uzeo ${s.igraci[i].uzeo}`}${gotovi[i] ? t`, spreman ✓` : ''}</span></li>`).join('');
+  $('zapis').innerHTML = zapis.length ? zapis.map((x) => `<li>${x}</li>`).join('') : `<li class="tiho">${t`Još nema poteza.`}</li>`;
 }
 
 export function poruka(glavno, sitno = '') {
@@ -123,7 +138,10 @@ export function zatvoriProzor() {
 
 export function pitajPromociju() {
   const p = igra.s.figure.find((f) => f.id === igra.s.promocija);
-  return prozor(`<h2>Promocija</h2><p>${narod(p.igrac)}: sunce je preskočilo pješaka na ${nazivPolja(igra.s, p)}. U što se pretvara?</p><div class="promocije">${PROMOCIJE.map((t) => `<button data-vrijednost="${t}"><svg viewBox="0 0 48 48"><g class="simbol">${SIMBOLI[t]}</g></svg>${nazivFigure(t)}</button>`).join('')}</div>`, true);
+  const razlog = igra.opis.naizmjence
+    ? t`${narod(p.igrac)}: pješak je stigao na kraj kopna, na ${nazivPolja(igra.s, p)}. U što se pretvara?`
+    : t`${narod(p.igrac)}: sunce je preskočilo pješaka na ${nazivPolja(igra.s, p)}. U što se pretvara?`;
+  return prozor(`<h2>${t`Promocija`}</h2><p>${razlog}</p><div class="promocije">${PROMOCIJE.map((t) => `<button data-vrijednost="${t}"><svg viewBox="0 0 48 48"><g class="simbol">${SIMBOLI[t]}</g></svg>${nazivFigure(t)}</button>`).join('')}</div>`, true);
 }
 
 // ---------- sat ----------
@@ -156,37 +174,75 @@ function prikaziBiranje() {
   const f = s.figure.find((x) => x.id === odabrana);
   crtajOznake();
   if (!dopusteniPotezi(s, naRedu).length) {
-    poruka(`${narod(naRedu)}: nema dopuštenog poteza.`);
-    gumbi(['Dalje', () => zavrsiBiranje(null), true]);
+    poruka(t`${narod(naRedu)}: nema dopuštenog poteza.`);
+    gumbi([t`Dalje`, () => zavrsiBiranje(null), true]);
     return;
   }
-  if (!f) poruka(`Na potezu: ${narod(naRedu)}`, 'Dodirni svoju figuru. Dodir na tuđu pokazuje kamo ona može.');
+  if (!f) poruka(t`Na potezu: ${narod(naRedu)}`, t`Dodirni svoju figuru. Dodir na tuđu pokazuje kamo ona može.`);
   else {
     const zakljucana = f.igrac === naRedu && !smijeIgrati(s, naRedu, f);
     poruka(`${narod(f.igrac)}: ${nazivFigure(f.tip)} ${nazivPolja(s, f)}${cilj ? ' → ' + nazivPolja(s, cilj) : ''}`,
-      zakljucana ? 'Ovom figurom igrao si prošli krug, odaberi drugu.' : opisFigure(s, f).opis);
+      zakljucana ? t`Ovom figurom igrao si prošli krug, odaberi drugu.` : igra.opis.naizmjence && f.tip === 'K' ? t`Jedno polje u svim smjerovima.` : prevedi(opisFigure(s, f).opis));
   }
-  gumbi(['Poništi', () => { odabrana = cilj = null; prikaziBiranje(); }, false, !f],
-    ['Potvrdi potez', () => zavrsiBiranje({ figura: odabrana, na: { r: cilj.r, c: cilj.c } }), true, !cilj]);
+  if (igra.opis.naizmjence) return gumbi(); // u Nation Waru potez se odigra odmah, bez potvrde
+  gumbi([t`Poništi`, () => { odabrana = cilj = null; prikaziBiranje(); }, false, !f],
+    [t`Potvrdi potez`, () => zavrsiBiranje({ figura: odabrana, na: { r: cilj.r, c: cilj.c } }), true, !cilj]);
 }
 
 function dodir({ x, y }) {
+  const r = Math.floor(y / P), c = Math.floor(x / P);
+  if (najava) return dodirNajave(r, c);
   if (naRedu === null) return;
   const { s } = igra;
-  const r = Math.floor(y / P), c = Math.floor(x / P);
   const f = s.figure.find((p) => p.id === odabrana);
   const naPolju = figuraNa(s, r, c);
-  if (f && f.igrac === naRedu && smijeIgrati(s, naRedu, f) && doseg(s, f).some((p) => p.r === r && p.c === c)) cilj = { r, c };
-  else if (f && f.igrac === naRedu && !naPolju) {
+  if (f && f.igrac === naRedu && smijeIgrati(s, naRedu, f) && doseg(s, f).some((p) => p.r === r && p.c === c)) {
+    cilj = { r, c };
+    if (igra.opis.naizmjence) return zavrsiBiranje({ figura: odabrana, na: cilj });
+  } else if (f && f.igrac === naRedu && !naPolju) {
     cilj = null;
     prikaziBiranje();
-    poruka($('poruka').firstChild.innerHTML, 'Ne može na to polje. Označena su dopuštena polja; u jednom potezu teren se smije promijeniti samo jednom.');
+    poruka($('poruka').firstChild.innerHTML, t`Ne može na to polje. Označena su dopuštena polja; u jednom potezu teren se smije promijeniti samo jednom.`);
     return;
   } else {
     odabrana = naPolju?.id ?? null;
     cilj = null;
   }
   prikaziBiranje();
+}
+
+// ---------- premove (samo Nation War) ----------
+
+// Od sada igrač može najaviti potez. polja(f) vraća polja na koja smije najaviti.
+export function dopustiNajavu(igrac, polja) {
+  if (najava) return;
+  najava = { igrac, polja, potez: null };
+  odabrana = cilj = null;
+}
+// Prestaje najavljivanje. Vraća najavljeni potez i odabranu figuru, ako ih ima.
+export function uzmiNajavu() {
+  const x = { potez: najava?.potez ?? null, figura: odabrana };
+  if (najava) {
+    najava = odabrana = cilj = null;
+    crtajOznake();
+  }
+  return x;
+}
+export function prikaziNajavu() {
+  const { s } = igra;
+  crtajOznake();
+  const f = s.figure.find((x) => x.id === odabrana);
+  poruka(t`${narod(s.naPotezu)} razmišlja…`, najava?.potez ? t`Premove: ${nazivPolja(s, f)} → ${nazivPolja(s, cilj)}. Dodirni ploču za poništavanje.` : najava ? t`Možeš unaprijed odabrati svoj potez.` : '');
+}
+function dodirNajave(r, c) {
+  const f = igra.s.figure.find((x) => x.id === odabrana);
+  const naPolju = figuraNa(igra.s, r, c);
+  if (najava.potez) najava.potez = odabrana = cilj = null; // svaki dodir poništava najavljeni
+  else if (f && najava.polja(f).some((p) => p.r === r && p.c === c)) {
+    cilj = { r, c };
+    najava.potez = { figura: f.id, na: cilj };
+  } else odabrana = naPolju?.igrac === najava.igrac && naPolju !== f ? naPolju.id : null;
+  prikaziNajavu();
 }
 
 export function pokaziVojsku(i) {
@@ -198,10 +254,11 @@ export function pokaziVojsku(i) {
 }
 
 // Vraća odabrani potez, null (nema poteza) ili undefined (prekinuto ili isteklo vrijeme).
-export function biraj(i) {
+export function biraj(i, vecOdabrana = null) {
   prekiniBiranje();
   naRedu = i;
-  odabrana = cilj = null;
+  odabrana = vecOdabrana;
+  cilj = null;
   prikaziBiranje();
   return new Promise((ok) => {
     zavrsiBiranje = (potez) => {
@@ -222,28 +279,28 @@ export async function prikaziKrug(prije, dogadaji, prekinuto) {
   const v = structuredClone(prije);
   const { narodi } = igra.opis;
   igra.zapis = [];
-  poruka('Potezi se odigravaju redom prednosti.');
+  poruka(igra.opis.naizmjence ? '' : t`Potezi se odigravaju redom prednosti.`);
   $('tragovi').innerHTML = '';
   for (const d of dogadaji) {
     const f = v.figure.find((x) => x.id === d.figura);
     let tekst = null;
     if (d.vrsta === 'potez') {
       const m = v.figure.find((x) => x.id === d.uzeta);
-      tekst = `${narod(d.igrac)}: ${nazivFigure(f.tip)} ${nazivPolja(v, d.od)} → ${nazivPolja(v, d.na)}${m ? `, uzima: ${nazivFigure(m.tip)} (${narodi[m.igrac].ime})` : ''}${d.postaje ? `, postaje ${nazivFigure(d.postaje)}` : ''}`;
+      tekst = `${narod(d.igrac)}: ${nazivFigure(f.tip)} ${nazivPolja(v, d.od)} → ${nazivPolja(v, d.na)}${m ? t`, uzima: ${nazivFigure(m.tip)} (${prevedi(narodi[m.igrac].ime)})` : ''}${d.postaje ? t`, postaje ${nazivFigure(d.postaje)}` : ''}`;
       if (m) v.figure = v.figure.filter((x) => x !== m);
       Object.assign(f, d.na);
       if (d.postaje) f.tip = d.postaje;
       zvukPoteza(!!m);
       $('tragovi').innerHTML += `<path class="trag" style="stroke:${narodi[d.igrac].boja}" d="M${d.od.c * P + 28} ${d.od.r * P + 28}L${d.na.c * P + 28} ${d.na.r * P + 28}"/>`;
-    } else if (d.vrsta === 'propao') tekst = `${narod(d.igrac)}: potez propada, ${d.razlog}`;
-    else if (d.vrsta === 'preskok') tekst = `${narod(d.igrac)}: preskače krug`;
+    } else if (d.vrsta === 'propao') tekst = t`${narod(d.igrac)}: potez propada, ${prevedi(d.razlog)}`;
+    else if (d.vrsta === 'preskok') tekst = t`${narod(d.igrac)}: preskače krug`;
     else if (d.vrsta === 'kraljUzet') {
-      tekst = `<strong>${narod(d.igrac)} preuzima vojsku: ${narodi[d.gubitnik].ime}</strong>`;
+      tekst = `<strong>${t`${narod(d.igrac)} preuzima vojsku: ${prevedi(narodi[d.gubitnik].ime)}`}</strong>`;
       for (const x of v.figure) if (x.igrac === d.gubitnik) x.igrac = d.igrac;
     } else if (d.vrsta === 'sunce') v.sunce = d.na;
     else if (d.vrsta === 'promocija') {
       f.tip = d.tip;
-      tekst = `${narod(d.igrac)}: pješak na moru postaje brod`;
+      tekst = t`${narod(d.igrac)}: pješak na moru postaje brod`;
     }
     if (tekst) igra.zapis.push(tekst);
     crtajFigure(v);
@@ -253,7 +310,7 @@ export async function prikaziKrug(prije, dogadaji, prekinuto) {
   }
 }
 
-export const tekstKraja = () => (igra.s.kraj.remi ? 'Remi: 30 krugova bez uzimanja.' : `Pobjednik: ${narodIme(igra.s.kraj.pobjednik)}`);
+export const tekstKraja = () => (igra.s.kraj.remi ? t`Remi: 30 krugova bez uzimanja.` : t`Pobjednik: ${narodIme(igra.s.kraj.pobjednik)}`);
 
 // Gumbi za zumiranje. Online uvijek pokazuje moju vojsku, a lokalno onoga tko bira.
 export const mojIgrac = { i: null };

@@ -1,4 +1,6 @@
 // Simboli figura, svaki nacrtan u kvadratu 48 × 48. Isti se koriste na karti i kasnije u igri.
+import { BOJE } from './tema-ploce.js';
+
 const POSTOLJE = '<path d="M12 43h24l-2-6H14z"/>';
 const KOTAC = Array.from({ length: 4 }, (_, i) => `<path d="M24 8V40" transform="rotate(${i * 45} 24 24)"/>`).join('');
 
@@ -9,7 +11,7 @@ export const SIMBOLI = {
   L: `<path d="M24 9c9 7 10 16 5 22l2 5H17l2-5c-5-6-4-15 5-22z"/><circle cx="24" cy="6.5" r="2.7"/><path d="M24 16v10M20 20h8" fill="none"/>${POSTOLJE}`,
   S: `<path d="M15 36c0-9 7-11 8-16l-6 4-5 2-3-4 8-11 2-6 4 4c10 1 15 11 12 27z"/><circle cx="20" cy="15" r="1.2" class="oko"/>${POSTOLJE}`,
   // kralj na konju: konj s krunom
-  kraljNaKonju: `<g transform="translate(4.8 8.8) scale(.8)"><path d="M15 36c0-9 7-11 8-16l-6 4-5 2-3-4 8-11 2-6 4 4c10 1 15 11 12 27z"/><circle cx="20" cy="15" r="1.2" class="oko"/></g><path d="M13.500 12 11 3l5.500 3.500L20.500.500 24.500 6.500 30 3l-2.500 9z" fill="#ffd54a"/>${POSTOLJE}`,
+  kraljNaKonju: `<g transform="translate(4.8 8.8) scale(.8)"><path d="M15 36c0-9 7-11 8-16l-6 4-5 2-3-4 8-11 2-6 4 4c10 1 15 11 12 27z"/><circle cx="20" cy="15" r="1.2" class="oko"/></g><path d="M13.500 12 11 3l5.500 3.500L20.500.500 24.500 6.500 30 3l-2.500 9z" fill="${BOJE.zlato}"/>${POSTOLJE}`,
   P: `<circle cx="24" cy="14" r="6.5"/><path d="M16 36c0-7 3-10 5-15h6c2 5 5 8 5 15z"/>${POSTOLJE}`,
   // stražar: pješak s kopljem
   G: `<path d="M36 44V12" class="drska"/><path d="m36 2 4.5 11h-9z"/><circle cx="20" cy="14" r="6"/><path d="M12 36c0-7 3-10 5-15h6l3 4 10-1v4l-9 2 1 6z"/><path d="M8 43h24l-2-6H10z"/>`,
@@ -24,9 +26,9 @@ export const SIMBOLI = {
 };
 
 export const STIL_SIMBOLA = `
-.simbol{fill:#fffdf5;stroke:#1b1b22;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-.simbol.kraljevski{fill:#ffe07a}
-.simbol .oko{fill:#1b1b22;stroke:none}
-.simbol .drska{fill:none;stroke:#1b1b22;stroke-width:3.4}
-.simbol .kotac-rub{fill:none;stroke:#1b1b22;stroke-width:7.5}
-.simbol .kotac{fill:none;stroke:#e9bd7c;stroke-width:4}`;
+.simbol{fill:${BOJE.figura};stroke:${BOJE.crta};stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.simbol.kraljevski{fill:${BOJE.kralj}}
+.simbol .oko{fill:${BOJE.crta};stroke:none}
+.simbol .drska{fill:none;stroke:${BOJE.crta};stroke-width:3.4}
+.simbol .kotac-rub{fill:none;stroke:${BOJE.crta};stroke-width:7.5}
+.simbol .kotac{fill:none;stroke:${BOJE.drvo};stroke-width:4}`;

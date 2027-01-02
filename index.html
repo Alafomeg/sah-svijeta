@@ -1,36 +1,43 @@
 <!DOCTYPE html>
-<html lang="hr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16222d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Šah svijeta">
-<title>Šah svijeta</title>
+<meta name="apple-mobile-web-app-title" content="{{IME_IGRE}}">
+<title>{{IME_IGRE}}</title>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="izgled/tema.css">
 <link rel="stylesheet" href="izgled/stil.css">
+<link rel="stylesheet" href="izgled/pocetna.css">
+<link rel="stylesheet" href="izgled/klasicni.css">
 </head>
 <body>
+<main id="pocetna" hidden></main>
 <main id="igra" hidden>
   <section id="okvir-ploce">
-    <svg id="ploca" role="img" aria-label="Ploča"></svg>
+    <div id="sah"></div>
+    <svg id="ploca" role="img" data-oznaka="Ploča"></svg>
     <div id="zumiranje">
-      <button data-zum="plus" aria-label="Približi">+</button>
-      <button data-zum="minus" aria-label="Udalji">−</button>
-      <button data-zum="sve">Cijela karta</button>
-      <button data-zum="moje">Moja vojska</button>
+      <button data-zum="plus" data-oznaka="Približi">+</button>
+      <button data-zum="minus" data-oznaka="Udalji">−</button>
+      <button data-zum="sve" data-tekst="Cijela karta"></button>
+      <button data-zum="moje" data-tekst="Moja vojska"></button>
     </div>
   </section>
   <aside>
-    <header><span id="krug"></span><span id="sat"></span><button id="zvuk" aria-label="Zvuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="kutija" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="valovi" d="M15 9.5q2 2.5 0 5M17.5 7q4 5 0 10"/><path class="iks" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><button id="zaslon" data-zaslon="gumb" aria-label="Cijeli zaslon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="siri" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="suzi" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><button id="izlaz">Izađi</button></header>
+    <header><span id="krug"></span><span id="sat"></span><button id="zvuk" data-oznaka="Zvuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="kutija" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="valovi" d="M15 9.5q2 2.5 0 5M17.5 7q4 5 0 10"/><path class="iks" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button><button id="zaslon" data-zaslon="gumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="siri" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="suzi" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><button id="izlaz" data-tekst="Izađi"></button></header>
+    <div id="satovi" hidden></div>
     <div id="poruka" aria-live="polite"></div>
     <div id="gumbi"></div>
-    <details open><summary>Red prednosti</summary><ol id="red"></ol></details>
-    <details open><summary>Prošli krug</summary><ul id="zapis"></ul></details>
+    <details open id="red-prednosti"><summary data-tekst="Red prednosti"></summary><ol id="red"></ol></details>
+    <details open><summary data-tekst="Prošli krug"></summary><ul id="zapis"></ul></details>
+    <details id="boje-saha"><summary data-tekst="Boja ploče"></summary><div id="izbor-boja"></div></details>
   </aside>
 </main>
-<p id="veza" role="status" hidden>Veza je prekinuta, ponovno se spajam…</p>
+<p id="veza" role="status" hidden data-tekst="Veza je prekinuta, ponovno se spajam…"></p>
 <dialog id="prozor"></dialog>
 <script type="module" src="izgled/igra.js"></script>
 </body>
